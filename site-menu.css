@@ -451,3 +451,18 @@ html.site-menu-open.site-menu-bar { scrollbar-gutter: stable; }
 @media print {
   .menu-btn, .site-menu { display: none !important; }
 }
+
+/* Seiten mit Fließtext unter der fixierten Kopfzeile (Shop, Danke, Anmeldung):
+   dunkler Verlauf hinter der Kopfzeile, damit durchlaufender Text nicht mit
+   Marke und Navigation kollidiert. */
+body.has-home-bg > header.nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -18px;
+  bottom: -26px;
+  left: calc(var(--pad, 20px) * -1);
+  right: calc(var(--pad, 20px) * -1);
+  background: linear-gradient(180deg, rgba(7, 6, 10, 0.96) 0%, rgba(7, 6, 10, 0.86) 58%, rgba(7, 6, 10, 0) 100%);
+  pointer-events: none;
+}
