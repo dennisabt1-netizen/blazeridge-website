@@ -466,3 +466,7 @@ body.has-home-bg > header.nav::before {
   background: linear-gradient(180deg, rgba(7, 6, 10, 0.96) 0%, rgba(7, 6, 10, 0.86) 58%, rgba(7, 6, 10, 0) 100%);
   pointer-events: none;
 }
+
+/* Die Widerrufsfunktion muss hervorgehoben platziert sein (§ 356a Abs. 1 BGB):
+   der Link „Vertrag widerrufen“ ist in Fußzeilen und im Menü als Knopf gestaltet. */
+footer a[href$="widerruf.html"], .switch a[href$="widerruf.html"], .site-menu__legal a[href$="widerruf.html"] { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid #FF6A1A; border-radius: 999px; color: #F6F2F7; font-weight: 700; text-decoration: none; }

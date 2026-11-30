@@ -25,6 +25,8 @@
   var online = /^https:\/\/[a-z0-9-]+\.supabase\.co\/functions\/v1\/[a-z0-9-]+$/i.test(url);
   var submission = null;
   var text = "";
+  var mailNote = document.getElementById("withdrawal-mailnote");
+  if (mailNote) mailNote.hidden = online;
 
   function clean(value, max) {
     return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);

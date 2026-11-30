@@ -26,3 +26,5 @@
   .sku-grid { grid-template-columns: 1fr; }
   .sku { min-height: 0; }
 }
+.shop-withdraw { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: var(--ink); }
+.shop-withdraw .btn { min-height: 44px; border-color: var(--accent); color: var(--ink); text-decoration: none; }

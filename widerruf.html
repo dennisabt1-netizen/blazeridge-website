@@ -31,6 +31,7 @@
   .status { margin-top: 20px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(57,255,122,0.4); background: rgba(57,255,122,0.07); color: #F6F2F7; }
   .status:empty { display: none; }
   [hidden] { display: none !important; }
+  footer a[href$="widerruf.html"], .switch a[href$="widerruf.html"], .site-menu__legal a[href$="widerruf.html"] { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid #FF6A1A; border-radius: 999px; color: #F6F2F7; font-weight: 700; text-decoration: none; }
 </style>
 <link href="site-bg.css" rel="stylesheet">
 </head>
@@ -56,6 +57,7 @@
 <section class="review" id="withdrawal-review" hidden aria-labelledby="w-review-title">
   <h2 id="w-review-title" tabindex="-1">Widerruf prüfen</h2>
   <pre id="withdrawal-summary"></pre>
+  <p class="hint" id="withdrawal-mailnote">Wichtig: Der Online-Versand ist auf dieser Seite noch nicht eingerichtet. Mit „Widerruf bestätigen“ öffnet sich Ihr E-Mail-Programm mit dieser Erklärung. Ihr Widerruf ist erst erklärt, wenn Sie diese E-Mail absenden. Ohne E-Mail-Programm kopieren Sie bitte den Text und senden ihn an einkaufnow@outlook.de. Den Eingang bestätige ich Ihnen per E-Mail mit Datum und Uhrzeit.</p>
   <div class="row">
     <button class="btn" id="withdrawal-confirm" type="button">Widerruf bestätigen</button>
     <button class="btn btn-ghost" id="withdrawal-edit" type="button">Angaben ändern</button>

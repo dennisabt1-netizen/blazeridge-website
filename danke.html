@@ -35,7 +35,7 @@
 <main class="auth-main">
   <p class="kicker">Shop</p>
   <h1>Danke für <em>deinen Kauf.</em></h1>
-  <p class="lead" id="thanks">Stripe zeigt die Zahlungsbestätigung. Der Download erscheint auf dieser Seite direkt nach der Zahlung. Fragen an <a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a> (Impressum).</p>
+  <p class="lead" id="thanks">Nach erfolgreicher Zahlung leitet Stripe dich auf diese Seite weiter. Der Download erscheint hier direkt nach der Zahlung. Fragen an <a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a> (Impressum).</p>
   <div class="notice" id="delivery" role="status">
     <strong>Download</strong>
     <p id="delivery-text">Die bezahlten Dateien liegen nicht öffentlich auf dieser Website. Nach erfolgreicher Zahlung erscheint dein Download hier.</p>
@@ -56,11 +56,11 @@
   var box = document.getElementById("delivery-text");
   var ready = url.indexOf("https://") === 0 && url.indexOf("supabase.co/functions/") !== -1;
   if (!sid) {
-    box.textContent = "Ohne Sitzungsnummer aus Stripe kann der Download hier nicht erscheinen. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
+    box.textContent = "Ohne Sitzungsnummer aus Stripe kann der Download hier nicht erscheinen. Fragen an einkaufnow@outlook.de.";
     return;
   }
   if (!ready) {
-    box.textContent = "Die Zahlungsbestätigung siehst du bei Stripe. Der Download soll auf dieser Seite direkt nach der Zahlung erscheinen; der Dienst ist noch nicht eingerichtet. Fragen an einkaufnow@outlook.de.";
+    box.textContent = "Der Download soll auf dieser Seite direkt nach der Zahlung erscheinen; der Dienst ist noch nicht eingerichtet. Fragen an einkaufnow@outlook.de.";
     return;
   }
   box.textContent = "Download wird geprüft …";
@@ -77,7 +77,7 @@
         document.getElementById("delivery").appendChild(a);
         return;
       }
-      box.textContent = (result.data && result.data.message) || "Die Datei ist noch nicht hinterlegt. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
+      box.textContent = (result.data && result.data.message) || "Die Datei ist noch nicht hinterlegt. Fragen an einkaufnow@outlook.de.";
     })
     .catch(function () {
       box.textContent = "Der Download-Dienst antwortet gerade nicht. Deine Zahlung ist davon nicht betroffen. Lade diese Seite in ein paar Minuten neu. Klappt es dann nicht, schreib an einkaufnow@outlook.de und nenne das Produkt und das Kaufdatum – du bekommst die Datei per E-Mail.";
