@@ -5,7 +5,9 @@
  * erreichbar (z. B. pausiertes Supabase-Projekt) oder noch nicht eingerichtet,
  * würde ein Kunde bezahlen und keinen Download bekommen. Deshalb fragt die
  * Shop-Seite beim Öffnen kurz an und pausiert die Kauf-Buttons, wenn die
- * Auslieferung nicht antwortet. Ohne JavaScript bleiben die Links unverändert.
+ * Auslieferung nicht antwortet. Antwortet sie später doch (langsame Verbindung,
+ * kurzer Aussetzer), wird die Pause wieder aufgehoben.
+ * Ohne JavaScript bleiben die Links unverändert.
  * Es werden keine Bestell- oder Kontodaten gesendet.
  * ========================================================================== */
 (function () {
@@ -15,33 +17,43 @@
   if (!links.length) return;
   var MAIL = "einkaufnow@outlook.de";
   var configured = url.indexOf("https://") === 0 && url.indexOf("supabase.co/functions/") !== -1;
+  var RETRY_AFTER = [8000, 30000];   // weitere Versuche nach einem Fehlschlag (ms)
+  var state = "pending";             // pending | ok | paused
+  var tries = 0;
 
-  // Antwortet die Auslieferung? true = ja, false = nein.
-  var ready = !configured ? Promise.resolve(false) : new Promise(function (resolve) {
-    var done = false;
-    function finish(ok) { if (!done) { done = true; resolve(ok); } }
-    var controller = window.AbortController ? new AbortController() : null;
-    setTimeout(function () { if (controller) controller.abort(); finish(false); }, 6000);
-    fetch(url + "?health=1", { method: "GET", signal: controller ? controller.signal : undefined })
-      .then(function (res) {
-        // Neue Function: 200 mit { ready: true|false }. Ältere Function: 400 (Sitzungsnummer fehlt) = erreichbar.
-        if (res.status === 400) { finish(true); return; }
-        if (!res.ok) { finish(false); return; }
-        return res.json().then(function (data) { finish(!data || data.ready !== false); }, function () { finish(true); });
-      })
-      .catch(function () { finish(false); });
-  });
+  // Eine Anfrage: antwortet die Auslieferung und ist sie eingerichtet?
+  function probe() {
+    if (!configured) return Promise.resolve(false);
+    return new Promise(function (resolve) {
+      var done = false;
+      var timer = 0;
+      function finish(ok) { if (!done) { done = true; clearTimeout(timer); resolve(ok); } }
+      var controller = window.AbortController ? new AbortController() : null;
+      timer = setTimeout(function () { if (controller) controller.abort(); finish(false); }, 6000);
+      fetch(url + "?health=1", { method: "GET", cache: "no-store", signal: controller ? controller.signal : undefined })
+        .then(function (res) {
+          // Ältere Function ohne ?health=1 antwortet mit 400 (Sitzungsnummer fehlt): sie ist erreichbar.
+          if (res.status === 400) { finish(true); return; }
+          if (!res.ok) { finish(false); return; }
+          // Neue Function: { ok: true, ready: true|false }. Alles andere stammt nicht von ihr.
+          return res.json().then(function (data) { finish(!!data && data.ready === true); }, function () { finish(false); });
+        })
+        .catch(function () { finish(false); });
+    });
+  }
 
   function pause() {
+    state = "paused";
     links.forEach(function (a) {
+      if (a.classList.contains("is-paused")) return;
       var name = "";
       var card = a.closest ? a.closest(".sku") : null;
       var h = card ? card.querySelector("h2") : null;
       if (h) name = h.textContent.replace(/\s+/g, " ").trim();
       a.setAttribute("data-buy-href", a.getAttribute("href"));
+      a.setAttribute("data-buy-label", a.textContent);
       a.setAttribute("href", "mailto:" + MAIL + "?subject=" + encodeURIComponent("Bestellung " + name) +
         "&body=" + encodeURIComponent("Hallo BlazeRidge,\n\nich möchte " + (name || "ein Paket") + " kaufen. Bitte melde dich, sobald der Download wieder verfügbar ist.\n\nViele Grüße"));
-      a.removeAttribute("target");
       a.textContent = "Per E-Mail anfragen";
       a.classList.add("is-paused");
     });
@@ -59,15 +71,42 @@
     if (grid && grid.parentNode) grid.parentNode.insertBefore(note, grid);
   }
 
-  ready.then(function (ok) { if (!ok) pause(); });
+  function resume() {
+    state = "ok";
+    links.forEach(function (a) {
+      if (!a.classList.contains("is-paused")) return;
+      a.setAttribute("href", a.getAttribute("data-buy-href"));
+      a.textContent = a.getAttribute("data-buy-label") || "Kaufen";
+      a.removeAttribute("data-buy-href");
+      a.removeAttribute("data-buy-label");
+      a.classList.remove("is-paused");
+    });
+    var note = document.getElementById("shop-paused");
+    if (note && note.parentNode) note.parentNode.removeChild(note);
+  }
 
-  // Klick, bevor die Prüfung fertig ist: Ergebnis abwarten, dann weiterleiten oder pausieren.
+  // Erste Prüfung entscheidet; nach einem Fehlschlag folgen noch zwei Versuche.
+  function check() {
+    return probe().then(function (ok) {
+      if (ok) { resume(); return true; }
+      pause();
+      var wait = RETRY_AFTER[tries];
+      tries += 1;
+      if (wait) setTimeout(check, wait);
+      return false;
+    });
+  }
+  var first = check();
+
+  // Nur solange die erste Prüfung läuft, wird ein Klick aufgehalten. Danach ist es ein normaler Link.
   links.forEach(function (a) {
     a.addEventListener("click", function (event) {
-      if (a.classList.contains("is-paused")) return;
+      if (state !== "pending") return;
       var href = a.getAttribute("href");
       event.preventDefault();
-      ready.then(function (ok) {
+      a.setAttribute("aria-busy", "true");
+      first.then(function (ok) {
+        a.removeAttribute("aria-busy");
         if (ok) window.location.href = href;
       });
     });

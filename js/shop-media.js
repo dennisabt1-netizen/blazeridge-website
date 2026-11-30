@@ -39,7 +39,10 @@
       if (wanted && visible) {
         if (!video.getAttribute("src")) video.setAttribute("src", video.getAttribute("data-src"));
         var p = video.play();
-        if (p && p.catch) p.catch(function () {});
+        if (p && p.catch) p.catch(function (err) {
+          if (err && err.name === "AbortError") return;   // pause() kam dazwischen (aus dem Bild gescrollt)
+          wanted = false; paint();                         // Autoplay abgelehnt oder Datei nicht ladbar: Knopf zeigt wieder "abspielen"
+        });
       } else {
         video.pause();
       }

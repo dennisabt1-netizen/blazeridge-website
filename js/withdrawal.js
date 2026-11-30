@@ -19,6 +19,10 @@
   var mailLink = document.getElementById("withdrawal-mail");
   var copyBtn = document.getElementById("withdrawal-copy");
   if (!form || !review || !confirmBtn) return;
+  // Formular erst zeigen, wenn dieses Skript wirklich läuft.
+  var nojs = document.getElementById("withdrawal-nojs");
+  if (nojs) nojs.hidden = true;
+  form.hidden = false;
 
   var cfg = window.BLAZERIDGE_SHOP || {};
   var url = String(cfg.withdrawalUrl || "").trim();
@@ -48,16 +52,26 @@
       "Erklärt am: " + stamp(new Date(s.declaredAt)) + "\n" +
       "Kennung: " + s.id;
   }
-  function say(message) { status.textContent = message; }
+  function say(message, isError) {
+    status.textContent = message;
+    status.classList.toggle("is-error", !!isError);
+  }
+  function fail(field, message) {
+    ["name", "order", "email"].forEach(function (n) { form.elements[n].removeAttribute("aria-invalid"); });
+    field.setAttribute("aria-invalid", "true");
+    say(message, true);
+    field.focus();
+  }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var name = clean(form.elements.name.value, 120);
     var order = clean(form.elements.order.value, 750);
     var email = clean(form.elements.email.value, 254);
-    if (!name) { say("Bitte geben Sie Ihren Namen an."); form.elements.name.focus(); return; }
-    if (!order) { say("Bitte nennen Sie den Vertrag, den Sie widerrufen möchten."); form.elements.order.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("Bitte geben Sie eine gültige E-Mail-Adresse an."); form.elements.email.focus(); return; }
+    if (!name) { fail(form.elements.name, "Bitte geben Sie Ihren Namen an."); return; }
+    if (!order) { fail(form.elements.order, "Bitte nennen Sie den Vertrag, den Sie widerrufen möchten."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail(form.elements.email, "Bitte geben Sie eine gültige E-Mail-Adresse an."); return; }
+    ["name", "order", "email"].forEach(function (n) { form.elements[n].removeAttribute("aria-invalid"); });
     submission = { id: (submission && submission.id) || newId(), name: name, order: order, email: email, declaredAt: new Date().toISOString() };
     text = declaration(submission);
     summary.textContent = text;
@@ -81,10 +95,18 @@
       "&body=" + encodeURIComponent(text + "\n");
   }
   function viaMail(prefix) {
-    mailLink.setAttribute("href", mailHref());
+    var href = mailHref();
+    var tooLong = href.length > 1900;   // viele Mailprogramme kappen mailto-Adressen bei rund 2.000 Zeichen
+    mailLink.setAttribute("href", href);
+    mailLink.hidden = tooLong;
     after.hidden = false;
+    if (tooLong) {
+      say((prefix || "") + "Ihr Text ist für einen automatisch erzeugten E-Mail-Entwurf zu lang. Bitte kopieren Sie die Widerrufserklärung mit „Text kopieren“ und senden Sie sie per E-Mail an " + MAIL + ". Erst damit ist der Widerruf übermittelt. Den Eingang bestätige ich Ihnen unverzüglich per E-Mail.");
+      status.focus();
+      return;
+    }
     say((prefix || "") + "Ihr E-Mail-Programm öffnet sich mit der fertigen Widerrufserklärung. Bitte senden Sie die E-Mail ab – erst damit ist der Widerruf übermittelt. Den Eingang bestätige ich Ihnen unverzüglich per E-Mail. Öffnet sich kein E-Mail-Programm, kopieren Sie den Text und senden Sie ihn an " + MAIL + ".");
-    window.location.href = mailHref();
+    window.location.href = href;
   }
 
   confirmBtn.addEventListener("click", function () {
@@ -105,9 +127,12 @@
     }).then(function (result) {
       clearTimeout(timer);
       if (!result.ok || !result.data || !result.data.receivedAt) throw new Error("not confirmed");
+      var received = new Date(result.data.receivedAt);
+      if (isNaN(received.getTime())) received = new Date();   // Eingang ist bestätigt; ein unlesbares Datum darf die Meldung nicht kippen
       review.hidden = true;
-      say("Ihr Widerruf ist eingegangen. Kennung: " + (result.data.id || submission.id) + ". Eingang: " + stamp(new Date(result.data.receivedAt)) + ". " +
+      say("Ihr Widerruf ist eingegangen. Kennung: " + (result.data.id || submission.id) + ". Eingang: " + stamp(received) + ". " +
         (result.data.emailPending ? "Die Eingangsbestätigung per E-Mail folgt." : "Die Eingangsbestätigung wurde an " + submission.email + " gesendet."));
+      status.focus();
     }).catch(function () {
       clearTimeout(timer);
       confirmBtn.disabled = false;

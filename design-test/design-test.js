@@ -2,11 +2,10 @@
  * BLAZERIDGE – Design-Test (design-test/index.html)
  * ----------------------------------------------------------------------------
  * 1  Helfer
- * 2  Login-Link der Kopfzeile (Pfad aus dem Unterordner)
- * 3  Zeichenflächen in die Bildschirme einpassen
- * 4  Szene 1 „Einschalten“: Scroll-Fortschritt -> Zustand, Blitze hinter dem iMac
- * 5  Szene 2 „Studio“: Eingaben -> Live-Vorschau, Effekte, E-Mail-Link
- * 6  Abschnitte beim Hineinscrollen einblenden
+ * 2  Zeichenflächen in die Bildschirme einpassen
+ * 3  Szene 1 „Einschalten“: Scroll-Fortschritt -> Zustand, Blitze hinter dem iMac
+ * 4  Szene 2 „Studio“: Eingaben -> Live-Vorschau, Effekte, E-Mail-Link
+ * 5  Abschnitte beim Hineinscrollen einblenden
  *
  * Sicherheit: Was Besucher eintippen, landet ausschließlich über textContent,
  * setAttribute und CSS-Variablen in der Seite, nie als HTML. Der Zustand lebt
@@ -34,23 +33,7 @@
   };
 
 
-  /* ---------- 2  Login-Link der Kopfzeile ---------- */
-  // Absicherung: Trägt js/auth.js "login.html" bzw. "konto.html" ohne Ordner ein,
-  // führt der Link von hier aus (design-test/) ins Leere – dann kommt ein "../" davor.
-  // Schreibt js/auth.js bereits die vollständige Adresse, bleibt sie unverändert.
-  (() => {
-    const links = $$('[data-auth-nav]');
-    if (!links.length || !('MutationObserver' in window)) return;
-    const fix = (a) => {
-      const href = a.getAttribute('href') || '';
-      if (/^(login|konto)\.html$/.test(href)) a.setAttribute('href', '../' + href);
-    };
-    const mo = new MutationObserver((list) => list.forEach((m) => fix(m.target)));
-    links.forEach((a) => { fix(a); mo.observe(a, { attributes: true, attributeFilter: ['href'] }); });
-  })();
-
-
-  /* ---------- 3  Zeichenflächen einpassen ---------- */
+  /* ---------- 2  Zeichenflächen einpassen ---------- */
   // Jeder Bildschirm (.screen) enthält eine feste Zeichenfläche (.cv, z. B. 1280 × 800).
   // --s = Bildschirmbreite / Flächenbreite; das Layout ist damit auf jedem Gerät gleich.
   const fitScreen = (screen) => {
@@ -72,7 +55,7 @@
   screens.forEach(fitScreen);
 
 
-  /* ---------- 4  Szene 1 „Einschalten“ ---------- */
+  /* ---------- 3  Szene 1 „Einschalten“ ---------- */
   (() => {
     const section = $('#einschalten'), stage = $('#dtStage');
     if (!section || !stage) return;
@@ -340,7 +323,7 @@
   })();
 
 
-  /* ---------- 5  Szene 2 „Studio“ ---------- */
+  /* ---------- 4  Szene 2 „Studio“ ---------- */
   (() => {
     const pv = $('#pv'), panel = $('#dtPanel');
     if (!pv || !panel) return;
@@ -695,7 +678,12 @@
       // jede Eingabe wirkt sofort; die Animation läuft dabei nicht neu an
       input.addEventListener('input', () => {
         const clean = tidy(input.value, LIMITS[key]);
-        if (clean !== input.value) input.value = clean;
+        if (clean !== input.value) {
+          // Schreibmarke an ihrer Stelle halten (sonst springt sie ans Ende)
+          const pos = tidy(input.value.slice(0, input.selectionStart || 0), LIMITS[key]).length;
+          input.value = clean;
+          try { input.setSelectionRange(pos, pos); } catch (e) {}
+        }
         state[key] = clean;
         if (pv.dataset.state === 'intro') settle();
         renderText(key); renderCount(key); renderMail();
@@ -843,7 +831,7 @@
   })();
 
 
-  /* ---------- 6  Abschnitte einblenden ---------- */
+  /* ---------- 5  Abschnitte einblenden ---------- */
   (() => {
     const items = $$('.reveal');
     if (!items.length) return;

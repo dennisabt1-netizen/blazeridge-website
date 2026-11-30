@@ -30,6 +30,8 @@
   pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(246,242,247,0.12); font: 400 15px/1.55 Inter, system-ui, sans-serif; color: #F6F2F7; }
   .status { margin-top: 20px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(57,255,122,0.4); background: rgba(57,255,122,0.07); color: #F6F2F7; }
   .status:empty { display: none; }
+  .status.is-error { border-color: rgba(255,106,26,0.6); background: rgba(255,106,26,0.08); }
+  [aria-invalid="true"] { border-color: #FF6A1A; }
   [hidden] { display: none !important; }
   footer a[href$="widerruf.html"], .switch a[href$="widerruf.html"], .site-menu__legal a[href$="widerruf.html"] { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid #FF6A1A; border-radius: 999px; color: #F6F2F7; font-weight: 700; text-decoration: none; }
 </style>
@@ -41,9 +43,9 @@
 <a class="back" href="shop.html">← Zurück zum Shop</a>
 <h1>Vertrag widerrufen</h1>
 <p>Hier können Sie als Verbraucher einen Vertrag aus dem BlazeRidge-Shop oder einen Teil davon widerrufen. Die Einzelheiten zum Widerrufsrecht stehen in der <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a>.</p>
-<noscript><p>Für das Formular ist JavaScript nötig. Sie können Ihren Widerruf genauso per E-Mail an <a href="mailto:einkaufnow@outlook.de?subject=Widerruf">einkaufnow@outlook.de</a> erklären.</p></noscript>
+<p id="withdrawal-nojs">Das Formular braucht JavaScript. Erscheint es nicht, können Sie Ihren Widerruf genauso per E-Mail an <a href="mailto:einkaufnow@outlook.de?subject=Widerruf">einkaufnow@outlook.de</a> erklären.</p>
 
-<form id="withdrawal-form" novalidate>
+<form id="withdrawal-form" novalidate hidden>
   <label for="w-name">Vor- und Nachname</label>
   <input id="w-name" name="name" required maxlength="120" autocomplete="name">
   <label for="w-order">Vertrag oder Vertragsteil</label>
@@ -64,7 +66,7 @@
   </div>
 </section>
 
-<div class="status" id="withdrawal-status" role="status" aria-live="polite"></div>
+<div class="status" id="withdrawal-status" role="status" aria-live="polite" tabindex="-1"></div>
 <div class="row" id="withdrawal-after" hidden>
   <a class="btn" id="withdrawal-mail" href="mailto:einkaufnow@outlook.de">E-Mail erneut öffnen</a>
   <button class="btn btn-ghost" id="withdrawal-copy" type="button">Text kopieren</button>
