@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vertrag widerrufen – BlazeRidge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="media/fonts/fonts.css" rel="stylesheet">
+<style>
+  html, body { background: #07060A; }
+  body { margin: 0; color: #F6F2F7; font: 400 16px/1.65 Inter, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  a { color: #FF6A1A; }
+  .back { display: inline-block; margin-bottom: 32px; text-decoration: none; font-weight: 600; }
+  h1 { font: 400 clamp(44px, 9vw, 84px)/1 Anton, Impact, sans-serif; text-transform: uppercase; margin: 0 0 32px; }
+  h2 { font: 800 20px/1.3 Saira, sans-serif; margin: 40px 0 8px; }
+  p, li { color: rgba(246,242,247,0.78); }
+  :focus-visible { outline: 2px solid #FF6A1A; outline-offset: 3px; border-radius: 6px; }
+  footer { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; border-top: 1px solid rgba(246,242,247,0.12); font-size: 13px; color: rgba(246,242,247,0.64); display: flex; gap: 16px; flex-wrap: wrap; }
+  form, .review { display: grid; gap: 8px; margin-top: 24px; }
+  label { font-weight: 600; margin-top: 12px; }
+  input, textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(246,242,247,0.28); background: rgba(255,255,255,0.05); color: #F6F2F7; font: inherit; }
+  textarea { min-height: 96px; resize: vertical; }
+  .hint { margin: 0; font-size: 14px; color: rgba(246,242,247,0.7); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #FF6A1A; color: #140700; font: 600 15px/1 Inter, system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: #F6F2F7; border: 1px solid rgba(246,242,247,0.28); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(246,242,247,0.12); font: 400 15px/1.55 Inter, system-ui, sans-serif; color: #F6F2F7; }
+  .status { margin-top: 20px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(57,255,122,0.4); background: rgba(57,255,122,0.07); color: #F6F2F7; }
+  .status:empty { display: none; }
+  [hidden] { display: none !important; }
+</style>
+<link href="site-bg.css" rel="stylesheet">
+</head>
+<body class="has-home-bg">
+<div class="home-stage" aria-hidden="true"><div class="glow"></div><div class="film"></div><div class="shade"></div><div class="grain"></div></div>
+<main>
+<a class="back" href="shop.html">← Zurück zum Shop</a>
+<h1>Vertrag widerrufen</h1>
+<p>Hier können Sie als Verbraucher einen Vertrag aus dem BlazeRidge-Shop oder einen Teil davon widerrufen. Die Einzelheiten zum Widerrufsrecht stehen in der <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a>.</p>
+<noscript><p>Für das Formular ist JavaScript nötig. Sie können Ihren Widerruf genauso per E-Mail an <a href="mailto:einkaufnow@outlook.de?subject=Widerruf">einkaufnow@outlook.de</a> erklären.</p></noscript>
+
+<form id="withdrawal-form" novalidate>
+  <label for="w-name">Vor- und Nachname</label>
+  <input id="w-name" name="name" required maxlength="120" autocomplete="name">
+  <label for="w-order">Vertrag oder Vertragsteil</label>
+  <textarea id="w-order" name="order" required maxlength="750" aria-describedby="w-order-hint"></textarea>
+  <p class="hint" id="w-order-hint">Zum Beispiel: Produkt (Starter, Producer, Studio, Video-Briefing-Set, Firmenvideo-Pilot) und Bestelldatum oder die Belegnummer von Stripe. Bitte keine Zahlungsdaten angeben.</p>
+  <label for="w-email">E-Mail-Adresse für die Eingangsbestätigung</label>
+  <input id="w-email" name="email" type="email" required maxlength="254" autocomplete="email">
+  <div class="row"><button class="btn" type="submit">Weiter zur Bestätigung</button></div>
+</form>
+
+<section class="review" id="withdrawal-review" hidden aria-labelledby="w-review-title">
+  <h2 id="w-review-title" tabindex="-1">Widerruf prüfen</h2>
+  <pre id="withdrawal-summary"></pre>
+  <div class="row">
+    <button class="btn" id="withdrawal-confirm" type="button">Widerruf bestätigen</button>
+    <button class="btn btn-ghost" id="withdrawal-edit" type="button">Angaben ändern</button>
+  </div>
+</section>
+
+<div class="status" id="withdrawal-status" role="status" aria-live="polite"></div>
+<div class="row" id="withdrawal-after" hidden>
+  <a class="btn" id="withdrawal-mail" href="mailto:einkaufnow@outlook.de">E-Mail erneut öffnen</a>
+  <button class="btn btn-ghost" id="withdrawal-copy" type="button">Text kopieren</button>
+</div>
+</main>
+<footer><span>© 2026 BlazeRidge</span><a href="impressum.html">Impressum</a><a href="agb.html">AGB</a><a href="widerrufsbelehrung.html">Widerrufsbelehrung</a><a href="widerruf.html">Vertrag widerrufen</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script src="js/shop-config.js"></script>
+<script src="js/withdrawal.js"></script>
+</body>
+</html>
