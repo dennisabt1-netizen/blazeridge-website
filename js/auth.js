@@ -36,15 +36,20 @@
     return { url: url, key: key, configured: !reason, reason: reason };
   }
 
+  // Wurzel der Website, berechnet aus dem Pfad dieses Skripts (js/auth.js).
+  // So stimmen die Links in der Navigation auch auf Seiten in Unterordnern.
+  var SITE_ROOT = (function () {
+    try { return new URL("../", document.currentScript.src).href; }
+    catch (e) { return new URL("./", document.baseURI).href; }
+  })();
+
   function paintNav(loggedIn) {
-    var file = location.pathname.split("/").pop();
-    var here = file || "index.html";
-    var href = loggedIn ? "konto.html" : "login.html";
+    var target = new URL(loggedIn ? "konto.html" : "login.html", SITE_ROOT);
     var label = loggedIn ? "Konto" : "Login";
     document.querySelectorAll("[data-auth-nav]").forEach(function (a) {
       a.textContent = label;
-      a.setAttribute("href", href);
-      if (here === href) a.setAttribute("aria-current", "page");
+      a.setAttribute("href", target.href);
+      if (location.pathname === target.pathname) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   }

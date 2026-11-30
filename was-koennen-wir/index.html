@@ -9,6 +9,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../media/fonts/fonts.css">
 <link rel="stylesheet" href="assets/effects.css">
+<link rel="stylesheet" href="../site-menu.css">
 <style>
 html, body { background: #07060A; }
 :root {
@@ -293,10 +294,11 @@ footer a { color: var(--ink); } footer a:hover { color: var(--green); }
     <a href="../#serien">Serien</a>
     <a href="../shop.html" data-shop-nav>Shop</a>
     <a href="../webdesign/">Webdesign</a>
+    <a href="../design-test/">Design-Test</a>
     <a href="./" aria-current="page">Was können wir</a>
     <a href="../login.html" data-auth-nav>Login</a>
   </nav>
-  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener">Folgen
+  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="BlazeRidge auf TikTok folgen">Folgen
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
   </a>
 </header>
@@ -666,5 +668,6 @@ footer a { color: var(--ink); } footer a:hover { color: var(--green); }
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
+<script src="../site-menu.js" defer></script>
 </body>
 </html>

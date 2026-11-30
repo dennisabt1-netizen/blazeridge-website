@@ -110,7 +110,7 @@
     panel.appendChild(el("div", { "class": "site-menu__flash", "aria-hidden": "true" }));
 
     var top = el("div", { "class": "site-menu__top" });
-    var closeBtn = el("button", { type: "button", "class": "menu-btn site-menu__close", "aria-label": "Menü schließen" });
+    var closeBtn = el("button", { type: "button", "class": "site-menu__close", "aria-label": "Menü schließen" });
     closeBtn.appendChild(bars());
     top.appendChild(closeBtn);
     top.appendChild(el("p", { "class": "site-menu__title", id: TITLE_ID }, "Menü"));
@@ -180,7 +180,7 @@
       markCurrent();
     }
 
-    // Login oder Konto: nur wenn js/auth.js geladen und eingerichtet ist.
+    // Login oder Konto: nur wenn js/auth.js geladen und eingerichtet ist. Einmal je Seitenaufruf.
     function syncAccount() {
       var auth = window.BlazeAuth;
       if (!auth || typeof auth.client !== "function") return;
@@ -228,19 +228,31 @@
       closing = false;
       dialog.classList.remove("is-closing");
       markCurrent();
-      syncAccount();
       align();
       lock();
       btn.setAttribute("aria-expanded", "true");
       try { dialog.showModal(); }
-      catch (e) { unlock(); btn.setAttribute("aria-expanded", "false"); return; }
+      catch (e) { tidy(); return; }
       scroller.scrollTop = 0;
       window.addEventListener("resize", align);
     }
 
-    function finish() {
+    // Aufräumen nach dem Schließen. Läuft auch, wenn der Browser das Menü selbst schließt.
+    function tidy() {
+      if (dialog.open) return;
       clearTimeout(closeTimer);
-      if (dialog.open) dialog.close();                           // löst "close" aus, dort wird aufgeräumt
+      closing = false;
+      dialog.classList.remove("is-closing");
+      window.removeEventListener("resize", align);
+      unlock();
+      if (btn.getAttribute("aria-expanded") !== "true") return;
+      btn.setAttribute("aria-expanded", "false");
+      try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+    }
+
+    function finish() {
+      if (dialog.open) dialog.close();
+      tidy();
     }
 
     function close(instant) {
@@ -258,15 +270,7 @@
       if (closing && e.target === dialog) finish();
     });
 
-    dialog.addEventListener("close", function () {
-      clearTimeout(closeTimer);
-      closing = false;
-      dialog.classList.remove("is-closing");
-      window.removeEventListener("resize", align);
-      unlock();
-      btn.setAttribute("aria-expanded", "false");
-      try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
-    });
+    dialog.addEventListener("close", tidy);
 
     // Esc: erst die Schließ-Animation, dann zu.
     dialog.addEventListener("cancel", function (e) {
@@ -285,17 +289,27 @@
       if (!a) return;
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var u = new URL(a.href);
-      if (a.target !== "_blank" && !u.hash && pageKey(u) === pageKey(location)) {
-        // Die Seite ist schon offen: nicht neu laden, nur nach oben.
-        e.preventDefault();
-        var lenis = window.__lenis;
-        if (lenis && typeof lenis.scrollTo === "function") lenis.scrollTo(0, { immediate: true, force: true });
-        else window.scrollTo(0, 0);
-        if (location.hash) {
-          try { history.replaceState(history.state, "", location.pathname + location.search); } catch (err) {}
+      if (a.target !== "_blank" && pageKey(u) === pageKey(location)) {
+        if (!u.hash) {
+          // Die Seite ist schon offen: nicht neu laden, nur nach oben.
+          e.preventDefault();
+          var lenis = window.__lenis;
+          if (lenis && typeof lenis.scrollTo === "function") lenis.scrollTo(0, { immediate: true, force: true });
+          else window.scrollTo(0, 0);
+          if (location.hash) {
+            try { history.replaceState(history.state, "", location.pathname + location.search); } catch (err) {}
+          }
+        } else if (u.pathname !== location.pathname) {
+          // Dieselbe Seite unter anderem Namen (/index.html statt /): springen statt neu laden.
+          e.preventDefault();
+          if (location.hash !== u.hash) location.hash = u.hash;
+          else {
+            var target = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+            if (target) target.scrollIntoView();
+          }
         }
       }
-      close();                                                   // Sprungmarken (#videos …) scrollt der Browser selbst
+      close();                                                   // Sprungmarken (#videos …) scrollt sonst der Browser selbst
     });
 
     // Auf Touch-Geräten darf die Seite hinter dem Menü nicht mitrollen.

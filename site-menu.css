@@ -1,0 +1,453 @@
+/* ============================================================================
+   BLAZERIDGE – Drei-Striche-Menü (gehört zu site-menu.js)
+   ----------------------------------------------------------------------------
+   1  Kopfzeile: gemeinsame Platzregeln für alle Seiten mit header.nav
+   2  Knopf mit den drei Strichen
+   3  Menü: dialog.site-menu
+   4  Bewegung
+   5  Weniger Bewegung, Kontrastmodus, Druck
+   Farben und Schriften wie auf der Startseite. Alle Klassen beginnen mit
+   menu-btn oder site-menu, damit sie sich mit keiner Seite beißen.
+   ========================================================================== */
+
+/* ---------- 1  Kopfzeile ---------- */
+header.nav { gap: 10px; --menu-slot: 56px; }
+header.nav > .brand { flex: none; margin-right: auto; white-space: nowrap; }
+header.nav > .pill { flex: none; }
+header.nav > .pill a { white-space: nowrap; }
+header.nav > .btn { flex: none; margin-left: auto; min-height: 44px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+
+/* shop.html und danke.html: site-bg.css macht dort jede Kopfzeile "relative".
+   Mit den Abständen der fixierten Kopfzeile rutschte sie dadurch nach rechts
+   aus dem Bild. Hier steht sie wieder fest wie auf allen anderen Seiten. */
+body.has-home-bg > header.nav { position: fixed; z-index: 20; }
+
+/* Platz für den Knopf freihalten, bis site-menu.js ihn einsetzt.
+   So springt die Marke beim Laden nicht. Ohne JavaScript greift die Regel nicht. */
+@media (scripting: enabled) {
+  header.nav > .brand:first-child { margin-left: var(--menu-slot); }
+}
+
+/* Videos, Aktuell und Serien stehen im Menü. In der Pill bleiben sie nur,
+   solange alle acht Punkte bequem nebeneinander passen. */
+@media (max-width: 1319px) {
+  header.nav > .pill a[href$="#videos"],
+  header.nav > .pill a[href$="#tauchgang"],
+  header.nav > .pill a[href$="#serien"] { display: none; }
+}
+@media (max-width: 1100px) {
+  header.nav > .pill { gap: 2px; padding: 4px; }
+  header.nav > .pill a { padding: 8px 9px; font-size: 12.5px; }
+}
+/* Ohne JavaScript gibt es kein Menü. Dann bleiben die drei Punkte in der Pill,
+   solange sie daneben Platz haben (ab 1000px, bis 1179px in der engeren Form). */
+@media (scripting: none) and (min-width: 1000px) and (max-width: 1319px) {
+  header.nav > .pill a[href$="#videos"],
+  header.nav > .pill a[href$="#tauchgang"],
+  header.nav > .pill a[href$="#serien"] { display: inline; }
+}
+@media (scripting: none) and (min-width: 1101px) and (max-width: 1179px) {
+  header.nav > .pill { gap: 2px; padding: 4px; }
+  header.nav > .pill a { padding: 8px 9px; font-size: 12.5px; }
+}
+@media (max-width: 860px) {
+  header.nav { gap: 8px; --menu-slot: 52px; }
+  header.nav > .menu-btn { margin-right: 0; }
+  header.nav > .brand { font-size: 16px; letter-spacing: 0.08em; gap: 8px; }
+  header.nav > .btn { padding: 0 12px; }
+  header.nav > .pill a { padding: 8px 6px; font-size: 12px; }
+}
+/* Handy: in der Pill nur Shop und Login, alles andere steht im Menü. */
+@media (max-width: 760px) {
+  header.nav > .pill a:not([data-auth-nav]):not([data-shop-nav]) { display: none; }
+}
+/* Schmale Handys: "Folgen" zeigt nur noch den Pfeil (Name steht im aria-label). */
+@media (max-width: 460px) {
+  header.nav > .btn { width: 44px; padding: 0; gap: 0; justify-content: center; font-size: 0; }
+}
+@media (max-width: 400px) {
+  header.nav > .brand { font-size: 14px; letter-spacing: 0.06em; gap: 6px; }
+  header.nav > .brand svg { width: 22px; height: 22px; }
+}
+@media (max-width: 374px) {
+  header.nav { gap: 6px; --menu-slot: 50px; }
+  header.nav > .brand { font-size: 13px; letter-spacing: 0.04em; gap: 5px; }
+  header.nav > .brand svg { width: 20px; height: 20px; }
+  header.nav > .pill a { padding: 8px 5px; }
+}
+/* Sehr schmale Geräte: "Folgen" weicht, TikTok steht im Menü. */
+@media (max-width: 349px) {
+  header.nav > .btn { display: none; }
+}
+
+/* ---------- 2  Knopf ---------- */
+/* .menu-btn sitzt in der Kopfzeile, .site-menu__close ist derselbe Knopf im Menü. */
+.menu-btn,
+.site-menu__close {
+  --m-ink: #F6F2F7;
+  --m-line: rgba(246, 242, 247, 0.12);
+  --m-accent: #FF6A1A;
+  --m-neon: #39FF7A;
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--m-line);
+  border-radius: 50%;
+  background: rgba(20, 16, 24, 0.5);
+  color: var(--m-ink);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: border-color .3s, background .3s, box-shadow .4s;
+}
+.menu-btn { margin-right: 2px; }
+header.nav > .menu-btn { animation: site-menu-btn .5s var(--m-ease) both; }
+
+.menu-btn__bars { position: relative; display: block; width: 18px; height: 14px; }
+.menu-btn__bars i {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .5s var(--m-ease), opacity .3s, background .3s, box-shadow .3s;
+}
+/* drei Striche, der mittlere kürzer */
+.menu-btn__bars i:nth-child(1) { transform: translateY(-6px) rotate(0deg) scaleX(1); }
+.menu-btn__bars i:nth-child(2) { transform: scaleX(0.62); transform-origin: 0 50%; }
+.menu-btn__bars i:nth-child(3) { transform: translateY(6px) rotate(0deg) scaleX(1); }
+
+/* offen: die Striche werden zum X */
+.menu-btn[aria-expanded="true"] .menu-btn__bars i:nth-child(1),
+.site-menu__close .menu-btn__bars i:nth-child(1) { transform: translateY(0) rotate(45deg) scaleX(1.12); }
+.menu-btn[aria-expanded="true"] .menu-btn__bars i:nth-child(2),
+.site-menu__close .menu-btn__bars i:nth-child(2) { transform: scaleX(0); opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-btn__bars i:nth-child(3),
+.site-menu__close .menu-btn__bars i:nth-child(3) { transform: translateY(0) rotate(-45deg) scaleX(1.12); }
+
+/* neongrüner Schimmer */
+@media (hover: hover) {
+  .menu-btn:hover,
+  .site-menu__close:hover { border-color: rgba(57, 255, 122, 0.5); background: rgba(20, 16, 24, 0.72); box-shadow: 0 0 0 1px rgba(57, 255, 122, 0.1), 0 0 26px -4px rgba(57, 255, 122, 0.6); }
+  .menu-btn:hover .menu-btn__bars i,
+  .site-menu__close:hover .menu-btn__bars i { background: #EAFFF0; box-shadow: 0 0 10px rgba(57, 255, 122, 0.95), 0 0 2px var(--m-neon); }
+  .menu-btn[aria-expanded="false"]:hover .menu-btn__bars i:nth-child(2) { transform: scaleX(1); }
+}
+.menu-btn:active,
+.site-menu__close:active { background: rgba(57, 255, 122, 0.12); }
+.menu-btn:focus-visible,
+.site-menu__close:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 3px; border-radius: 50%; }
+
+/* ---------- 3  Menü ---------- */
+html.site-menu-open { overflow: hidden; }
+html.site-menu-open.site-menu-bar { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) {
+  html.site-menu-open.site-menu-bar body { padding-right: var(--site-menu-bar, 0px); }
+  html.site-menu-open.site-menu-bar header.nav { right: calc(var(--pad, 20px) + var(--site-menu-bar, 0px)); }
+}
+
+.site-menu {
+  --m-ink: #F6F2F7;
+  --m-muted: rgba(246, 242, 247, 0.64);
+  --m-line: rgba(246, 242, 247, 0.12);
+  --m-accent: #FF6A1A;
+  --m-neon: #39FF7A;
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Lage des Knopfs in der Kopfzeile; site-menu.js trägt die echten Werte ein */
+  --menu-x: clamp(20px, 5vw, 72px);
+  --menu-y: 22px;
+  position: fixed;
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: min(440px, 92vw);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--m-ink);
+  font: 400 16px/1.5 Inter, system-ui, sans-serif;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  box-shadow: 40px 0 120px -30px rgba(0, 0, 0, 0.9);
+}
+.site-menu *, .site-menu *::before, .site-menu *::after { box-sizing: border-box; }
+
+/* abgedunkelter, weichgezeichneter Hintergrund */
+.site-menu::backdrop {
+  background: rgba(5, 4, 8, 0.62);
+  -webkit-backdrop-filter: blur(10px) saturate(110%);
+  backdrop-filter: blur(10px) saturate(110%);
+}
+
+/* feine neongrüne Kante rechts, läuft unten ins Orange */
+.site-menu::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(57, 255, 122, 0) 0%, rgba(57, 255, 122, 0.9) 12%, rgba(57, 255, 122, 0.5) 58%, rgba(255, 106, 26, 0.6) 100%);
+  box-shadow: 0 0 14px rgba(57, 255, 122, 0.45);
+}
+
+.site-menu__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(130% 42% at 16% 108%, rgba(255, 106, 26, 0.46), rgba(255, 106, 26, 0.12) 46%, rgba(255, 106, 26, 0) 74%),
+    radial-gradient(70% 34% at 104% -4%, rgba(57, 255, 122, 0.1), rgba(57, 255, 122, 0) 70%),
+    linear-gradient(180deg, rgba(11, 9, 15, 0.93), rgba(7, 6, 10, 0.96));
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+/* Korn wie auf der Startseite */
+.site-menu__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* ein kurzer Blitz-Schimmer beim Öffnen */
+.site-menu__flash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(104deg, rgba(57, 255, 122, 0) 34%, rgba(57, 255, 122, 0.16) 44%, rgba(214, 255, 228, 0.4) 50%, rgba(57, 255, 122, 0.16) 56%, rgba(57, 255, 122, 0) 66%);
+}
+
+.site-menu__top {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--menu-y) 24px 16px var(--menu-x);
+}
+.site-menu__title {
+  margin: 0;
+  padding: 0;
+  font: 800 12px/1 Saira, Inter, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+
+.site-menu__scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 24px var(--menu-x);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 242, 247, 0.22) transparent;
+}
+
+.site-menu__nav { display: block; }
+.site-menu__list, .site-menu__legal, .site-menu__social { list-style: none; margin: 0; padding: 0; }
+.site-menu__list li, .site-menu__legal li, .site-menu__social li { margin: 0; padding: 0; }
+
+.site-menu__link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 48px;
+  padding: 6px 0;
+  color: var(--m-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .45s var(--m-ease), color .3s;
+}
+.site-menu__num {
+  flex: none;
+  width: 24px;
+  font: 600 12px/1 Saira, Inter, sans-serif;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(246, 242, 247, 0.42);
+  transition: color .3s;
+}
+.site-menu__label {
+  position: relative;
+  font: 400 clamp(30px, 6vw, 46px)/1.04 Anton, Impact, sans-serif;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+}
+.site-menu__label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--m-neon);
+  box-shadow: 0 0 10px rgba(57, 255, 122, 0.7);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .5s var(--m-ease);
+}
+.site-menu__tag {
+  align-self: flex-start;
+  margin: 0.55em 0 0 -4px;
+  padding: 4px 6px 3px 8px;
+  border: 1px solid rgba(57, 255, 122, 0.55);
+  border-radius: 999px;
+  background: rgba(57, 255, 122, 0.08);
+  color: var(--m-neon);
+  font: 800 10px/1 Saira, Inter, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(57, 255, 122, 0.6);
+}
+
+/* Hover und Fokus: 8px nach rechts, orange, der neongrüne Strich wächst.
+   Hover nur mit Maus, damit auf Touch-Geräten nichts hängen bleibt. */
+@media (hover: hover) {
+  .site-menu__link:hover { transform: translateX(8px); color: var(--m-accent); }
+  .site-menu__link:hover .site-menu__num { color: var(--m-neon); }
+  .site-menu__link:hover .site-menu__label::after { transform: scaleX(1); }
+}
+.site-menu__link:focus-visible,
+.site-menu__link:active { transform: translateX(8px); color: var(--m-accent); }
+.site-menu__link:focus-visible .site-menu__num,
+.site-menu__link:active .site-menu__num { color: var(--m-neon); }
+.site-menu__link:focus-visible .site-menu__label::after,
+.site-menu__link:active .site-menu__label::after { transform: scaleX(1); }
+.site-menu__link:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 4px; border-radius: 6px; }
+
+/* die Seite, auf der man gerade ist */
+.site-menu__link[aria-current="page"] .site-menu__num { color: var(--m-accent); }
+.site-menu__link[aria-current="page"] .site-menu__label::after { transform: scaleX(1); }
+
+.site-menu__foot { margin-top: auto; padding-top: 28px; }
+.site-menu__legal { display: flex; flex-wrap: wrap; gap: 0 18px; padding-top: 12px; border-top: 1px solid var(--m-line); }
+.site-menu__social { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.site-menu__legal a,
+.site-menu__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--m-muted);
+  text-decoration: none;
+  transition: color .3s;
+}
+.site-menu__social a { color: var(--m-ink); font-weight: 600; }
+.site-menu__social svg { flex: none; width: 16px; height: 16px; }
+@media (hover: hover) {
+  .site-menu__legal a:hover { color: var(--m-ink); }
+  .site-menu__social a:hover { color: var(--m-accent); }
+}
+.site-menu__legal a:focus-visible,
+.site-menu__legal a:active,
+.site-menu__legal a[aria-current="page"] { color: var(--m-ink); }
+.site-menu__social a:focus-visible,
+.site-menu__social a:active { color: var(--m-accent); }
+.site-menu__legal a:focus-visible,
+.site-menu__social a:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 2px; border-radius: 6px; }
+
+/* breite Fenster: die Nummern stehen im Rand, die Punkte beginnen genau unter dem Knopf */
+@media (min-width: 1120px) {
+  .site-menu__link { margin-left: -38px; }
+}
+
+/* niedrige Fenster: Punkte etwas kleiner, damit möglichst alles ohne Rollen passt */
+@media (max-height: 880px) {
+  .site-menu__label { font-size: clamp(30px, min(6vw, 5.2vh), 46px); }
+  .site-menu__foot { padding-top: 18px; }
+}
+@media (max-height: 700px) {
+  .site-menu__link { min-height: 44px; padding: 4px 0; }
+  .site-menu__top { padding-bottom: 8px; }
+  .site-menu__scroll { padding-top: 6px; padding-bottom: 14px; }
+}
+
+/* ---------- 4  Bewegung ---------- */
+.site-menu[open] { animation: site-menu-in .55s var(--m-ease) both; }
+.site-menu[open]::backdrop { animation: site-menu-fade .5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.site-menu[open]::after { animation: site-menu-edge .9s .12s linear both; }
+.site-menu[open] .site-menu__flash { animation: site-menu-flash .85s .16s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+/* Punkte erscheinen gestaffelt, je 40 ms versetzt */
+.site-menu[open] .site-menu__list li,
+.site-menu[open] .site-menu__foot { animation: site-menu-item .6s var(--m-ease) both; animation-delay: calc(120ms + var(--i, 0) * 40ms); }
+.site-menu[open] .site-menu__close .menu-btn__bars i:nth-child(1) { animation: site-menu-x1 .55s .12s var(--m-ease) backwards; }
+.site-menu[open] .site-menu__close .menu-btn__bars i:nth-child(2) { animation: site-menu-x2 .4s .12s var(--m-ease) backwards; }
+.site-menu[open] .site-menu__close .menu-btn__bars i:nth-child(3) { animation: site-menu-x3 .55s .12s var(--m-ease) backwards; }
+
+.site-menu.is-closing { animation: site-menu-out .32s cubic-bezier(0.6, 0, 0.8, 0.25) both; }
+.site-menu.is-closing::backdrop { animation: site-menu-fade-out .32s ease both; }
+.site-menu.is-closing::after { animation: none; }
+
+@keyframes site-menu-btn { from { opacity: 0; transform: scale(0.8); } }
+@keyframes site-menu-in { from { transform: translateX(-104%); } to { transform: translateX(0); } }
+@keyframes site-menu-out { from { transform: translateX(0); } to { transform: translateX(-104%); } }
+@keyframes site-menu-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes site-menu-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes site-menu-item { from { opacity: 0; transform: translateX(-26px); } }
+@keyframes site-menu-edge { 0% { opacity: 0; } 18% { opacity: 1; } 30% { opacity: 0.35; } 46% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes site-menu-flash {
+  0% { opacity: 0; transform: translateX(-70%); }
+  12% { opacity: 1; }
+  22% { opacity: 0.25; }
+  34% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateX(70%); }
+}
+@keyframes site-menu-x1 { from { transform: translateY(-6px) rotate(0deg) scaleX(1); } }
+@keyframes site-menu-x2 { from { transform: scaleX(0.62); opacity: 1; } }
+@keyframes site-menu-x3 { from { transform: translateY(6px) rotate(0deg) scaleX(1); } }
+
+/* ---------- 5  Weniger Bewegung, Kontrastmodus, Druck ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn, .menu-btn *,
+  .site-menu, .site-menu::after, .site-menu *, .site-menu *::before, .site-menu *::after { animation: none !important; transition: none !important; }
+  .site-menu::backdrop { animation: none !important; }
+  .site-menu__link:hover, .site-menu__link:focus-visible, .site-menu__link:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .menu-btn, .site-menu__close { border-color: ButtonText; }
+  .menu-btn__bars i { background: ButtonText; forced-color-adjust: none; }
+  .site-menu { border-right: 1px solid CanvasText; }
+  .site-menu__panel { background: Canvas; }
+}
+@media print {
+  .menu-btn, .site-menu { display: none !important; }
+}
