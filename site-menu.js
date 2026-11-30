@@ -44,7 +44,8 @@
     { label: "Impressum", href: "impressum.html" },
     { label: "Datenschutz", href: "datenschutz.html" },
     { label: "AGB", href: "agb.html" },
-    { label: "Widerruf", href: "widerrufsbelehrung.html" }
+    { label: "Widerrufsbelehrung", href: "widerrufsbelehrung.html" },
+    { label: "Vertrag widerrufen", href: "widerruf.html" }
   ];
 
   var SOCIAL = [

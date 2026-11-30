@@ -104,7 +104,7 @@
     if (!clientPromise) {
       clientPromise = new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = new URL("js/vendor/supabase.js", document.baseURI).href;
+        s.src = new URL("js/vendor/supabase.js", SITE_ROOT).href;
         s.async = true;
         s.onload = function () {
           var api = window.supabase;

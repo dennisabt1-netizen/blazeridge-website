@@ -40,11 +40,11 @@
     <strong>Download</strong>
     <p id="delivery-text">Die bezahlten Dateien liegen nicht öffentlich auf dieser Website. Nach erfolgreicher Zahlung erscheint dein Download hier.</p>
   </div>
-  <p class="switch"><a href="shop.html">Zurück zum Shop</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerruf</a></p>
+  <p class="switch"><a href="shop.html">Zurück zum Shop</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a></p>
 </main>
 <footer>
   <span>© 2026 BlazeRidge</span>
-  <span>Videos mit KI-Bildern + KI-Stimme · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerruf</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  <span>Videos mit KI-Bildern + KI-Stimme · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
 </footer>
 <script src="js/shop-config.js"></script>
 <script>
@@ -80,7 +80,7 @@
       box.textContent = (result.data && result.data.message) || "Die Datei ist noch nicht hinterlegt. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
     })
     .catch(function () {
-      box.textContent = "Der Download-Dienst antwortet gerade nicht. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
+      box.textContent = "Der Download-Dienst antwortet gerade nicht. Deine Zahlung ist davon nicht betroffen. Lade diese Seite in ein paar Minuten neu. Klappt es dann nicht, schreib an einkaufnow@outlook.de und nenne das Produkt und das Kaufdatum – du bekommst die Datei per E-Mail.";
     });
 })();
 </script>
