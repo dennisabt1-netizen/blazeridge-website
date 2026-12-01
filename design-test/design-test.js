@@ -147,7 +147,6 @@
       // 0.10–0.20  Einschalten: Linie waagerecht, dann senkrecht, Flackern, Licht blüht auf
       const l1 = seg(p, 0.10, 0.135), l2 = seg(p, 0.135, 0.168), fade = seg(p, 0.168, 0.21);
       let wo = p < 0.10 ? 0 : 1 - fade;
-      if (fade > 0 && fade < 1) wo *= 0.8 + 0.2 * Math.sin(p * 2600);
       put(white, 'transform', 'scale(' + easeOut(l1).toFixed(4) + ',' + lerp(0.008, 1, l2 * l2 * l2).toFixed(4) + ')');
       put(white, 'opacity', wo.toFixed(3));
       put(off, 'opacity', (1 - seg(p, 0.15, 0.168)).toFixed(3));
@@ -256,7 +255,7 @@
       if (armed && p >= 0.15) { armed = false; if (p < 0.27) strike(); }
       else if (!armed && p < 0.11) armed = true;
       if (p < 0.6 && now > nextIdle) {
-        if (nextIdle) idleBolt();
+        if (nextIdle && !doc.documentElement.classList.contains('motion-off')) idleBolt();
         nextIdle = now + 2400 + Math.random() * 4200;
       }
       drawBolts();
@@ -316,7 +315,30 @@
     doc.addEventListener('visibilitychange', kick);
     let resizeTimer = 0;
     const remeasure = () => { if (active) { measure(); kick(); } };
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(remeasure, 80); });
+    // Ändert sich die Fensterhöhe (Drehen, Tastatur), bleibt man an derselben Stelle der Seite.
+    let keepP = null, anchor = null, anchorFrac = 0;
+    const mark = () => {
+      const total = section.offsetHeight - stage.offsetHeight, y = window.scrollY - section.offsetTop;
+      if (y <= total) { keepP = total > 0 ? clamp(y / total) : 0; anchor = null; return; }
+      keepP = null;
+      const pvw = doc.getElementById('dtPreview'), pn = doc.getElementById('dtPanel');
+      const a = pvw ? pvw.getBoundingClientRect() : null, b = pn ? pn.getBoundingClientRect() : null;
+      const inPanel = b && b.top < window.innerHeight && b.bottom > 0;
+      const px = inPanel ? b.left + b.width / 2 : window.innerWidth / 2;
+      const stacked = a && b && Math.abs(a.left - b.left) < a.width / 2;
+      const py = Math.min(window.innerHeight - 6, Math.max(window.innerHeight * 0.6, stacked && a.top <= 1 ? a.bottom + 20 : 0));
+      anchor = doc.elementFromPoint(px, py);
+      if (anchor && pvw && pvw.contains(anchor)) anchor = null;
+      anchorFrac = anchor ? anchor.getBoundingClientRect().top / window.innerHeight : 0;
+    };
+    window.addEventListener('scroll', mark, { passive: true });
+    mark();
+    window.addEventListener('resize', () => {
+      if (keepP !== null) window.scrollTo(0, section.offsetTop + keepP * (section.offsetHeight - stage.offsetHeight));
+      else if (anchor && anchor.isConnected) window.scrollBy(0, anchor.getBoundingClientRect().top - anchorFrac * window.innerHeight);
+      mark();
+      clearTimeout(resizeTimer); resizeTimer = setTimeout(remeasure, 80);
+    });
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(remeasure);
     onMotionChange(setMode);
     setMode();
@@ -360,6 +382,7 @@
     const track = $('#pvTrack'), band = $('#pvBand'), dots = $('#pvDots');
     const navEls = $$('[data-nav]', pv), chipEls = $$('[data-chip]', pv);
     const inputs = { name: $('#f-name'), head: $('#f-head'), sub: $('#f-sub'), btn: $('#f-btn') };
+    Object.keys(inputs).forEach((k) => inputs[k].removeAttribute('maxlength'));   // Grenze setzt tidy() nach Zeichen, nicht nach UTF-16-Einheiten
     const counts = { name: $('#c-name'), head: $('#c-head'), sub: $('#c-sub'), btn: $('#c-btn') };
     const selBranch = $('#f-branch'), colorInput = $('#f-color'), ownRadio = $('#f-own'), ownDot = $('#swOwn'), ownHex = $('#ownHex');
     const tempo = $('#f-tempo'), tempoOut = $('#o-tempo');
@@ -594,9 +617,17 @@
       };
       typeRaf = requestAnimationFrame(frame);
     }
+    // Der ganzflächige Blitz darf höchstens alle 1,5 s aufleuchten (WCAG 2.3.1), auch bei schnellem Abspielen.
+    let lastFlash = -1e9;
+    const flashGuard = () => {
+      const now = performance.now(), quiet = now - lastFlash < 1500;
+      pv.classList.toggle('no-flash', quiet);
+      if (!quiet) lastFlash = now;
+    };
     function replay() {
       settle();
-      if (reduceMQ.matches) return;
+      if (reduceMQ.matches || doc.documentElement.classList.contains('motion-off')) return;
+      flashGuard();
       pv.classList.remove('is-burst');
       pv.dataset.state = 'off';
       void pv.offsetWidth;                                // Neustart der CSS-Animationen erzwingen
@@ -611,6 +642,7 @@
       pv.style.setProperty('--bx', ((b.left + b.width / 2 - r.left) / s).toFixed(1) + 'px');
       pv.style.setProperty('--by', ((b.top + b.height / 2 - r.top) / s).toFixed(1) + 'px');
       pv.classList.remove('is-burst');
+      flashGuard();
       void pv.offsetWidth;
       pv.classList.add('is-burst');
       clearTimeout(burstTimer);
@@ -796,7 +828,16 @@
 
     /* --- pausieren, wenn die Vorschau nicht im Bild ist --- */
     let inView = false, played = false;
-    const pause = () => pv.classList.toggle('is-paused', !inView || doc.hidden);
+    const pause = () => pv.classList.toggle('is-paused', !inView || doc.hidden || doc.documentElement.classList.contains('motion-off'));
+    // Schalter „Bewegung anhalten“ (WCAG 2.2.2)
+    const motionBtn = $('#dtMotion');
+    if (motionBtn) motionBtn.addEventListener('click', () => {
+      const off = doc.documentElement.classList.toggle('motion-off');
+      motionBtn.setAttribute('aria-pressed', String(off));
+      motionBtn.textContent = off ? 'Bewegung fortsetzen' : 'Bewegung anhalten';
+      settle(); pause();
+      say(off ? 'Bewegung angehalten' : 'Bewegung läuft wieder');
+    });
     new IntersectionObserver((entries) => {
       inView = entries[0].isIntersecting;
       pause();
@@ -814,17 +855,22 @@
     stickyVar();
 
     /* --- Start --- */
-    // Formularwerte, die der Browser nach „Zurück“ wiederherstellt, übernehmen
-    Object.keys(inputs).forEach((k) => { state[k] = tidy(inputs[k].value, LIMITS[k]); renderCount(k); });
-    if (BRANCHES[selBranch.value]) state.branch = selBranch.value;
-    const lookNow = lookRadios.find((r) => r.checked), fxNow = fxRadios.find((r) => r.checked), colorNow = colorRadios.find((r) => r.checked);
-    if (lookNow && LOOKS[lookNow.value]) state.look = lookNow.value;
-    if (fxNow && EFFECTS[fxNow.value]) state.fx = fxNow.value;
-    if (HEX.test(colorInput.value)) state.own = colorInput.value.toUpperCase();
-    if (colorNow === ownRadio) { setOwn(state.own); state.color = state.own; state.colorName = ownRadio.dataset.name; }
-    else if (colorNow && HEX.test(colorNow.value)) { state.color = colorNow.value.toUpperCase(); state.colorName = colorNow.dataset.name; }
-    state.tempo = clamp(Number(tempo.value) || 1, 0.5, 2);
-    renderAll();
+    // Formularwerte, die der Browser nach „Zurück“ wiederherstellt, übernehmen.
+    // Radios und Regler stellt er erst nach diesem Skript wieder her, deshalb zusätzlich bei „pageshow“.
+    const adopt = () => {
+      Object.keys(inputs).forEach((k) => { state[k] = tidy(inputs[k].value, LIMITS[k]); renderCount(k); });
+      if (BRANCHES[selBranch.value]) state.branch = selBranch.value;
+      const lookNow = lookRadios.find((r) => r.checked), fxNow = fxRadios.find((r) => r.checked), colorNow = colorRadios.find((r) => r.checked);
+      if (lookNow && LOOKS[lookNow.value]) state.look = lookNow.value;
+      if (fxNow && EFFECTS[fxNow.value]) state.fx = fxNow.value;
+      if (HEX.test(colorInput.value)) state.own = colorInput.value.toUpperCase();
+      if (colorNow === ownRadio) { setOwn(state.own); state.color = state.own; state.colorName = ownRadio.dataset.name; }
+      else if (colorNow && HEX.test(colorNow.value)) { state.color = colorNow.value.toUpperCase(); state.colorName = colorNow.dataset.name; }
+      state.tempo = clamp(Number(tempo.value) || 1, 0.5, 2);
+      renderAll();
+    };
+    adopt();
+    window.addEventListener('pageshow', adopt);
     pv.dataset.state = 'idle';
     // Schriften verändern die Breiten: danach noch einmal einpassen
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => { fitHeadline(); buildBands(); });

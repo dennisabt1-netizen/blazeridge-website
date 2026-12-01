@@ -28,3 +28,5 @@
 }
 .shop-withdraw { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: var(--ink); }
 .shop-withdraw .btn { min-height: 44px; border-color: var(--accent); color: var(--ink); text-decoration: none; }
+.sku .btn[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.sku .btn[aria-busy="true"]::after { content: " …"; }
