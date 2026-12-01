@@ -1,4 +1,5 @@
-// Deploy with: supabase functions deploy deliver --project-ref ubykffpdqvlhuijofmcu
+// Deploy with: supabase functions deploy deliver --no-verify-jwt --project-ref ubykffpdqvlhuijofmcu
+// (--no-verify-jwt ist nötig, weil die Website die Function ohne Anmelde-Token aufruft; siehe SETUP-SHOP.md.)
 // Secret (do not commit): supabase secrets set STRIPE_SECRET_KEY=sk_live_...
 // The key only needs Checkout Session read access. Never put it in the website.
 
@@ -28,7 +29,12 @@ function json(status: number, body: Record<string, unknown>) {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "https://blazeridge.de", "access-control-allow-headers": "authorization, apikey, content-type" } });
-  const sessionId = new URL(req.url).searchParams.get("session_id") || "";
+  const params = new URL(req.url).searchParams;
+  // Erreichbarkeitsprüfung der Shop-Seite: kein Stripe-Aufruf, keine Kundendaten.
+  if (params.get("health") === "1") {
+    return json(200, { ok: true, ready: Boolean(Deno.env.get("STRIPE_SECRET_KEY")) });
+  }
+  const sessionId = params.get("session_id") || "";
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
     return json(400, { message: "Die Sitzungsnummer fehlt oder ist ungültig." });
   }

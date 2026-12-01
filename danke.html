@@ -9,6 +9,7 @@
 <link href="media/fonts/fonts.css" rel="stylesheet">
 <link href="auth.css" rel="stylesheet">
 <link href="site-bg.css" rel="stylesheet">
+<link href="site-menu.css" rel="stylesheet">
 </head>
 <body class="has-home-bg">
 <div class="home-stage" aria-hidden="true"><div class="glow"></div><div class="film"></div><div class="shade"></div><div class="grain"></div></div>
@@ -22,25 +23,28 @@
     <a href="./#tauchgang">Aktuell</a>
     <a href="./#serien">Serien</a>
     <a href="shop.html" data-shop-nav>Shop</a>
+    <a href="webdesign/">Webdesign</a>
+    <a href="design-test/">Design-Test</a>
+    <a href="was-koennen-wir/">Was können wir</a>
     <a href="login.html" data-auth-nav>Login</a>
   </nav>
-  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener">Folgen
+  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="BlazeRidge auf TikTok folgen">Folgen
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
   </a>
 </header>
 <main class="auth-main">
   <p class="kicker">Shop</p>
   <h1>Danke für <em>deinen Kauf.</em></h1>
-  <p class="lead" id="thanks">Stripe zeigt die Zahlungsbestätigung. Der Download erscheint auf dieser Seite direkt nach der Zahlung. Fragen an <a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a> (Impressum).</p>
+  <p class="lead" id="thanks">Nach erfolgreicher Zahlung leitet Stripe dich auf diese Seite weiter. Der Download erscheint hier direkt nach der Zahlung. Fragen an <a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a> (Impressum).</p>
   <div class="notice" id="delivery" role="status">
     <strong>Download</strong>
     <p id="delivery-text">Die bezahlten Dateien liegen nicht öffentlich auf dieser Website. Nach erfolgreicher Zahlung erscheint dein Download hier.</p>
   </div>
-  <p class="switch"><a href="shop.html">Zurück zum Shop</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerruf</a></p>
+  <p class="switch"><a href="shop.html">Zurück zum Shop</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a></p>
 </main>
 <footer>
   <span>© 2026 BlazeRidge</span>
-  <span>Videos mit KI-Bildern + KI-Stimme · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerruf</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  <span>Videos mit KI-Bildern + KI-Stimme · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
 </footer>
 <script src="js/shop-config.js"></script>
 <script>
@@ -52,11 +56,11 @@
   var box = document.getElementById("delivery-text");
   var ready = url.indexOf("https://") === 0 && url.indexOf("supabase.co/functions/") !== -1;
   if (!sid) {
-    box.textContent = "Ohne Sitzungsnummer aus Stripe kann der Download hier nicht erscheinen. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
+    box.textContent = "Ohne Sitzungsnummer aus Stripe kann der Download hier nicht erscheinen. Fragen an einkaufnow@outlook.de.";
     return;
   }
   if (!ready) {
-    box.textContent = "Die Zahlungsbestätigung siehst du bei Stripe. Der Download soll auf dieser Seite direkt nach der Zahlung erscheinen; der Dienst ist noch nicht eingerichtet. Fragen an einkaufnow@outlook.de.";
+    box.textContent = "Der Download soll auf dieser Seite direkt nach der Zahlung erscheinen; der Dienst ist noch nicht eingerichtet. Fragen an einkaufnow@outlook.de.";
     return;
   }
   box.textContent = "Download wird geprüft …";
@@ -73,14 +77,15 @@
         document.getElementById("delivery").appendChild(a);
         return;
       }
-      box.textContent = (result.data && result.data.message) || "Die Datei ist noch nicht hinterlegt. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
+      box.textContent = (result.data && result.data.message) || "Die Datei ist noch nicht hinterlegt. Fragen an einkaufnow@outlook.de.";
     })
     .catch(function () {
-      box.textContent = "Der Download-Dienst antwortet gerade nicht. Die Zahlungsbestätigung siehst du bei Stripe. Fragen an einkaufnow@outlook.de.";
+      box.textContent = "Der Download-Dienst antwortet gerade nicht. Deine Zahlung ist davon nicht betroffen. Lade diese Seite in ein paar Minuten neu. Klappt es dann nicht, schreib an einkaufnow@outlook.de und nenne das Produkt und das Kaufdatum – du bekommst die Datei per E-Mail.";
     });
 })();
 </script>
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="site-menu.js" defer></script>
 </body>
 </html>
