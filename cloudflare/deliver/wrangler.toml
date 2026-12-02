@@ -1,0 +1,10 @@
+# Cloudflare Worker für die Shop-Lieferung. Anleitung: SETUP-SHOP.md
+# Kein Geheimnis in dieser Datei. STRIPE_SECRET_KEY nur per "wrangler secret put".
+name = "blazeridge-deliver"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "SHOP_FILES"
+bucket_name = "blazeridge-shop-downloads"
