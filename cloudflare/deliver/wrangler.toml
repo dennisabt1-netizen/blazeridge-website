@@ -8,3 +8,8 @@ workers_dev = true
 [[r2_buckets]]
 binding = "SHOP_FILES"
 bucket_name = "blazeridge-shop-downloads"
+
+# Workers-Tracing: Dauer und Fehler je Aufruf (Stripe-Abfrage, R2) im Cloudflare-Dashboard.
+# Kein KI-Modell im Worker, daher keine Nachrichten-/Werkzeug-Inhalte. Stichprobe: alle Aufrufe (Standard 1).
+[observability.traces]
+enabled = true
