@@ -42,6 +42,20 @@
   .btn-ghost:hover { background: rgba(255,255,255,0.09); }
   .nav .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
+  /* ---------- NEWSLETTER ---------- */
+  section.nl { padding: clamp(80px, 12vh, 140px) var(--pad); }
+  .nl-card { max-width: 760px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,106,26,0.12), rgba(20,16,24,0.6) 55%); }
+  .nl-card h2 { max-width: none; font-size: clamp(36px, 5vw, 72px); }
+  .nl-card > p { margin-top: 16px; color: var(--muted); max-width: 52ch; }
+  .nl-form { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .nl-form label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nl-form input[type=email] { flex: 1 1 260px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--ink); font: inherit; }
+  .nl-form input[type=email]::placeholder { color: var(--muted); }
+  .nl-form input[type=email]:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nl-form .btn { border: 0; cursor: pointer; font-family: inherit; }
+  .nl-note { margin-top: 14px; font-size: 13px; color: var(--muted); max-width: 60ch; }
+  .nl-note a { text-decoration: underline; }
+
   /* ---------- HERO ---------- */
   .hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 140px var(--pad) clamp(40px, 7vh, 80px); overflow: hidden; isolation: isolate; }
   .hero .glow { position: absolute; inset: 0; z-index: -4; }
@@ -424,6 +438,21 @@
     </div>
   </section>
 
+  <section class="nl" id="newsletter" aria-labelledby="nl-title">
+    <div class="nl-card reveal">
+      <div class="kicker">Newsletter · Hinter den Kulissen</div>
+      <h2 id="nl-title">Wie entsteht ein <em>Kurzvideo?</em></h2>
+      <p>Trag dich ein und hol dir das kostenlose Gratis-Muster: Skript, sechs Szenen, Bildprompts und Quellen am Beispiel „Warum gibt es ein Echo?“. Danach bekommst du ab und zu Einblicke, wie die BlazeRidge-Videos entstehen.</p>
+      <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
+        <label class="sr" for="nl-email">E-Mail-Adresse</label>
+        <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254">
+        <input type="hidden" name="quelle" id="nl-quelle" value="website">
+        <button class="btn btn-primary" type="submit">Gratis-Muster holen</button>
+      </form>
+      <p class="nl-note">Du bekommst zuerst eine Mail mit einem Bestätigungslink. Erst nach dem Klick wirst du eingetragen. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</p>
+    </div>
+  </section>
+
   <section class="final" id="folgen" aria-labelledby="c-title">
     <div class="kicker reveal">Das nächste Video kommt heute</div>
     <h2 id="c-title" class="reveal">Was würdest <em>du</em> tun?</h2>
@@ -720,5 +749,12 @@
 <script src="js/auth.js"></script>
 <script src="site-bolts.js?v=20261129" defer></script>
 <script src="site-menu.js" defer></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search).get('quelle');
+    var f = document.getElementById('nl-quelle');
+    if (f && q && /^[a-z0-9_-]{1,30}$/i.test(q)) f.value = q.toLowerCase();
+  })();
+</script>
 </body>
 </html>
