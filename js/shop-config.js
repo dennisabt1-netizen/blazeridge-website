@@ -11,6 +11,6 @@
  * widerruf.html eine fertige E-Mail statt eines Online-Versands.
  * ========================================================================== */
 window.BLAZERIDGE_SHOP = {
-  deliverUrl: "",
+  deliverUrl: "https://blazeridge-deliver.dennisabt1.workers.dev",
   withdrawalUrl: ""
 };
