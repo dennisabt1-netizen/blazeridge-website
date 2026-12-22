@@ -54,7 +54,7 @@
   var cfg = window.BLAZERIDGE_SHOP || {};
   var url = String(cfg.deliverUrl || "").trim();
   var box = document.getElementById("delivery-text");
-  var ready = url.indexOf("https://") === 0 && url.indexOf("supabase.co/functions/") !== -1;
+  var ready = /^https:\/\/[a-z0-9.-]+\/?$/i.test(url);
   if (!sid) {
     box.textContent = "Ohne Sitzungsnummer aus Stripe kann der Download hier nicht erscheinen. Fragen an einkaufnow@outlook.de.";
     return;
@@ -64,8 +64,8 @@
     return;
   }
   box.textContent = "Download wird geprüft …";
-  fetch(url + "?session_id=" + encodeURIComponent(sid), { method: "GET" })
-    .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+  fetch(url.replace(/\/$/, "") + "/?session_id=" + encodeURIComponent(sid), { method: "GET" })
+    .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }, function () { return { ok: false, data: null }; }); })
     .then(function (result) {
       if (result.ok && result.data && result.data.url) {
         box.textContent = "Deine Datei ist bereit.";

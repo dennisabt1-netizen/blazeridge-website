@@ -2,7 +2,7 @@
  * BLAZERIDGE – Shop-Absicherung
  * ----------------------------------------------------------------------------
  * Die bezahlten Dateien liefert die Function "deliver" aus. Ist sie nicht
- * erreichbar (z. B. pausiertes Supabase-Projekt) oder noch nicht eingerichtet,
+ * erreichbar (z. B. Worker nicht deployt) oder noch nicht eingerichtet,
  * würde ein Kunde bezahlen und keinen Download bekommen. Deshalb fragt die
  * Shop-Seite beim Öffnen kurz an und pausiert die Kauf-Buttons, wenn die
  * Auslieferung nicht antwortet. Antwortet sie später doch (langsame Verbindung,
@@ -16,7 +16,8 @@
   var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="https://buy.stripe.com/"]'));
   if (!links.length) return;
   var MAIL = "einkaufnow@outlook.de";
-  var configured = url.indexOf("https://") === 0 && url.indexOf("supabase.co/functions/") !== -1;
+  // Nur ein reiner Ursprung (https://host/) ist gültig, keine Pfade oder Parameter.
+  var configured = /^https:\/\/[a-z0-9.-]+\/?$/i.test(url);
   var RETRY_AFTER = [8000, 30000];   // weitere Versuche nach einem Fehlschlag (ms)
   var state = "pending";             // pending | ok | paused
   var tries = 0;
@@ -30,12 +31,10 @@
       function finish(ok) { if (!done) { done = true; clearTimeout(timer); resolve(ok); } }
       var controller = window.AbortController ? new AbortController() : null;
       timer = setTimeout(function () { if (controller) controller.abort(); finish(false); }, 6000);
-      fetch(url + "?health=1", { method: "GET", cache: "no-store", signal: controller ? controller.signal : undefined })
+      fetch(url.replace(/\/$/, "") + "/?health=1", { method: "GET", cache: "no-store", signal: controller ? controller.signal : undefined })
         .then(function (res) {
-          // Ältere Function ohne ?health=1 antwortet mit 400 (Sitzungsnummer fehlt): sie ist erreichbar.
-          if (res.status === 400) { finish(true); return; }
           if (!res.ok) { finish(false); return; }
-          // Neue Function: { ok: true, ready: true|false }. Alles andere stammt nicht von ihr.
+          // Worker: { ok: true, ready: true|false }. Alles andere gilt als nicht bereit.
           return res.json().then(function (data) { finish(!!data && data.ready === true); }, function () { finish(false); });
         })
         .catch(function () { finish(false); });
