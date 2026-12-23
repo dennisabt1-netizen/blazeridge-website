@@ -141,19 +141,37 @@
     });
   });
 
-  copyBtn.addEventListener("click", function () {
-    function done() { copyBtn.textContent = "Kopiert"; setTimeout(function () { copyBtn.textContent = "Text kopieren"; }, 2000); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () {});
-      return;
-    }
+  function copySelection() {
     try {
       var range = document.createRange();
       range.selectNodeContents(summary);
       var sel = window.getSelection();
       sel.removeAllRanges(); sel.addRange(range);
-      document.execCommand("copy");
-      done();
-    } catch (e) {}
+      return document.execCommand("copy");
+    } catch (e) { return false; }
+  }
+
+  var copyTimer;
+  copyBtn.addEventListener("click", async function () {
+    var current = submission;
+    var copied = false;
+    clearTimeout(copyTimer);
+    copyBtn.textContent = "Text kopieren";
+    copyBtn.disabled = true;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) { /* Bei verweigertem Zugriff die Textauswahl versuchen. */ }
+    copyBtn.disabled = false;
+    if (after.hidden || current !== submission) return;
+    if (!copied && !copySelection()) {
+      say("Bitte markieren Sie den Text unter „Widerruf prüfen“ und kopieren Sie ihn von Hand. Senden Sie ihn anschließend per E-Mail an " + MAIL + ". Erst damit ist der Widerruf übermittelt.", true);
+      return;
+    }
+    copyBtn.textContent = "Kopiert";
+    copyTimer = setTimeout(function () { copyBtn.textContent = "Text kopieren"; }, 2000);
+    say("Text kopiert. Bitte fügen Sie ihn in eine E-Mail ein und senden Sie diese an " + MAIL + ". Erst damit ist der Widerruf übermittelt.");
   });
 })();

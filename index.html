@@ -475,8 +475,12 @@
       <p>Trag dich ein und hol dir das kostenlose Gratis-Muster: Skript, sechs Szenen, Bildprompts und Quellen am Beispiel „Warum gibt es ein Echo?“. Danach bekommst du ab und zu Einblicke, wie die BlazeRidge-Videos entstehen.</p>
       <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
         <label class="sr" for="nl-email">E-Mail-Adresse</label>
-        <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254">
+        <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
         <input type="hidden" name="quelle" id="nl-quelle" value="website">
+        <div hidden aria-hidden="true">
+          <label for="nl-company">Dieses Feld bitte leer lassen</label>
+          <input type="text" name="company_url" id="nl-company" tabindex="-1" autocomplete="off">
+        </div>
         <button class="btn btn-primary" type="submit">Gratis-Muster holen</button>
       </form>
       <p class="nl-note">Du bekommst zuerst eine Mail mit einem Bestätigungslink. Erst nach dem Klick wirst du eingetragen. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</p>
@@ -805,6 +809,37 @@
     var q = new URLSearchParams(location.search).get('quelle');
     var f = document.getElementById('nl-quelle');
     if (f && q && /^[a-z0-9_-]{1,30}$/i.test(q)) f.value = q.toLowerCase();
+    if (!f || !f.form) return;
+    var form = f.form;
+    var input = document.getElementById('nl-email');
+    var submit = form.querySelector('button[type="submit"]');
+    var idleText = submit.textContent;
+    var pending = false;
+    function unlock() {
+      pending = false;
+      submit.disabled = false;
+      submit.textContent = idleText;
+      form.removeAttribute('aria-busy');
+    }
+    input.addEventListener('input', function () { input.setCustomValidity(''); });
+    form.addEventListener('submit', function (event) {
+      if (pending) { event.preventDefault(); return; }
+      var parts = input.value.split('@');
+      if (parts[0].length > 64 || /^\.|\.$|\.\./.test(parts[0]) ||
+          !/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+$/i.test(parts[0]) ||
+          !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])$/i.test(parts[1] || '')) {
+        event.preventDefault();
+        input.setCustomValidity('Bitte prüfe deine E-Mail-Adresse.');
+        input.reportValidity();
+        return;
+      }
+      pending = true;
+      submit.disabled = true;
+      submit.textContent = 'Wird gesendet …';
+      form.setAttribute('aria-busy', 'true');
+      window.setTimeout(unlock, 15000);
+    });
+    window.addEventListener('pageshow', unlock);
   })();
 </script>
 </body>

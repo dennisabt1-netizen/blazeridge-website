@@ -167,11 +167,18 @@
 
     var logout = document.querySelector("[data-logout]");
     if (logout) {
-      logout.addEventListener("click", function () {
+      logout.addEventListener("click", async function () {
         logout.disabled = true;
-        supabase.auth.signOut().finally(function () {
-          location.href = "login.html";
-        });
+        if (notice) notice.hidden = true;
+        try {
+          var result = await supabase.auth.signOut();
+          if (result.error) throw result.error;
+        } catch (error) {
+          logout.disabled = false;
+          showNotice("Abmeldung fehlgeschlagen", "Bitte prüfe deine Verbindung und versuche es erneut.", true);
+          return;
+        }
+        location.href = "login.html";
       });
     }
 
