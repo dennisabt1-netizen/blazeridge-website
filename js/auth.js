@@ -62,6 +62,9 @@
     var code = String((error && (error.code || error.error_code)) || "").toLowerCase();
     var message = String((error && error.message) || "").toLowerCase();
     var status = error && error.status;
+    if (code === "email_address_not_authorized" || message.indexOf("email address not authorized") !== -1) {
+      return "Wir können an diese Adresse derzeit keine Konto-E-Mail senden. Du kannst dein Projekt auch ohne Konto anfragen.";
+    }
     if (code === "invalid_credentials" || message.indexOf("invalid login") !== -1) return "E-Mail oder Passwort stimmt nicht.";
     if (code === "email_not_confirmed" || message.indexOf("email not confirmed") !== -1) return "Bitte bestätige zuerst den Link in deiner E-Mail.";
     if (code === "user_already_exists" || message.indexOf("already registered") !== -1 || message.indexOf("already been registered") !== -1 || message.indexOf("user already") !== -1) {
