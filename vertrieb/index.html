@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#09080c">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <title>Vertrieb · BlazeRidge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/media/fonts/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="/js/auth-config.js"></script>
+  <script defer src="/js/auth.js"></script>
+  <script defer src="/js/sales-crm.js"></script>
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="BlazeRidge Startseite">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 32 12l18 38" stroke="#ff6a1a" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M24 50h16" stroke="#f6f2f7" stroke-width="6"/></svg>
+      BlazeRidge
+    </a>
+    <div class="tools">
+      <button id="refresh" type="button" class="quiet" hidden>Aktualisieren</button>
+      <button id="logout" type="button" class="secondary" hidden>Abmelden</button>
+    </div>
+  </header>
+  <main>
+    <section id="gate" aria-labelledby="gate-title">
+      <svg class="seal" aria-hidden="true" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" stroke="currentColor" opacity=".38"/><path d="M20 24v-5a6 6 0 0 1 12 0v5m-15 0h18v13H17zM26 29v3" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <p class="kicker">Interner Bereich</p>
+      <h1 id="gate-title">Vertrieb</h1>
+      <p id="gate-text" role="status">Zugang wird geprüft …</p>
+      <noscript>Bitte aktiviere JavaScript, um deinen Zugang zu prüfen.</noscript>
+      <div id="auth-links" hidden>
+        <a class="primary" href="/login.html" target="_blank" rel="noopener noreferrer">Anmelden <span aria-hidden="true">↗</span></a>
+        <a class="secondary" href="/registrieren.html" target="_blank" rel="noopener noreferrer">Registrieren <span aria-hidden="true">↗</span></a>
+      </div>
+      <a href="/vertrieb/" id="retry" class="quiet" hidden>Zugang erneut prüfen</a>
+    </section>
+    <section id="desk" hidden aria-labelledby="title">
+      <div class="topline">
+        <div><p class="kicker">Vertrieb</p><h1 id="title">Anfragen</h1></div>
+        <p class="date" id="today"></p>
+      </div>
+      <div class="stats" role="group" aria-label="Schnellfilter">
+        <button type="button" data-view="alle" aria-pressed="true"><span>Alle</span><strong id="n-alle"></strong></button>
+        <button type="button" data-view="neu" aria-pressed="false"><span>Neu</span><strong id="n-neu"></strong></button>
+        <button type="button" data-view="heute" aria-pressed="false"><span>Heute fällig</span><strong id="n-heute"></strong></button>
+        <button type="button" data-view="offen" aria-pressed="false"><span>Überfällig</span><strong id="n-offen"></strong></button>
+      </div>
+      <p class="hint">Wiedervorlagen zählen bei offenen Anfragen. Ein Schnellfilter setzt die übrigen Filter zurück.</p>
+      <div id="workspace">
+        <section class="inbox" aria-label="Anfragen durchsuchen">
+          <div class="filters">
+            <label class="find"><span class="sr">Anfragen durchsuchen</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input type="search" id="search" placeholder="Betrieb, Name, Ort, E-Mail …" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="pair">
+              <label><span class="sr">Nach Status filtern</span><select id="filter-status"><option value="">Alle Status</option></select></label>
+              <label><span class="sr">Nach Angebot filtern</span><select id="filter-offer"><option value="">Alle Angebote</option></select></label>
+            </div>
+          </div>
+          <div class="mini-head"><span id="matches" role="status"></span><button class="quiet" id="clear" type="button">Filter löschen</button></div>
+          <ul id="records" aria-label="Treffer, neueste zuerst"></ul>
+          <button type="button" class="quiet" id="more" hidden>Weitere anzeigen</button>
+        </section>
+        <div class="right">
+          <p id="empty">Wähle eine Anfrage aus.</p>
+          <p id="outside" hidden role="status">Die geöffnete Anfrage liegt außerhalb der aktuellen Trefferliste.</p>
+          <article id="detail" hidden aria-labelledby="business" tabindex="-1">
+            <div class="meta"><span class="package" id="offer"></span><span id="when"></span></div>
+            <h2 id="business"></h2>
+            <p id="subtitle"></p>
+            <dl>
+              <dt>Kontakt</dt><dd id="person"></dd>
+              <dt>E-Mail</dt><dd id="email"></dd>
+              <dt>Website</dt><dd id="site"></dd>
+            </dl>
+            <a class="secondary" id="reply" hidden>Per E-Mail antworten <span aria-hidden="true">↗</span></a>
+            <section class="letter" aria-labelledby="letter-title">
+              <h3 id="letter-title">Nachricht</h3>
+              <p id="message" dir="auto"></p>
+            </section>
+            <form id="update" autocomplete="off">
+              <fieldset id="fields">
+                <legend>Bearbeitung</legend>
+                <div class="pair">
+                  <label>Status<select id="stage" required></select></label>
+                  <label>Wiedervorlage<input type="date" id="follow" min="0001-01-01" max="9999-12-31" aria-describedby="due"></label>
+                </div>
+                <div class="mini-head"><span id="due"></span><button class="quiet" type="button" id="clear-date">Datum entfernen</button></div>
+                <label for="notes">Interne Notiz</label>
+                <textarea id="notes" rows="4" maxlength="3000" spellcheck="false" placeholder="Nächster Schritt, Gesprächsnotizen …" aria-describedby="length"></textarea>
+                <p id="length" class="hint"></p>
+                <div class="actions">
+                  <button class="primary" id="save" type="submit" disabled>Speichern</button>
+                  <button class="quiet" id="undo" type="button" disabled>Verwerfen</button>
+                </div>
+              </fieldset>
+              <p role="status" id="feedback"></p>
+              <p role="alert" id="save-error"></p>
+            </form>
+            <a href="#search" class="back">Zurück zur Liste ↑</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

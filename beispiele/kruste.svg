@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 615">
+<defs>
+ <linearGradient id="bread" x1=".25" y1="0" x2=".3" y2=".93"><stop stop-color="#ffc169"/><stop offset=".52" stop-color="#e58a37"/><stop offset=".92" stop-color="#a3421c"/><stop offset="1" stop-color="#693015"/></linearGradient>
+ <pattern id="dots" width="79" height="62" patternUnits="userSpaceOnUse"><g fill="#76310e" opacity=".6"><ellipse cx="27" cy="13" rx="2.8" ry="2"/><ellipse cx="46" cy="50" rx="3.3" ry="1.7"/><circle cx="63" cy="26" r="1.9"/><circle cx="7" cy="37" r="1.6"/></g><g stroke="#ffe4a8" stroke-width="3" stroke-linecap="round"><path d="M17 51L25 48M42 8L51 11M59 34L67 31"/></g></pattern>
+ <pattern id="scratch" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M-2 2L13 17M11 -4L22 7M6 -1L22 15M-3 6L5 14" stroke="#812e0b" fill="none" stroke-width="2"/></pattern>
+ <path id="shape" d="M84 360C88 216 218 151 391 157C582 159 700 269 659 393C652 464 548 486 341 482C154 479 74 432 84 360"/>
+ <path id="cut" d="M0 0C-32 31 -56 93 -53 167C-17 127 17 89 21 43Q24 15 0 0"/>
+ <g id="score">
+  <use href="#cut" fill="#773210" transform="translate(4 -4) scale(1.1)"/>
+  <use href="#cut" fill="#f3bd71"/>
+  <path d="M1 22Q-27 69 -46 150L-34 90L-22 75L-18 52L-8 45Z" fill="#984226"/>
+  <path d="M8 26Q5 66 -32 126M1 16Q-12 26 -18 44M-31 89L-24 84M-18 73L-7 54" fill="none" stroke="#ffe4a3" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="wheat">
+  <path d="M0 91Q7 -42 -2 -173" fill="none" stroke="#c27c22" stroke-width="4"/>
+  <g fill="#dfa239" stroke="#683211" stroke-width="1.8"><g id="pair"><path d="M0 0Q-34 0 -35 -47Q-9 -41 0 0M3 -13Q29 -15 30 -60Q6 -50 3 -13"/></g>
+  <use href="#pair" y="-32"/><use href="#pair" y="-68"/><use href="#pair" y="-104"/><path d="M-2 -130Q-15 -164 -1 -187Q12 -165 -2 -130"/></g>
+ </g>
+</defs>
+<ellipse cx="357" cy="502" rx="285" ry="56" fill="#c88745" opacity=".31"/>
+<g transform="translate(360 337) rotate(-12) translate(-360 -337)">
+ <use href="#shape" fill="url(#bread)" stroke="#652f17" stroke-width="7"/>
+ <use href="#shape" fill="url(#dots)"/>
+ <path d="M117 292C209 131 419 172 504 193C610 227 622 286 522 306C488 301 425 344 354 346Q202 397 107 357Q97 322 117 292" fill="#ffda90" opacity=".42"/>
+ <path d="M88 371Q184 467 366 430Q622 442 658 365L657 404Q598 504 268 471Q102 471 88 371" fill="url(#scratch)" opacity=".8"/>
+ <use href="#score" transform="translate(234 211) rotate(7) scale(.84)"/>
+ <use href="#score" transform="translate(353 178) rotate(10)"/>
+ <use href="#score" transform="translate(467 181) rotate(15) scale(1.03)"/>
+ <use href="#score" transform="translate(562 222) rotate(15) scale(.86)"/>
+ <path d="M145 320Q217 178 372 176M364 194Q409 175 448 202M485 202L521 218M598 261L608 282" fill="none" stroke="#fff1bc" stroke-width="6" stroke-linecap="round"/>
+</g>
+<use href="#wheat" transform="translate(525 511) rotate(51) scale(1.2)"/><use href="#wheat" transform="translate(500 527) rotate(78)"/>
+<use href="#wheat" transform="translate(117 216) rotate(-17) scale(.83)"/>
+<g stroke="#883817" stroke-width="5.6" fill="none" stroke-linecap="round">
+ <path d="M277 133C305 96 242 86 269 49M344 116C383 67 313 65 346 24M399 103Q416 90 401 73T407 44"/>
+</g>
+<g fill="#ad531e"><circle cx="186" cy="566" r="6"/><circle cx="219" cy="554" r="4"/><circle cx="125" cy="549" r="9"/><circle cx="250" cy="555" r="7"/><circle cx="332" cy="554" r="3"/></g>
+</svg>

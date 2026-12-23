@@ -28,11 +28,14 @@
 
   var ITEMS = [
     { label: "Start", href: "./" },
+    { label: "Angebote", href: "shop.html" },
+    { label: "Website-Check", href: "website-check/" },
+    { label: "Beispiele", href: "beispiele/" },
+    { label: "Anfrage", href: "anfrage/" },
     { label: "Videos", href: "./#videos" },
     { label: "Aktuell", href: "./#tauchgang" },
     { label: "Serien", href: "./#serien" },
     { label: "Newsletter", href: "./#newsletter" },
-    { label: "Angebote", href: "shop.html" },
     { label: "Webdesign", href: "webdesign/" },
     { label: "Design-Test", href: "design-test/", tag: "Neu" },
     { label: "Was können wir", href: "was-koennen-wir/" },

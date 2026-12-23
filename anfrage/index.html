@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Unverbindlich anfragen – Webdesign und Videos | BlazeRidge</title>
+  <meta name="description" content="Frag ein Angebot für deine Website, Erklärvideos oder eine Beratung nach dem Website-Check an. Dennis von BlazeRidge antwortet dir per E-Mail.">
+  <link rel="canonical" href="https://blazeridge.de/anfrage/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/media/fonts/fonts.css">
+  <link rel="stylesheet" href="/anfrage/anfrage.css">
+  <script defer src="/js/sales-api.js"></script>
+  <script defer src="/anfrage/anfrage.js"></script>
+</head>
+<body>
+  <header class="shell">
+    <a class="brand" href="/" aria-label="BlazeRidge Startseite">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 32 12l18 38" stroke="#FF6A1A" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M24 50h16" stroke="#F6F2F7" stroke-width="6"/></svg>
+      BlazeRidge
+    </a>
+    <a class="back" href="/shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Angebote</a>
+  </header>
+  <main class="shell">
+    <noscript><p class="notice">Für das Formular brauchst du JavaScript. Du kannst dein Projekt auch direkt an <a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a> schicken.</p></noscript>
+    <form id="request" method="post" autocomplete="on">
+      <div class="choice">
+        <p class="eyebrow">Unverbindliche Anfrage</p>
+        <h1>Was brauchst <em>du?</em></h1>
+        <p class="intro">Wähle dein Thema und erzähl mir kurz von deinem Betrieb. Ich antworte dir per E-Mail.</p>
+        <fieldset id="topics">
+          <legend class="sr">Wofür möchtest du ein Angebot?</legend>
+          <div class="topics">
+            <label>
+              <input type="radio" name="paket" value="p23" checked>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="m10 7 5 3-5 3zM8 21h8m-4-4v4"/></svg>
+                Website &amp; Videos
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="paket" value="website">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2.5"/><path d="M2 9h20M6 6h.1m3 0h.1M9 9v12"/></svg>
+                Nur Webdesign
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="paket" value="video">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="13.5" height="14" rx="2.5"/><path d="m15.5 10 6-4v12l-6-4z"/></svg>
+                Nur Videos
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="paket" value="check">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 11l2 2 4.5-5"/></svg>
+                Beratung nach Website-Check
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="brief" aria-live="polite" aria-atomic="true">
+          <section data-package="p23">
+            <h2>Sichtbar in 14 Tagen</h2>
+            <p>Ein Onepager und vier kurze Erklärvideos für <strong>990&nbsp;€ Festpreis</strong>. Die 14 Tage beginnen am gemeinsam vereinbarten Starttermin.</p>
+            <p><strong>690&nbsp;€ Referenzpreis</strong> für die ersten drei Betriebe aus der Region, die ihre fertige Website als Beispiel zeigen lassen. Wir prüfen, ob noch ein Platz frei ist.</p>
+            <label class="reference"><input id="reference" type="checkbox"> Bitte prüft den Referenzpreis für uns.</label>
+            <p class="fine">Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. <a href="/shop.html#umfang">Paketdetails</a></p>
+          </section>
+          <section data-package="website" hidden>
+            <h2>Webdesign für deinen Betrieb</h2>
+            <p>Was sollen Besucher auf deiner Seite tun können? Schreib mir, ob du eine neue Website planst oder eine bestehende verbessern möchtest.</p>
+            <p>Umfang und Preis stimmen wir vor dem Auftrag ab.</p>
+          </section>
+          <section data-package="video" hidden>
+            <h2>Kurzvideos für deinen Betrieb</h2>
+            <p>Welche Frage stellen deine Kunden immer wieder? Nenn mir das Thema und wo du das Video zeigen möchtest.</p>
+            <p>Umfang und Preis stimmen wir vor dem Auftrag ab.</p>
+          </section>
+          <section data-package="check" hidden>
+            <h2>Dein nächster Schritt nach dem Check</h2>
+            <p>Welchen Punkt möchtest du besprechen? Beschreib ihn kurz in deiner Nachricht. Deine Ergebnisse aus dem Website-Check werden hier nicht mitgeschickt.</p>
+          </section>
+        </div>
+      </div>
+      <div class="contact">
+        <div class="heading">
+          <h2>Deine Anfrage</h2>
+          <span>* Pflichtfeld</span>
+        </div>
+        <fieldset id="contact-fields">
+          <legend class="sr">Kontaktdaten und Nachricht</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="betrieb">Betrieb *</label>
+              <input id="betrieb" name="betrieb" type="text" autocomplete="organization" required maxlength="120" aria-describedby="betrieb-error">
+              <span class="hint" id="betrieb-error"></span>
+            </div>
+            <div class="field">
+              <label for="email">E-Mail-Adresse *</label>
+              <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" autocapitalize="none" spellcheck="false" aria-describedby="email-error">
+              <span class="hint" id="email-error"></span>
+            </div>
+          </div>
+          <div class="field message">
+            <label for="nachricht">Deine Nachricht *</label>
+            <textarea id="nachricht" name="nachricht" required maxlength="2000" rows="4" placeholder="Was bietest du an und was sollen deine Kunden online machen können?" aria-describedby="nachricht-error"></textarea>
+            <span class="hint" id="nachricht-error"></span>
+            <span id="referenz-text" hidden>Die Bitte um Prüfung des Referenzpreises wird mitgeschickt.</span>
+          </div>
+          <details id="more">
+            <summary><span>Weitere Angaben <small>optional</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Dein Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100">
+              </div>
+              <div class="field">
+                <label for="ort">Ort</label>
+                <input id="ort" name="ort" type="text" autocomplete="address-level2" maxlength="100">
+                <small id="location-note" hidden>Der Ort hilft uns, den Referenzpreis zu prüfen.</small>
+              </div>
+              <div class="field">
+                <label for="branche">Branche</label>
+                <input id="branche" name="branche" type="text" maxlength="80" placeholder="z. B. Bäckerei">
+              </div>
+              <div class="field">
+                <label for="website">Website</label>
+                <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="beispiel.de" spellcheck="false" autocapitalize="none" maxlength="253" aria-describedby="website-note website-error">
+                <small id="website-note">Wir übernehmen nur die Domain.</small>
+                <span class="hint" id="website-error"></span>
+              </div>
+            </div>
+          </details>
+          <div class="trap" aria-hidden="true" inert>
+            <label for="company_url">Dieses Feld bitte leer lassen</label>
+            <input id="company_url" type="text" name="company_url" autocomplete="off" tabindex="-1">
+          </div>
+        </fieldset>
+        <p class="privacy">Deine Anfrage ist unverbindlich. Wir nutzen deine Angaben, um dir zu antworten. <a href="/datenschutz.html#kontakt" target="_blank" rel="noopener noreferrer">Datenschutz<span class="sr"> (öffnet in neuem Tab)</span></a></p>
+        <button id="submit" class="primary" type="submit" disabled><span>Anfrage senden</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <p id="status" role="status" aria-live="polite"></p>
+        <section id="problem" class="notice" hidden>
+          <h3 id="problem-head" tabindex="-1">Versand nicht bestätigt</h3>
+          <p role="alert" id="reason"></p>
+          <p>Deine Angaben sind noch da. Du kannst es erneut versuchen oder uns per E-Mail schreiben.</p>
+          <a id="email-link" href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a>
+          <label for="mail-draft">Text für deine E-Mail</label>
+          <textarea id="mail-draft" readonly rows="5"></textarea>
+          <button type="button" class="copy" id="copy">Anfragetext kopieren</button>
+          <span id="copy-status" role="status"></span>
+        </section>
+      </div>
+    </form>
+    <section class="success" id="success" hidden>
+      <p class="eyebrow">BlazeRidge</p>
+      <h1 id="success-title" tabindex="-1">Anfrage <em>angekommen.</em></h1>
+      <p>Danke für deine Nachricht. Ich melde mich unter <strong id="reply"></strong> bei dir. Deine Anfrage ist unverbindlich.</p>
+      <p>Dennis von BlazeRidge</p>
+      <a class="primary" href="/">Zur Startseite <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </section>
+  </main>
+  <footer class="shell">
+    <a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a>
+    <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  </footer>
+</body>
+</html>
