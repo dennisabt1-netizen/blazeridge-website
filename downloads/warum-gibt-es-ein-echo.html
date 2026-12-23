@@ -10,6 +10,7 @@
 <link href="../media/fonts/fonts.css" rel="stylesheet">
 <link href="../auth.css" rel="stylesheet">
 <link href="../site-bg.css" rel="stylesheet">
+<link href="../site-menu.css?v=20261223" rel="stylesheet">
 <style>
 :root {
   --bg: #07060A;
@@ -437,7 +438,16 @@ tbody tr:first-child td { border-top: 0; }
   .home-stage, .site-header, .site-footer, .pdf-link { display: none !important; }
 }
 body.has-home-bg { background: transparent; }
-.site-header.nav { position: sticky; }
+@media screen {
+  .cover h1 { font-family: Inter, system-ui, sans-serif; text-transform: none; letter-spacing: -.05em; line-height: 1.05; }
+  .cover h1 em { font-weight: 400; }
+  .cover-bottom { flex-wrap: wrap; }
+  .cover-bottom .print-button { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  .cover h1 { font-size: clamp(42px, 12vw, 62px); }
+  .cover-top { flex-wrap: wrap; gap: 12px; }
+}
 .cover { padding-top: 120px; }
 .pdf-link { margin-left: 12px; }
 @media (max-width: 760px) {
@@ -457,12 +467,12 @@ body.has-home-bg { background: transparent; }
     <a href="../#videos">Videos</a>
     <a href="../#tauchgang">Aktuell</a>
     <a href="../#serien">Serien</a>
-    <a href="../shop.html" data-shop-nav>Shop</a>
+    <a href="../shop.html" data-shop-nav data-offers>Angebote</a>
     <a href="../webdesign/">Webdesign</a>
     <a href="../was-koennen-wir/">Was können wir</a>
     <a href="../login.html" data-auth-nav>Login</a>
   </nav>
-  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener">Folgen
+  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="BlazeRidge auf TikTok folgen">Folgen
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
   </a>
 </header>
@@ -733,7 +743,7 @@ body.has-home-bg { background: transparent; }
   <p class="wordmark">Blaze<span>Ridge</span></p>
   <p class="kicker">10 / 10 · Dein nächster Schritt</p>
   <h2 id="titel-abschluss" class="skip-link">Abschluss</h2>
-  <p class="final-pitch">Mit dem Creator-Kit Starter planst du dein eigenes Kurzvideo vom Einstieg bis zum Beleg.</p>
+  <p class="final-pitch">Welche Fragen stellen deine Kunden immer wieder? Wir machen daraus vier kurze Erklärvideos für deinen Betrieb.</p>
   <a class="shop-link" href="../shop.html">blazeridge.de/shop.html</a>
 </section>
 </main>
@@ -746,5 +756,6 @@ document.querySelectorAll("[data-print]").forEach(function (button) {
   button.addEventListener("click", function () { window.print(); });
 });
 </script>
+<script src="../site-menu.js?v=20261223" defer></script>
 </body>
 </html>

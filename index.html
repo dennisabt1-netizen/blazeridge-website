@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlazeRidge – Was wäre, wenn …?</title>
-<meta name="description" content="BlazeRidge auf TikTok: Was-wäre-wenn-Szenarien, Überleben, dein Körper und KI-Geschichten. Vier neue Videos am Tag.">
+<meta name="description" content="Kurzvideos über überraschende Fragen aus dem Alltag. Für regionale Betriebe gibt es eine Website mit vier Erklärvideos in 14 Tagen.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="media/fonts/fonts.css" rel="stylesheet">
 <link href="site-bg.css" rel="stylesheet">
-<link href="site-menu.css" rel="stylesheet">
+<link href="site-menu.css?v=20261223" rel="stylesheet">
 <style>
   html, body { background: #07060A; }
   :root {
@@ -96,6 +96,25 @@
   @keyframes rise { to { opacity: 1; transform: none; filter: blur(0); } }
 
 
+  /* Das Angebot ist schon vor dem ersten Scrollen erreichbar. */
+  .intro-offer {
+    position: absolute; z-index: 4; left: 50%; bottom: max(6svh, 24px); transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100% - 32px);
+    border-radius: 20px; border: 1px solid #ff6a1a73; background: rgba(12,9,13,.9);
+    padding: 12px 18px; transition: background .25s, opacity .25s, visibility .25s;
+  }
+  .intro-offer small { display: block; font-size: 12px; font-weight: 500; color: #ffad7d; }
+  .intro-offer strong { font: 600 18px/1.3 Saira, sans-serif; }
+  .intro-offer b { font-size: 22px; color: var(--accent); }
+  .intro-offer:hover { background: #351c13; }
+  .istage.on .intro-offer, .istage:not(.on) .m-cta { visibility: hidden; opacity: 0; }
+  .nl-form input[type=email] { min-width: 0; }
+  .nl-form .btn { max-width: 100%; justify-content: center; }
+  .nl-card { overflow-wrap: anywhere; }
+  @media (max-height: 540px) {
+    .intro-offer { bottom: 12px; padding: 7px 14px; }
+    .scroll-hint2 { visibility: hidden; }
+  }
   /* ---------- INTRO: scroll-scrubbed laptop film ---------- */
   .intro { position: relative; height: 480vh; }
   .istage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #050505; }
@@ -105,6 +124,7 @@
   .i-start { top: 15svh; }
   .open { margin-top: 14px; font-family: Saira, Inter, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(44px, 7vw, 112px); line-height: 1; }
   .open em { font-family: "Instrument Serif", Georgia, serif; text-transform: none; color: var(--accent); font-weight: 400; letter-spacing: 0; }
+  .scroll-hint2[hidden] { display: none; }
   .scroll-hint2 { margin-top: 22px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .scroll-hint2 i { width: 1px; height: 34px; background: linear-gradient(var(--ink), transparent); animation: hint 1.8s var(--ease-out) infinite; }
   .i-end { bottom: clamp(28px, 7svh, 72px); opacity: 0; pointer-events: none; }
@@ -306,6 +326,12 @@
     .rise, .reveal { opacity: 1; transform: none; filter: none; }
   }
 </style>
+<noscript><style>
+  .intro { height: 100svh; }
+  .istage { background: #07060A url("media/laptop/f026.jpg") center / contain no-repeat; }
+  .i-start, .m-cta, #vSound { display: none; }
+  .reveal { opacity: 1; transform: none; }
+</style></noscript>
 </head>
 <body>
 <header class="nav">
@@ -317,7 +343,7 @@
     <a href="#videos">Videos</a>
     <a href="#tauchgang">Aktuell</a>
     <a href="#serien">Serien</a>
-    <a href="shop.html" data-shop-nav>Shop</a>
+    <a href="shop.html" data-shop-nav data-offers>Angebote</a>
     <a href="webdesign/">Webdesign</a>
     <a href="design-test/">Design-Test</a>
     <a href="was-koennen-wir/">Was können wir</a>
@@ -332,6 +358,10 @@
   <section class="intro" aria-label="Einstieg">
     <div class="istage">
       <canvas id="lap" aria-hidden="true"></canvas>
+      <a class="intro-offer" href="shop.html">
+        <span><small>Eine Website + vier Erklärvideos</small><strong>Sichtbar in 14 Tagen</strong></span>
+        <b aria-hidden="true">↗</b>
+      </a>
       <div class="i-start" id="iStart">
         <span class="eyebrow"><span class="dot"></span>BlazeRidge · TikTok</span>
         <p class="open">Klapp ihn <em>auf.</em></p>
@@ -351,7 +381,7 @@
             <div class="s-h s-in" style="--d:.25s">Websites, die sich <em>bewegen.</em></div>
             <p class="s-sub s-in" style="--d:.38s">Scroll-Effekte, 3D und Motion Graphics für deine Marke. Gebaut von BlazeRidge, schnell auf jedem Handy.</p>
             <div class="s-ctas s-in" style="--d:.5s">
-              <a class="s-cta" href="webdesign/">Webdesign anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <a class="s-cta" href="webdesign/anfrage/">Webdesign anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
               <span class="s-note"><b>3 Pakete</b>Preis auf Anfrage</span>
             </div>
           </div>
@@ -359,7 +389,7 @@
         <div class="s-chips" aria-hidden="true"><span class="s-in" style="--d:.6s">Scroll-Effekte</span><span class="s-in" style="--d:.7s">3D &amp; Motion</span><span class="s-in" style="--d:.8s">Mobil optimiert</span></div>
       </div>
       <div class="scr-hint" aria-hidden="true"><i></i>Fahr mit der Maus über den Bildschirm</div>
-      <a class="btn m-cta" href="webdesign/">Webdesign anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn m-cta" href="webdesign/anfrage/">Webdesign anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </section>
 
@@ -385,7 +415,7 @@
         <div><b>KI</b>Bilder + Stimme</div>
       </div>
     </div>
-    <div class="marquee" aria-hidden="true"><div class="mtrack"><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="metadata" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure></div></div>
+    <div class="marquee" aria-hidden="true"><div class="mtrack"><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure></div></div>
   </section>
 
   <section class="dive" id="tauchgang" aria-label="Aktuelles Video">
@@ -400,7 +430,7 @@
         </div>
       </div>
       <div class="phone">
-        <video id="vNow" muted loop playsinline preload="metadata" poster="media/aktuell.jpg?v=20261129" src="media/aktuell.mp4?v=20261129" aria-label="Cartoon Phantom-Vibration"></video>
+        <video id="vNow" muted loop playsinline preload="none" poster="media/aktuell.jpg?v=20261129" src="media/aktuell.mp4?v=20261129" aria-label="Cartoon Phantom-Vibration"></video>
         <span class="handle"></span>
       </div>
     </div>
@@ -472,10 +502,11 @@
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const manualMedia = reduce || !!(navigator.connection && navigator.connection.saveData);
 
   // ---------- Feed wall: play only visible clips ----------
   const vio = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.05 });
-  if (!reduce) document.querySelectorAll('.tile video').forEach((v) => vio.observe(v));
+  if (!manualMedia) document.querySelectorAll('.tile video').forEach((v) => vio.observe(v));
 
   // ---------- Rotating question, auto-fit to the column ----------
   const questions = ['die Sonne verschwindet?', 'der Mond verschwindet?', 'du 72 Stunden nicht schläfst?', 'du 7 Tage in der Wildnis bist?', 'du 11 km tief tauchst?'];
@@ -497,6 +528,15 @@
   // ---------- Laptop: scroll opens the lid, the screen powers on with a live webdesign demo,
   //            neon-green volcano lightning flickers behind it ----------
   (() => {
+    if (manualMedia) {
+      // Bei reduzierter Bewegung oder im Datensparmodus genügt ein einzelnes Bild.
+      const stage = document.querySelector('.istage');
+      stage.parentElement.style.height = '100svh';
+      stage.style.background = '#07060A url("media/laptop/f026.jpg") center / contain no-repeat';
+      document.querySelector('.i-start .open').innerHTML = 'Blaze<em>Ridge</em>';
+      document.querySelector('.scroll-hint2').hidden = true;
+      return;
+    }
     const OPEN = 25;                                   // frame 26 = lid fully open, screen square to camera
     const T_OPEN = 0.40, T_ON0 = 0.43, T_ON1 = 0.55;   // scroll windows (0..1 of the intro runway)
     const IW = 1600, IH = 900, SW = 1440, SH = 900;    // film frame size, virtual screen size
@@ -733,9 +773,20 @@
   // ---------- Current video: plays while visible, tap or button toggles sound ----------
   (() => {
     const v = document.getElementById('vNow'), btn = document.getElementById('vSound');
-    new IntersectionObserver((es) => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.35 }).observe(v);
+    if (manualMedia) {
+      btn.hidden = true;
+      btn.style.display = 'none';
+      v.controls = true;
+      new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) v.pause(); }).observe(v);
+      return;
+    }
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+        v.play().catch((err) => { if (err.name !== 'AbortError') v.controls = true; });
+      } else v.pause();
+    }, { threshold: [0, 0.35] }).observe(v);
     const toggle = () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); } btn.textContent = v.muted ? 'Ton an' : 'Ton aus'; btn.setAttribute('aria-pressed', String(!v.muted)); };
-    btn.addEventListener('click', toggle); v.addEventListener('click', toggle);
+    btn.addEventListener('click', toggle); v.addEventListener('click', () => { if (!v.controls) toggle(); });
   })();
 
   // ---------- Section reveals ----------
@@ -748,7 +799,7 @@
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
 <script src="site-bolts.js?v=20261129" defer></script>
-<script src="site-menu.js" defer></script>
+<script src="site-menu.js?v=20261223" defer></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get('quelle');

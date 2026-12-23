@@ -80,6 +80,16 @@ body.has-home-bg > header.nav { position: fixed; z-index: 20; }
   header.nav > .btn { display: none; }
 }
 
+/* Beim längeren Angebotslink bleiben schmale Kopfzeilen im Bild.
+   Die ausgeblendeten Ziele sind über das Menü erreichbar. */
+@media (max-width: 389px) {
+  header.nav:has([data-offers]) > .btn { display: none; }
+}
+@media (max-width: 335px) {
+  header.nav:has(.menu-btn) .pill [data-offers] ~ [data-auth-nav] { display: none; }
+}
+header.nav .pill [data-offers] { color: #ff955d; }
+
 /* ---------- 2  Knopf ---------- */
 /* .menu-btn sitzt in der Kopfzeile, .site-menu__close ist derselbe Knopf im Menü. */
 .menu-btn,

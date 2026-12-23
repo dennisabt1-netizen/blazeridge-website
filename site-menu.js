@@ -31,7 +31,7 @@
     { label: "Videos", href: "./#videos" },
     { label: "Aktuell", href: "./#tauchgang" },
     { label: "Serien", href: "./#serien" },
-    { label: "Shop", href: "shop.html" },
+    { label: "Angebote", href: "shop.html" },
     { label: "Webdesign", href: "webdesign/" },
     { label: "Design-Test", href: "design-test/", tag: "Neu" },
     { label: "Was können wir", href: "was-koennen-wir/" },
