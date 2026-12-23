@@ -1,0 +1,302 @@
+/* Each scene uses its own layout box. Nothing is hidden before JS starts. */
+#br-read-line { display:none }
+@media screen and (prefers-reduced-motion:no-preference) {
+  #br-read-line {
+    display:block; pointer-events:none; position:fixed; z-index:9998;
+    inset:0 0 auto; height:2px; transform-origin:0 50%; transform:scaleX(0);
+    background:linear-gradient(90deg, #f64c12, #ff853d 83%, #ffdf9a);
+    box-shadow:0 0 11px #ff712a99;
+  }
+  html[data-motion="full"] #br-read-line {background:var(--volt,#bffe77); box-shadow:none}
+  .brfx {
+    --br-in:1; --br-out:0; --br-p:.5; --br-mid:0;
+    --br-rest:calc(1 - var(--br-in));
+    --br-lift:calc(var(--br-rest) * var(--br-dist,36px));
+  }
+  /* Use one timing source for upgraded legacy reveals. */
+  html .brfx.reveal, html .brfx.reveal.on {
+    transform:none; opacity:var(--br-fade,1);
+    transition-property:background-color,border-color,color,box-shadow;
+    transition-delay:0s !important;
+  }
+  .brfx:is(.brfx-rise,.brfx-left,.brfx-mask,.brfx-scale) {
+    --br-fade:calc(.36 + .64 * var(--br-in));
+    opacity:var(--br-fade);
+    translate:0 var(--br-lift);
+  }
+  .brfx.brfx-left {
+    translate:calc(max(-4vw, -1 * var(--br-lift))) 0;
+  }
+  .brfx.brfx-title {
+    transform-origin:left center;
+    scale:calc(1 - .06 * var(--br-out));
+    opacity:calc(1 - .25 * var(--br-out));
+  }
+  .brfx.brfx-mask {
+    scale:calc(1 - .035 * var(--br-rest) - .03 * var(--br-out));
+    transform-origin:0 50%;
+    clip-path:inset(-25% -10% calc(-24% + 73% * var(--br-rest)) -10%);
+  }
+  .brfx.brfx-scale {
+    scale:calc(.86 + .14 * var(--br-in) - .045 * var(--br-out));
+  }
+  .brfx:is(:target,:focus-within) {
+    --br-in:1 !important; --br-out:0 !important;
+    clip-path:none;
+  }
+  .brfx-line, .br-demo.brfx, .br-single.brfx, .offer-pair .brfx {position:relative}
+  .brfx-line::before, .br-single.brfx::before, .offer-pair .brfx::before {
+    content:""; position:absolute; pointer-events:none; inset:-1px 0 auto;
+    height:1px; transform-origin:left; scale:var(--br-in) 1;
+    background:linear-gradient(90deg,#ff7835 0%,#ff783531 75%,transparent);
+  }
+  .offer-pair .brfx::before {top:-12px}
+  .offer-visual.brfx img {
+    scale:calc(.88 + var(--br-in) * .12 - var(--br-out) * .08);
+    translate:0 calc(var(--br-mid) * 5%);
+  }
+  /* Offer, screening area and newsletter */
+  #br-heading.brfx em, #nl-title.brfx em {
+    translate:calc(var(--br-rest) * min(6vw,65px)) 0;
+  }
+  .br-price.brfx {transform-origin:left center}
+  .br-demo.brfx {isolation:isolate}
+  .br-demo.brfx::before {
+    content:""; position:absolute; inset:-2px -2px auto; aspect-ratio:9/16;
+    pointer-events:none; z-index:-1; border-radius:22px;
+    background:conic-gradient(from calc(var(--br-p) * 480deg), transparent 12%,#ff752e 22%,#fff5cd 24%,transparent 34%,transparent 62%,#39ff7a91 72%,transparent 82%);
+    opacity:clamp(0,calc(1.25 - max(var(--br-mid), -1 * var(--br-mid))),1);
+  }
+  .sales-paths a.brfx > b {
+    rotate:calc(-46deg * var(--br-rest));
+    scale:calc(.5 + .5 * var(--br-in));
+  }
+  .br-echo.brfx img {
+    transform-origin:50% 45%;
+    scale:calc(1.03 + var(--br-rest) * .18 + var(--br-p) * .08);
+    translate:0 calc(var(--br-mid) * -3%);
+  }
+  .br-echo.brfx span {position:relative; background:#06070a}
+  .br-echo.brfx svg {rotate:calc(var(--br-rest) * -38deg)}
+  .br-player.brfx video {
+    outline:1px solid rgb(255 122 42 / calc(.18 + .55 * var(--br-in) - .35 * var(--br-out)));
+    outline-offset:2px;
+  }
+  .br-player.brfx video:focus-visible {outline:3px solid #ffac72}
+
+  /* The original horizontal loop keeps its own transform and play/pause. */
+  .marquee.brfx {overflow:clip}
+  .marquee.brfx .mtrack {
+    translate:calc(-1 * var(--br-p) * min(19vw,240px)) 0;
+  }
+  @media (min-width:1840px) {
+    .marquee.brfx .tile {width:13.9vw}
+  }
+  .marquee.brfx .tile {
+    --br-open:clamp(0,calc(var(--br-p) * 2.85),1);
+    transform-origin:center 85%;
+    scale:calc(.84 + var(--br-open) * .16);
+    translate:0 calc((1 - var(--br-open)) * 14%);
+    rotate:calc((var(--br-open) - 1) * 6deg);
+  }
+  .marquee.brfx .tile:nth-child(even) {
+    --br-open:clamp(0,calc(var(--br-p) * 2.65 - .15),1);
+    rotate:calc((1 - var(--br-open)) * 6deg);
+  }
+  .phone.brfx {
+    --br-turn:clamp(0,calc(1 - var(--br-p) * 3.2),1);
+    transform:perspective(1100px) rotateY(calc(var(--br-turn) * -30deg)) rotateZ(calc(var(--br-turn) * 7deg));
+    scale:calc(1 - var(--br-turn) * .13);
+  }
+  .phone.brfx:is(:focus-within,:hover) { --br-turn:0 }
+  .fmt.brfx::before {
+    transition:none;
+    transform:scaleX(clamp(0,calc(var(--br-in) - .45 * var(--br-out)),1));
+  }
+  .fmt.brfx .n {translate:0 calc(var(--br-lift) * .44)}
+  .final.brfx::before {
+    scale:calc(.72 + var(--br-p) * .48);
+    transform-origin:0 50%;
+    opacity:clamp(.15,calc(var(--br-p) * 1.8),1);
+  }
+  .hero .art.brfx .scan {translate:0 calc(-76px + var(--br-p) * 220px)}
+  body.busy .hero .art.brfx .scan {translate:none}
+  @media (max-width:760px) {
+    .brfx {--br-lift:calc(var(--br-rest) * min(30px,var(--br-dist,36px)))}
+    .brfx.brfx-left {translate:calc(var(--br-rest) * -12px) 0}
+    #br-heading.brfx em, #nl-title.brfx em {translate:calc(var(--br-rest) * 9px) 0}
+  }
+}
+@media print {
+  .brfx.reveal {opacity:1 !important; transform:none !important}
+  #br-read-line {display:none !important}
+}
+
+/* The original figures retain their dimensions. All extra layers are decorative. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Branch gallery. The pinned preview keeps responding to hover and keyboard focus. */
+  .hubintro.brfx-custom .hubcopy h1 i {
+    display:inline-block;
+    translate:clamp(0px,calc((var(--br-p) - .4) * 12vw),4vw) 0;
+  }
+  .hubintro.brfx-custom .window img {
+    scale:clamp(.88,calc(.74 + var(--br-p) * .46),1.04);
+    rotate:calc((var(--br-p) - .52) * 9deg);
+  }
+  .hubintro.brfx-custom .showroom::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(112deg,transparent 35%,#fff5 50%,transparent 65%);
+    translate:calc((var(--br-p) - .55) * 420%) 0;
+  }
+  .examples > a.brfx-custom::after {
+    content:""; position:absolute; left:0; bottom:-1px; width:100%; height:1px;
+    background:linear-gradient(90deg,#ff7835,#ff803b66);
+    transform-origin:left; scale:clamp(0,calc((var(--br-p) - .04) * 1.65),1) 1;
+    pointer-events:none;
+  }
+  .examples > a.brfx-custom > img {
+    rotate:clamp(-12deg,calc((var(--br-p) - .46) * 32deg),8deg);
+    scale:clamp(.76,calc(.72 + var(--br-p) * .67),1.04);
+  }
+
+  /* Luma. The portrait grows from its base, and two glints traverse the jewellery. */
+  .salonintro figure.brfx-custom {
+    position:relative; transform-origin:50% 100%;
+    scale:clamp(.86,calc(.81 + var(--br-p) * .4),1.075);
+    --luma-shine:clamp(0,calc((var(--br-p) - .29) * 2.45),1);
+  }
+  .salonintro figure.brfx-custom::before,
+  .salonintro figure.brfx-custom::after {
+    content:""; position:absolute; pointer-events:none;
+    width:8%; aspect-ratio:.76; z-index:1; background:#fffad9;
+    clip-path:polygon(50% 0,58% 36%,72% 45%,100% 50%,72% 55%,58% 64%,50% 100%,42% 64%,28% 55%,0 50%,28% 45%,42% 36%);
+    rotate:calc(var(--luma-shine) * 135deg);
+    scale:clamp(0,min(calc(var(--luma-shine) * 2),calc(2 - var(--luma-shine) * 2)),1);
+  }
+  .salonintro figure.brfx-custom::before {
+    left:calc(61% + var(--luma-shine) * 11%);
+    top:calc(41% - var(--luma-shine) * 9%);
+  }
+  .salonintro figure.brfx-custom::after {
+    left:calc(44% + var(--luma-shine) * 6%); top:62%; width:5%;
+  }
+
+  /* Kantwerk. A sliding gauge turns the blueprint into the full-colour oak view. */
+  .joinhero figure.brfx-custom {
+    --oak-edge:clamp(0%,calc((var(--br-p) - .1) * 148%),100%);
+  }
+  .joinhero figure.brfx-custom::before, .joinhero figure.brfx-custom::after {
+    content:""; position:absolute; pointer-events:none; top:0; left:0;
+    width:100%; aspect-ratio:780/636;
+    clip-path:inset(0 0 0 var(--oak-edge));
+  }
+  .joinhero figure.brfx-custom::before {
+    background:#20453e url(/beispiele/kantwerk.svg) center/contain no-repeat;
+    background-blend-mode:luminosity;
+  }
+  .joinhero figure.brfx-custom::after {
+    background:
+      linear-gradient(90deg,transparent var(--oak-edge),#ffdb93 var(--oak-edge) calc(var(--oak-edge) + 2px),transparent calc(var(--oak-edge) + 2px)),
+      repeating-linear-gradient(90deg,#ffefcf 0 1px,transparent 1px 5%) top left / 100% 5% no-repeat,
+      repeating-linear-gradient(90deg,#ffefcf99 0 1px,transparent 1px 1%) top left / 100% 2.5% no-repeat;
+  }
+
+  /* Trattoria. The plate's hover stays on the figure. The pasta turns inside its rim. */
+  .food figure.brfx-custom {position:relative; overflow:clip}
+  .food figure.brfx-custom::after {
+    content:""; position:absolute; pointer-events:none; inset:0;
+    background:url(/beispiele/oliva.svg) center/contain no-repeat;
+    clip-path:ellipse(29.6% 32.6% at 48.95% 49.42%);
+    transform-origin:48.95% 49.42%;
+    rotate:calc((var(--br-p) - .4) * 100deg);
+  }
+  .restaurant .checks.brfx-custom {background-position:calc(var(--br-p) * 135px) 0}
+
+  /* Ritzel. The highlight rings share the exact wheel centres of the 850 x 540 drawing. */
+  .bikeintro .frame.brfx-custom {
+    overflow:clip;
+    --ride:clamp(-1,calc((var(--br-p) - .46) * 3),1);
+    translate:calc(var(--ride) * 5%) 0;
+  }
+  .bikeintro .frame.brfx-custom::before, .bikeintro .frame.brfx-custom::after {
+    content:""; position:absolute; pointer-events:none; width:39.294%; aspect-ratio:1;
+    top:30%; z-index:1; border-radius:50%;
+    background:conic-gradient(from 25deg,transparent,#e1ff51 42deg,transparent 43deg 49deg,#e1ff51 49deg 55deg,transparent 56deg 178deg,#eefaff 226deg,transparent 227deg);
+    -webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91% 95%,transparent 96%);
+    mask:radial-gradient(closest-side,transparent 90%,#000 91% 95%,transparent 96%);
+    rotate:calc(var(--ride) * 94deg);
+  }
+  .bikeintro .frame.brfx-custom::before {left:3.176%}
+  .bikeintro .frame.brfx-custom::after {left:57.647%}
+  .bikeintro .frame.brfx-custom #part {z-index:2}
+
+  /* Morgenkruste. Separate the three existing wisps from the loaf and lift them. */
+  .bakeintro figure.brfx-custom {
+    position:relative; overflow:clip;
+    --warmth:clamp(0,calc((var(--br-p) - .14) * 1.5),1);
+    scale:calc(.87 + var(--warmth) * .15);
+  }
+  .bakeintro figure.brfx-custom > img {
+    clip-path:polygon(0 0,32% 0,32% 23%,42% 23%,42% 20%,52% 20%,52% 18%,60% 18%,60% 0,100% 0,100% 100%,0 100%);
+  }
+  .bakeintro figure.brfx-custom::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:url(/beispiele/kruste.svg) center/contain no-repeat;
+    clip-path:polygon(32% 0,32% 23%,42% 23%,42% 20%,52% 20%,52% 18%,60% 18%,60% 0);
+    transform-origin:46% 20%;
+    translate:calc(var(--warmth) * 6% - 3%) calc(1% - var(--warmth) * 8%);
+    scale:calc(.75 + var(--warmth) * .5);
+    opacity:calc(1 - var(--warmth) * .75);
+    -webkit-mask:linear-gradient(transparent 0,#000 6%);
+    mask:linear-gradient(transparent 0,#000 6%);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* No opacity or transform overrides on the app's animated components. */
+  html[data-motion="full"] #main h1.display.brfx-custom {
+    transform-origin: left center;
+    scale: calc(.96 + .04 * var(--br-in, 1) - .045 * var(--br-out, 0));
+    opacity: calc(1 - .25 * var(--br-out, 0));
+  }
+  html[data-motion="full"] #main [aria-labelledby="cta-h"] > img.brfx-custom {
+    scale: 1.16;
+    translate: 0 calc(var(--br-mid, 0) * 7%);
+  }
+  html[data-motion="full"] #main [aria-labelledby="get-h"] li.brfx-custom {
+    translate: 0 calc((1 - var(--br-in, 1)) * 18px);
+    opacity: calc(.2 + .8 * var(--br-in, 1));
+  }
+  /* Draw along existing hairlines, clear of the FAQ trigger and its arrow. */
+  html[data-motion="full"] #main :is(li, div[data-orientation], p).brfx-custom {
+    position: relative;
+  }
+  html[data-motion="full"] #main :is(li, div[data-orientation], p).brfx-custom::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 1px;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(var(--br-in, 1));
+    background: linear-gradient(90deg, var(--volt), transparent);
+    opacity: clamp(0, calc(1.05 - var(--br-p, 1) * 1.7), .86);
+  }
+  html[data-motion="full"] #main p.brfx-custom::after {
+    bottom: -5px;
+    width: min(100%, 7rem);
+  }
+
+  /* The mountain, lightning bolt and underline are existing inline paths. */
+  html[data-motion="full"] body > footer.grid-bg span.brfx-custom > svg > path {
+    --br-draw: var(--br-in, 1);
+    stroke-dasharray: 80;
+    stroke-dashoffset: calc(80 * (1 - var(--br-draw)));
+  }
+  html[data-motion="full"] body > footer.grid-bg span.brfx-custom > svg > path:nth-child(2) {
+    --br-draw: clamp(0, calc(2 * var(--br-in, 1) - 1), 1);
+  }
+  html[data-motion="full"] body > footer.grid-bg span.brfx-custom > svg > path:last-child {
+    --br-draw: clamp(0, calc(1.5 * var(--br-in, 1) - .5), 1);
+  }
+}
