@@ -11,12 +11,15 @@
   <link rel="stylesheet" href="/media/fonts/fonts.css">
   <link rel="stylesheet" href="/anfrage/anfrage.css">
   <script defer src="/js/sales-api.js"></script>
-  <script defer src="/anfrage/anfrage.js"></script>
+  <script defer src="/anfrage/anfrage.js?v=20261223-design1"></script>
 <link rel="stylesheet" href="/br-scroll.css?v=20261223a"><style>
 .brief-rabatt {display:block; color:#ffac76; font-size:14px; margin-bottom:6px}
 .brief del {color:#cac2ce; text-decoration-thickness:1.5px}
+#design {font:inherit;font-size:16px;line-height:1.5;color:var(--text);background:var(--field);border:1px solid #827c84;border-radius:10px;padding:11px 12px;width:100%;min-height:49px;cursor:pointer}
+.design-field {margin:16px 0 12px;color:var(--text)}
+#design-note {font-size:14px;color:var(--light)}
 </style>
-</head>
+<link rel="stylesheet" href="/br-journey.css?v=1"><script src="/js/br-journey.js?v=1"></script></head>
 <body>
   <header class="shell">
     <a class="brand" href="/" aria-label="BlazeRidge Startseite">
@@ -75,7 +78,17 @@
           </section>
           <section data-package="website" hidden>
             <h2>Webdesign für deinen Betrieb</h2>
-            <p>Was sollen Besucher auf deiner Seite tun können? Schreib mir, ob du eine neue Website planst oder eine bestehende verbessern möchtest.</p>
+            <div class="field design-field">
+              <label for="design">Webdesign-Paket <small>(optional)</small></label>
+              <select id="design" name="design" aria-describedby="design-note" disabled>
+                <option value="">Noch offen</option>
+                <option value="onepager">Onepager</option>
+                <option value="business-website">Business-Website</option>
+                <option value="shop-experience">Shop &amp; Experience</option>
+              </select>
+              <span id="design-note" role="status"></span>
+            </div>
+            <p>Was sollen Besucher auf deiner Website tun können?</p>
             <p>Umfang und Preis stimmen wir vor dem Auftrag ab.</p>
           </section>
           <section data-package="video" hidden>

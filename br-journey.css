@@ -1,0 +1,55 @@
+/* Keep the form links still when the selected package wraps after hydration. */
+#main > div > ol > li > p[role="status"].text-volt {min-height:2lh}
+/* Motion continues from the laptop into the selected package and back.
+   The native transition layer never traps taps or scrolling. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto }
+  :root { --br-ease:cubic-bezier(.22,.78,.19,1) }
+  :root[data-br-arrival] #main.page-enter {animation:none}
+  :root[data-br-route] body > header {view-transition-name:br-bar}
+  :root[data-br-route] #main h1.display {view-transition-name:br-title}
+  :root[data-br-route] #main nav.coord + div.grid > div:first-child > .laptop-toggle,
+  :root[data-br-route] #main .kit-card[data-selected="true"] > .laptop-toggle {view-transition-name:br-art}
+  ::view-transition {pointer-events:none}
+  ::view-transition-group(*) {animation-duration:.46s;animation-timing-function:var(--br-ease)}
+  ::view-transition-old(root),::view-transition-new(root) {
+    mix-blend-mode:normal; animation:.46s var(--br-ease) both;
+  }
+  ::view-transition-old(root) {animation-name:br-recede}
+  ::view-transition-new(root) {animation-name:br-expand}
+  :root[data-br-direction="back"]::view-transition-old(root) {
+    animation-name:br-collapse;z-index:1
+  }
+  :root[data-br-direction="back"]::view-transition-new(root) {animation-name:br-return;z-index:0}
+  ::view-transition-group(br-bar) {z-index:5}
+  ::view-transition-group(br-title) {z-index:4}
+  ::view-transition-group(br-prices) {z-index:3}
+  ::view-transition-group(br-art) {z-index:2}
+  ::view-transition-old(br-title),::view-transition-old(br-art),::view-transition-old(br-prices) {
+    animation:br-out .19s ease-out both;object-fit:contain;object-position:left center;
+  }
+  ::view-transition-new(br-title),::view-transition-new(br-art),::view-transition-new(br-prices) {
+    animation:br-in .28s .09s ease-out both;object-fit:contain;object-position:left center;
+  }
+  @keyframes br-out {to{opacity:0}}
+  @keyframes br-in {from{opacity:0}}
+  @keyframes br-expand {
+    from {clip-path:inset(var(--br-bounds,8% 6% 6% 6%) round 22px);opacity:.2;transform:scale(.975)}
+    48% {opacity:1}
+    to {clip-path:inset(0 round 0);opacity:1;transform:none}
+  }
+  @keyframes br-recede {to{opacity:.42;transform:scale(1.035)}}
+  @keyframes br-collapse {
+    from {clip-path:inset(0 round 0)}
+    to {clip-path:inset(var(--br-bounds,10% 7% 7% 7%) round 22px);opacity:0;transform:scale(.975)}
+  }
+  @keyframes br-return {from{opacity:.62;transform:scale(1.025)}}
+  :root[data-br-simple]:not(.motion-off) :is(.offer-copy,.offer-visual,#request .choice,.route-list) {
+    animation:br-arrive .38s var(--br-ease) both;
+  }
+  @keyframes br-arrive {from{opacity:.68;transform:translateY(12px)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  #main.page-enter {animation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
+}

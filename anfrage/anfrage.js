@@ -7,6 +7,12 @@
   const submit = byId('submit');
   const submitLabel = submit.querySelector('span');
   const reference = byId('reference');
+  const design = byId('design');
+  const designs = new Map([
+    ['onepager', 'Onepager'],
+    ['business-website', 'Business-Website'],
+    ['shop-experience', 'Shop & Experience']
+  ]);
   const message = byId('nachricht');
   const problem = byId('problem');
   const draft = byId('mail-draft');
@@ -47,7 +53,12 @@
   function referenceSelected() {
     return packageId() === 'p23' && reference.checked;
   }
+  function selectedDesign() {
+    return packageId() === 'website' ? designs.get(design.value) : undefined;
+  }
   function suffix() {
+    const name = selectedDesign();
+    if (name) return '\n\nWebdesign-Paket: ' + name;
     return referenceSelected() ? '\n\n' + referenceRequest : '';
   }
   function updateTopic() {
@@ -56,6 +67,9 @@
       section.hidden = section.dataset.package !== current;
     });
     reference.disabled = pending || current !== 'p23';
+    design.disabled = pending || current !== 'website';
+    const name = selectedDesign();
+    byId('design-note').textContent = name ? 'Du fragst „' + name + '“ unverbindlich an.' : '';
     const withReference = referenceSelected();
     byId('referenz-text').hidden = !withReference;
     byId('location-note').hidden = !withReference;
@@ -63,6 +77,10 @@
     if (withReference) byId('ort').setAttribute('aria-describedby', 'location-note');
     else byId('ort').removeAttribute('aria-describedby');
     message.maxLength = 2000 - suffix().length;
+    if (message.value.trim() && (message.hasAttribute('aria-invalid') || message.value.length > message.maxLength)) {
+      const excess = message.value.trim().length - message.maxLength;
+      fieldError(message, excess > 0 ? 'Bitte kürze deine Nachricht um ' + excess + ' Zeichen.' : '');
+    }
     message.placeholder = packages[current].prompt;
     if (withReference || current === 'check') more.open = true;
   }
@@ -90,6 +108,8 @@
     for (const option of topics.querySelectorAll('input')) {
       if (option.value === selected) option.checked = true;
     }
+    const chosen = params.get('design');
+    design.value = selected === 'website' && designs.has(chosen) ? chosen : '';
     const sector = (params.get('branche') || '').trim();
     if (sector.length <= 80 && !/[\u0000-\u001f\u007f<>]/.test(sector)) byId('branche').value = sector;
     byId('website').value = domainOnly(params.get('website') || '') || '';
@@ -153,6 +173,7 @@
     topics.disabled = value;
     byId('contact-fields').disabled = value;
     reference.disabled = value || packageId() !== 'p23';
+    design.disabled = value || packageId() !== 'website';
     submit.disabled = value || accepted;
     submitLabel.textContent = value ? 'Anfrage wird gesendet …' : 'Anfrage senden';
     byId('status').textContent = value ? 'Bitte warte auf die Bestätigung.' : '';
@@ -226,6 +247,7 @@
   });
   topics.addEventListener('change', updateTopic);
   reference.addEventListener('change', updateTopic);
+  design.addEventListener('change', updateTopic);
   byId('copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
