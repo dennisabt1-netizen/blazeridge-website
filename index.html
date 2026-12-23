@@ -102,13 +102,12 @@
     position: absolute; z-index: 4; left: 50%; bottom: max(6svh, 24px); transform: translateX(-50%);
     display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100% - 32px);
     border-radius: 20px; border: 1px solid #ff6a1a73; background: rgba(12,9,13,.9);
-    padding: 12px 18px; transition: background .25s, opacity .25s, visibility .25s;
+    padding: 12px 18px; transition: background-color .25s, border-color .25s;
   }
   .intro-offer small { display: block; font-size: 12px; font-weight: 500; color: #ffad7d; }
   .intro-offer strong { font: 600 18px/1.3 Saira, sans-serif; }
   .intro-offer b { font-size: 22px; color: #1c0900; background:var(--accent); display:grid;place-items:center; width:38px; height:38px; border-radius:50%; }
   .intro-offer:hover { background: #351c13; }
-  .istage.on .intro-offer, .istage:not(.on) .m-cta { visibility: hidden; opacity: 0; }
   .nl-form input[type=email] { min-width: 0; }
   .nl-form .btn { max-width: 100%; justify-content: center; }
   .nl-card { overflow-wrap: anywhere; }
@@ -117,7 +116,7 @@
     .scroll-hint2 { visibility: hidden; }
   }
   /* ---------- INTRO: scroll-scrubbed laptop film ---------- */
-  .intro { position: relative; height: 480vh; }
+  .intro { position: relative; }
   .istage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #050505; }
   #lap { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .istage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,5,5,0.55) 0%, transparent 16%, transparent 80%, var(--bg) 100%); }
@@ -140,43 +139,6 @@
   :root { --neon: #39FF7A; }
   #bolts { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 1; mix-blend-mode: screen; }
   .gflash { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(70% 60% at 50% 35%, rgba(57,255,122,0.22), transparent 70%); }
-  .scr { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; z-index: 3; overflow: hidden; background: #05040a; visibility: hidden; opacity: 0; pointer-events: none; cursor: crosshair; color: var(--ink); --px: 0; --py: 0; --flash: 0; }
-  .scr.vis { visibility: visible; }
-  .scr.live { pointer-events: auto; }
-  .scr canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .scr::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #eafff0; opacity: var(--flash); }
-  .scr::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 40%), repeating-linear-gradient(180deg, rgba(0,0,0,0.12) 0 2px, transparent 2px 5px); }
-  .s-layer { position: absolute; inset: 0; z-index: 2; transform: translate3d(calc(var(--px) * -22px), calc(var(--py) * -14px), 0); }
-  .s-nav { position: absolute; top: 46px; left: 70px; right: 70px; display: flex; justify-content: space-between; align-items: center; }
-  .s-logo { display: flex; align-items: center; gap: 16px; font: 800 30px/1 Saira, Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
-  .s-logo svg { width: 44px; height: 44px; }
-  .s-links { display: flex; gap: 44px; font: 500 24px/1 Inter, sans-serif; color: var(--muted); }
-  .s-links b { color: var(--neon); font-weight: 600; }
-  .s-copy { position: absolute; left: 100px; top: 170px; width: 1000px; }
-  .s-kick { display: inline-flex; align-items: center; gap: 14px; font: 600 23px/1 Inter, sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--neon); text-shadow: 0 0 18px rgba(57,255,122,0.7); }
-  .s-kick i { width: 14px; height: 14px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 16px var(--neon); }
-  .s-h { margin-top: 28px; font: 400 156px/0.88 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.005em; text-shadow: 0 10px 60px rgba(0,0,0,0.6); }
-  .s-h em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; text-transform: none; color: var(--accent); font-weight: 400; text-shadow: 0 0 40px rgba(255,106,26,0.55); }
-  .s-sub { margin-top: 30px; font: 400 31px/1.35 Inter, sans-serif; color: rgba(246,242,247,0.78); max-width: 780px; text-shadow: 0 2px 14px #000, 0 0 4px #000; }
-  .s-ctas { margin-top: 48px; display: flex; align-items: center; gap: 34px; }
-  .s-cta { display: inline-flex; align-items: center; gap: 18px; height: 100px; padding: 0 52px; border-radius: 999px; background: var(--neon); color: #03140a; font: 700 36px/1 Inter, sans-serif; box-shadow: 0 0 0 3px rgba(57,255,122,0.35), 0 0 70px rgba(57,255,122,0.6); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); cursor: pointer; }
-  .s-cta svg { width: 36px; height: 36px; transition: transform .45s var(--ease-out); }
-  .s-cta:hover, .s-cta:focus-visible { transform: translateY(-6px) scale(1.04); box-shadow: 0 0 0 4px rgba(57,255,122,0.6), 0 0 120px rgba(57,255,122,0.9); }
-  .s-cta:hover svg { transform: translate(4px, -4px); }
-  .s-note { font: 500 24px/1.3 Inter, sans-serif; color: var(--muted); }
-  .s-note b { display: block; color: var(--ink); font: 400 40px/1 Anton, Impact, sans-serif; letter-spacing: 0.02em; }
-  .s-chips { position: absolute; right: 80px; bottom: 70px; display: flex; flex-direction: column; gap: 16px; align-items: flex-end; transform: translate3d(calc(var(--px) * 30px), calc(var(--py) * 20px), 0); }
-  .s-chips span { padding: 14px 24px; border-radius: 999px; font: 600 22px/1 Inter, sans-serif; letter-spacing: 0.04em; border: 1px solid rgba(57,255,122,0.45); background: rgba(5,20,10,0.55); color: #c9ffd9; box-shadow: 0 0 30px rgba(57,255,122,0.18); }
-  .s-chips span:nth-child(2) { border-color: rgba(255,106,26,0.5); color: #ffd2b8; box-shadow: 0 0 30px rgba(255,106,26,0.2); }
-  .s-in { opacity: 0; transform: translateY(46px); filter: blur(10px); transition: opacity .9s var(--ease-out) var(--d, 0s), transform .9s var(--ease-out) var(--d, 0s), filter .9s var(--ease-out) var(--d, 0s); }
-  .scr.on .s-in { opacity: 1; transform: none; filter: none; }
-  .scr-hint, .m-cta { position: absolute; left: 50%; z-index: 4; transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .5s var(--ease-out); }
-  .scr-hint { bottom: clamp(14px, 3svh, 30px); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(201,255,217,0.8); white-space: nowrap; display: flex; align-items: center; gap: 10px; }
-  .scr-hint i { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); animation: pulse 2s infinite; }
-  .istage.on .scr-hint { opacity: 1; }
-  .m-cta { display: none; white-space: nowrap; bottom: 20svh; background: var(--neon); color: #03140a; box-shadow: 0 0 40px rgba(57,255,122,0.55); }
-  .istage.on .m-cta { opacity: 1; pointer-events: auto; }
-
   /* ---------- TikTok headline (after the laptop) ---------- */
   .tk { position: relative; padding: clamp(80px, 13vh, 140px) var(--pad) clamp(20px, 4vh, 50px); text-align: center; display: flex; flex-direction: column; align-items: center; }
   .tk .question { margin-top: 18px; font-size: clamp(36px, 4.6vw, 74px); line-height: 1.05; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.3em; }
@@ -294,8 +256,6 @@
     .meta div { font-size: 10px; letter-spacing: 0.1em; }
     .scroll-hint { display: none; }
     .i-start { top: 13svh; }
-    .m-cta { display: inline-flex; }
-    .scr-hint { display: none; }
     .tk .question { font-size: 30px; flex-direction: column; align-items: center; }
     .tk .q-wrap { justify-content: center; width: 100%; }
     .tk .sub { font-size: 15px; }
@@ -331,8 +291,6 @@
   .intro .open em { display:inline-block; font-size:1.14em; }
   .i-start .eyebrow { color:#f6ddd0; }
   .intro .scroll-hint2 { color:#ddd1cb; }
-  .intro .s-copy { top:151px; }
-  .intro .s-h { font-size:146px; }
   .tk .question { font-family:Saira,Inter,sans-serif; font-weight:800; letter-spacing:.01em; max-width:100%; }
   .br-zone, section.nl { width:min(calc(100% - var(--pad) * 2),1140px); margin-inline:auto; padding:clamp(85px,10svh,115px) 0 0; }
   .br-zone:focus,section.nl:focus { outline:none; }
@@ -425,7 +383,6 @@
     .intro .open em {display:inline;}
     .i-start .eyebrow,.intro .scroll-hint2 i { display:none; }
     .intro .scroll-hint2 { margin-top:6px; }
-    .intro .m-cta { bottom:5svh; }
   }
 
   .br-action { display:flex; align-items:center; flex-wrap:wrap; gap:6px 25px; margin-top:22px; }
@@ -455,10 +412,254 @@
 <noscript><style>
   .intro { height: 100svh; }
   .istage { background: #07060A url("media/laptop/f026.jpg") center / contain no-repeat; }
-  .i-start, .m-cta, #vSound { display: none; }
+  .i-start, #vSound { display: none; }
   .reveal { opacity: 1; transform: none; }
 </style></noscript>
-<link rel="stylesheet" href="/br-scroll.css?v=20261223a"></head>
+<link rel="stylesheet" href="/br-scroll.css?v=20261223a">
+<style>
+  /* The display and the first offer are one continuous piece of the page. */
+  .intro {height:100svh}
+  .istage {height:100svh}
+  .with-portal .intro {height:312svh}
+  .with-portal .br-zone {margin-top:-100svh}
+  .with-portal .br-sheet {opacity:0;pointer-events:none}
+  .with-portal .br-sheet.is-open {opacity:1;pointer-events:auto}
+  .istage .intro-offer {gap:20px;background:#100c0ce8;box-shadow:0 12px 48px #0007}
+  .istage .intro-offer b {color:#160900; font:500 24px/1 Inter,sans-serif}
+  .istage.on .intro-offer {border-color:#39ff7a66; background:#07100dfa}
+  .istage.on .intro-offer b {background:var(--neon)}
+  .istage.on .intro-offer small {color:#96efbb}
+  .istage.is-through .intro-offer {visibility:hidden;pointer-events:none;transition:none}
+  .br-zone {position:relative; width:100%; padding:0; pointer-events:none}
+  .br-sheet,.br-after {pointer-events:auto}
+  .br-sheet {
+    position:relative; isolation:isolate; display:grid; align-items:center;
+    width:100%; min-height:100svh; padding:clamp(96px,12svh,145px) var(--pad) clamp(36px,7svh,92px);
+    background:radial-gradient(ellipse at 86% 22%,#10332480,transparent 58%),radial-gradient(ellipse at 40% 94%,#ff681018,transparent 52%),#07060a;
+    transform-origin:0 0;
+  }
+  .br-sheet .scr {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:var(--horizon,.62)}
+  .scr canvas {display:block;width:100%;height:100%}
+  .scr::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,#07060a66,transparent 35%,#07060a17 65%,#07060a 100%),
+      linear-gradient(90deg,#09070ac2, #07060a70 48%,transparent 86%);
+  }
+  .br-sheet::after {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(transparent 84%,var(--bg));
+  }
+  .br-sheet .brfx {--br-in:1 !important; --br-out:0 !important}
+  .br-sheet.is-flying {will-change:transform;overflow:clip}
+  .br-sheet.is-flying::before {
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+    opacity:var(--glass,0);background:linear-gradient(115deg,transparent 26%,#fff5 50%,transparent 66%) var(--shine,100%) 0/250% 100% no-repeat;
+  }
+  .br-sheet.is-flying .route-list a {
+    transform:perspective(900px) translateY(calc(var(--rise,0) * 55px)) rotateX(calc(var(--rise,0) * -12deg));
+    transform-origin:50% 100%;
+  }
+  .deal-layout,.br-after {width:min(100%,1180px);margin-inline:auto}
+  .deal-layout {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(36px,7vw,114px)}
+  .br-offer .kicker {display:flex;align-items:center;gap:11px;color:#90ffaf;font-size:clamp(11px,.94vw,14px);letter-spacing:.155em}
+  .br-offer .kicker i {display:block;width:8px;height:8px;border-radius:50%;background:#39ff7a;box-shadow:0 0 16px #39ff7a}
+  .br-zone #br-heading {font-size:clamp(58px,min(7.5vw,11.5svh),110px);margin:18px 0 0;letter-spacing:-.014em;line-height:1.04}
+  #br-heading em {letter-spacing:-.036em;font-size:1.04em}
+  .br-summary {font-size:clamp(16px,1.26vw,19px);max-width:49ch;margin-top:16px;line-height:1.53}
+  .br-window {color:#bfb9c2;font-size:13px;margin-top:7px}
+  .deal-band {position:relative;display:flex;gap:clamp(20px,3vw,48px);border-top:1px solid #ffffff36;margin-top:24px;padding-top:20px}
+  .deal-band .br-price, .deal-band .br-rate {
+    display:grid;grid-template-columns:auto auto;align-items:baseline;gap:2px 10px;
+    color:var(--ink);padding:0;border:0;margin:0;
+  }
+  .deal-band small {font-size:13px;font-weight:600;grid-column:span 2;color:#dbd4de}
+  .deal-band strong {font:800 clamp(36px,min(3.55vw,5.7svh),52px)/1.15 Saira,sans-serif;letter-spacing:-.05em}
+  .deal-band del {font:500 clamp(14px,1.22vw,18px)/1.15 Inter,sans-serif;color:#c3b9c3;text-decoration-thickness:1.6px}
+  .deal-band .br-rate strong {color:#ff9151}
+  .deal-save {position:absolute;right:0;top:0;transform:translateY(-50%) rotate(-3deg);border-radius:4px;
+    background:#ff7c37;color:#190c00;font:800 14px/1.1 Saira,Inter,sans-serif;letter-spacing:.02em;padding:6px 12px;box-shadow:0 0 26px #ff651638}
+  .deal-fine {color:#c8c0ca;font-size:13px;line-height:1.5;margin-top:8px;max-width:62ch}
+  .route-title {display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:16px}
+  .route-title h3 {font:700 clamp(24px,2.2vw,34px)/1.3 Saira,Inter,sans-serif;letter-spacing:-.03em}
+  .route-title > span {color:#c6becb;font-size:13px}
+  .route-list {display:grid;gap:12px}
+  .route-list a {
+    --tone:#ff925a; --wash:#ff76221a;
+    display:grid;grid-template-columns:clamp(70px,7.3vw,106px) minmax(0,1fr) 26px;gap:clamp(10px,1.3vw,21px);align-items:center;
+    padding:clamp(13px,1.95svh,24px) clamp(14px,1.55vw,26px) clamp(13px,1.95svh,24px) 8px;
+    background:linear-gradient(105deg,var(--wash),transparent 70%),#0f1012ef;
+    border-radius:17px;border:1px solid #ffffff2a;box-shadow:0 10px 24px #0002;
+    transition:border-color .25s,box-shadow .3s;
+  }
+  .route-list a:nth-child(2) {--tone:#6ee6ac;--wash:#2bdf9716}
+  .route-list a:nth-child(3) {--tone:#bea6ff;--wash:#9460ff22}
+  .route-list svg {width:100%;height:auto;color:var(--tone);transition:transform .5s var(--ease-out)}
+  .route-list strong {display:block;font:700 clamp(19px,1.72vw,27px)/1.2 Saira,Inter,sans-serif;letter-spacing:-.026em}
+  .route-list small {display:block;font-size:clamp(13px,1.02vw,16px);color:#d2ced6;line-height:1.45;margin-top:6px}
+  .route-list i {font:400 27px/1 Inter,sans-serif;text-align:right;color:var(--tone);transition:transform .35s var(--ease-out)}
+  .route-list a:is(:hover,:focus-visible) {border-color:var(--tone);box-shadow:0 7px 40px var(--wash)}
+  @media (prefers-reduced-motion:no-preference) and (hover:hover) {
+    .route-list a:is(:hover,:focus-visible) svg {transform:translateY(-3px) rotate(-5deg) scale(1.09)}
+    .route-list a:is(:hover,:focus-visible) i {transform:translate(3px,-3px)}
+  }
+  .br-zone .br-single {padding:9px 0 0;display:block;margin:0;border:none;text-align:right}
+  .br-zone .br-single::before {display:none}
+  .br-single a {font-size:14px;color:#ffb386;min-height:44px;display:inline-flex;gap:10px;align-items:center}
+  .br-single a:hover {text-decoration:underline;text-underline-offset:5px}
+  .br-after {width:min(calc(100% - 2 * var(--pad)),1140px)}
+  .studio-sample {border-top:1px solid #ffffff27;padding-top:clamp(50px,7vw,96px)}
+  .studio-sample h3 {margin-top:16px;font:400 clamp(50px,6.6vw,92px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+  .studio-sample h3 em {display:block;color:var(--accent);font:italic 400 1.07em/1 "Instrument Serif",Georgia,serif;text-transform:none}
+  .studio-sample p:not(.kicker) {margin:20px 0 24px;color:#ddd6df;max-width:48ch;font-size:clamp(16px,1.35vw,19px)}
+  @media (min-width:901px) and (max-height:800px) {
+    .br-sheet {padding-top:91px;padding-bottom:32px}
+    .br-zone #br-heading {font-size:clamp(55px,9.85svh,78px);margin-top:12px}
+    .br-summary {font-size:16px;margin-top:12px}
+    .br-action {margin-top:15px}
+    .deal-band {padding-top:14px;margin-top:19px}
+    .route-list a {padding-block:10px}
+  }
+  @media (min-width:761px) and (max-width:1050px) {
+    .br-sheet {padding-inline:3.75vw}
+    .deal-layout {gap:28px;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+    .br-action {gap:5px 16px;justify-content:flex-start}
+    .br-action .btn {padding-inline:15px;font-size:14px}
+    .br-details {font-size:14px}
+    .route-list a {grid-template-columns:60px minmax(0,1fr) 21px;gap:10px}
+    .route-list strong {font-size:19px}
+    .deal-band {gap:21px}
+    .deal-band strong {font-size:34px}
+    .deal-band del {font-size:14px}
+  }
+  @media(max-width:760px) {
+    .with-portal .intro {height:280svh}
+    .deal-layout {grid-template-columns:100%;gap:30px}
+    .br-sheet {padding-top:max(90px,10svh);padding-bottom:30px;align-items:start}
+    .br-zone #br-heading {font-size:clamp(40px,11.44vw,72px);line-height:1.03;margin-top:13px}
+    .br-zone #br-heading em {display:inline;white-space:nowrap}
+    .br-summary {font-size:15px;line-height:1.43;margin-top:13px}
+    .br-window,.deal-fine {font-size:12px;line-height:1.46}
+    .deal-band {margin-top:22px;padding-top:15px;gap:clamp(20px,7vw,44px)}
+    .deal-band small {font-size:12px}
+    .deal-band strong {font-size:35px}
+    .deal-band del {font-size:14px}
+    .deal-band .br-price,.deal-band .br-rate {column-gap:7px}
+    .deal-save {font-size:12px;padding:5px 9px}
+    .br-action {margin-top:17px;gap:5px 14px;justify-content:flex-start}
+    .br-zone .br-action .btn {width:auto;padding-inline:15px;font-size:14px;gap:6px}
+    .br-details {font-size:13px}
+    .route-title {margin-bottom:10px}
+    .route-title h3 {font-size:23px}
+    .route-title > span {font-size:12px}
+    .route-list {gap:9px}
+    .route-list a {grid-template-columns:59px minmax(0,1fr) 20px;gap:10px;padding:9px 14px 9px 5px;border-radius:13px}
+    .route-list strong {font-size:19px}
+    .route-list small {margin-top:2px;font-size:13px}
+    .route-list i {font-size:22px}
+    .br-sheet .scr {height:100svh}
+    .br-zone .br-single {text-align:left;padding-top:3px}
+  }
+  @media(max-width:379px){
+    .br-zone #br-heading {font-size:42px}
+    .br-zone .br-action .btn {padding-inline:12px;font-size:13px}
+    .deal-band strong {font-size:31px}
+    .deal-band del {font-size:12px}
+    .route-title h3 {font-size:21px}
+    .route-title > span {font-size:11px}
+    .route-list a {grid-template-columns:46px minmax(0,1fr) 18px;gap:8px;padding-right:10px}
+    .route-list strong {font-size:17px}
+  }
+  @media(max-height:550px){
+    .intro-offer small {font-size:11px}
+    .intro-offer strong {font-size:16px}
+    .br-sheet {padding-top:78px}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .with-portal .intro {height:100svh}
+    .with-portal .br-zone {margin-top:0}
+    .with-portal .br-sheet {transform:none !important;clip-path:none !important;opacity:1 !important;pointer-events:auto}
+  }
+  #lap,#bolts {transform-origin:0 0}
+  .istage canvas[hidden] {display:none!important}
+  .br-sheet .br-offer .brfx {opacity:1;transform:none;translate:none;scale:none;clip-path:none}
+  .studio-sample > div:first-child {align-self:center}
+  @media (prefers-reduced-motion:reduce) {.intro .scroll-hint2 {display:none}}
+  .intro-picks {
+    position:absolute;z-index:4;display:grid;justify-items:center;gap:4px;
+    inset:auto 0 max(2.4svh,12px);margin-inline:auto;width:max-content;max-width:100%;
+  }
+  .istage .intro-picks .intro-offer {
+    position:static;transform:none;max-width:100%;width:100%;padding:10px 20px;
+    border-radius:17px;justify-content:space-between;
+  }
+  .intro-offer del {text-decoration-thickness:1.5px}
+  .intro-picks .intro-offer strong {display:block;font-size:20px;letter-spacing:-.02em}
+  .intro-picks .intro-offer small {font-size:13px;font-weight:600;letter-spacing:.01em}
+  .intro-picks .intro-offer:hover {border-color:var(--accent);background:#2b160f}
+  .istage.on .intro-picks .intro-offer:hover {border-color:#39ff7a;background:#072115}
+  .intro-picks b {transition:transform .35s var(--ease-out)}
+  .intro-offer:hover b {transform:translateY(3px)}
+  .quick-pages {display:flex;align-items:center;gap:clamp(7px,1.3vw,16px)}
+  .quick-pages a {display:flex;align-items:center;gap:6px;min-height:44px;font:600 15px/1.1 Saira,Inter,sans-serif;
+    color:#f7f0eb;padding:0 6px;text-shadow:0 2px 6px #000;transition:color .25s}
+  .quick-pages svg {width:13px;height:13px;stroke:#ff9151;stroke-width:1.8;fill:none;transition:transform .35s var(--ease-out)}
+  .quick-pages a:nth-child(2) svg {stroke:#6ee6ac}
+  .quick-pages a:nth-child(3) svg {stroke:#bea6ff}
+  .quick-pages a:hover svg {transform:translate(2px,-2px)}
+  .quick-pages a:hover {color:#ffb882}
+  .istage.is-through .intro-picks {visibility:hidden;pointer-events:none}
+  .with-portal .br-sheet.can-choose {pointer-events:auto}
+  .br-sheet .route-list i svg {width:21px;height:21px;display:block;margin-left:auto}
+  .br-sheet .route-list a:is(:hover,:focus-visible) i svg {transform:none}
+  @media(max-width:760px) and (min-height:551px) {
+    .intro-picks {bottom:11svh}
+    .quick-pages a {padding-inline:7px}
+  }
+  @media(max-width:379px) {
+    .br-zone #br-heading {font-size:11.44vw}
+    .quick-pages a {font-size:14px;padding-inline:5px}
+    .intro-picks .intro-offer strong {font-size:18px}
+    .intro-picks .intro-offer small {font-size:12px}
+  }
+  @media(max-height:710px) {
+    .intro-picks {gap:0;bottom:2.5svh}
+    .istage .intro-picks .intro-offer {padding:6px 15px}
+    .quick-pages a {font-size:14px}
+    .intro-picks .intro-offer strong {font-size:18px}
+  }
+  @media(max-height:545px) and (min-width:625px) {
+    .intro-picks {grid-template-columns:auto auto;gap:20px;align-items:center;bottom:9px}
+    .intro-picks .intro-offer small {font-size:11px}
+    .intro-picks .intro-offer strong {font-size:16px}
+    .quick-pages {background:#0d0a0ade;padding-inline:6px;border-radius:12px}
+  }
+  @media(max-height:545px) and (max-width:624px) {
+    .intro-picks {bottom:0}
+    .quick-pages a {min-height:38px}
+    .intro-picks .intro-offer small {font-size:11px}
+    .intro-picks .intro-offer strong {font-size:16px}
+  }
+  @media(max-width:760px) and (prefers-reduced-motion:no-preference) {
+    .with-portal .route-list a {translate:0 calc(32px * var(--swing,0));rotate:calc(-2deg * var(--swing,0));transform-origin:20% 50%}
+  }
+  @media(min-width:761px) and (max-width:970px) and (orientation:portrait) {
+    .br-sheet {align-items:center;padding-top:90px}
+    .intro-picks {bottom:9svh}
+  }
+  @media(min-width:1051px) and (max-height:740px) {
+    .intro-picks {gap:0;bottom:7px}
+    .istage .intro-picks .intro-offer {padding-block:5px}
+  }
+  @media(max-width:760px) and (max-height:710px) and (orientation:portrait) {
+    .intro-picks {bottom:6svh}
+  }
+  .br-sheet a {scroll-margin-top:94px}
+  .br-sheet a:focus-visible {outline-offset:3px}
+  @media (prefers-reduced-motion:reduce) {
+    .istage .intro-picks {bottom:max(1.7svh,6px)}
+  }
+</style>
+</head>
 <body>
 <header class="nav">
   <a class="brand" href="#top" aria-label="BlazeRidge Startseite">
@@ -482,54 +683,106 @@
   <section class="intro" aria-label="Einstieg">
     <div class="istage">
       <canvas id="lap" aria-hidden="true"></canvas>
-      <a class="intro-offer" href="#angebote">
-        <span><small>Sichtbar in 14 Tagen</small><strong>Angebote ansehen</strong></span>
-        <b aria-hidden="true">↓</b>
-      </a>
+      <div class="intro-picks">
+        <a class="intro-offer" href="#angebote">
+          <span><small>891&nbsp;€ statt <del>990&nbsp;€</del> · 10 % Rabatt</small><strong>Angebote ansehen</strong></span>
+          <b aria-hidden="true">↓</b>
+        </a>
+        <nav class="quick-pages" aria-label="Direkt zum Webdesign">
+          <a href="webdesign/shop/onepager/">Onepager <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a href="webdesign/shop/business-website/" aria-label="Business-Website">Business <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a href="webdesign/shop/shop-experience/" aria-label="Shop &amp; Experience">Shop <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        </nav>
+      </div>
       <div class="i-start" id="iStart">
         <span class="eyebrow"><span class="dot"></span>Für Betriebe aus der Region</span>
         <h1 class="open">Eine Website. <em>Vier Videos.</em></h1>
-        <div class="scroll-hint2" aria-hidden="true">Scrollen zum Aufklappen<i></i></div>
+        <div class="scroll-hint2" aria-hidden="true">Scrollen und Angebote entdecken<i></i></div>
       </div>
       <canvas id="bolts" aria-hidden="true"></canvas>
       <div class="gflash" id="gflash" aria-hidden="true"></div>
-      <div class="scr" id="scr" role="region" aria-label="BlazeRidge auf dem Laptop">
-        <canvas id="scrfx" width="960" height="600" aria-hidden="true"></canvas>
-        <div class="s-layer">
-          <div class="s-nav s-in" style="--d:.05s">
-            <span class="s-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 32 12l18 38" stroke="#FF6A1A" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M24 50h16" stroke="#39FF7A" stroke-width="6"/></svg>BlazeRidge Studio</span>
-            <span class="s-links" aria-hidden="true"><span>Website</span><span>Video</span><b>Motion</b></span>
-          </div>
-          <div class="s-copy">
-            <div class="s-kick s-in" style="--d:.15s"><i></i>Für deinen Betrieb</div>
-            <div class="s-h s-in" style="--d:.25s">Sichtbar in<br><em>14 Tagen.</em></div>
-            <p class="s-sub s-in" style="--d:.38s">Wir zeigen deinen Betrieb auf einer Seite und beantworten vier Kundenfragen im Video.</p>
-            <div class="s-ctas s-in" style="--d:.5s">
-              <a class="s-cta" href="#angebote">Angebote ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-              <span class="s-note"><b>990 €</b>Festpreis</span>
-            </div>
-          </div>
-        </div>
-        <div class="s-chips" aria-hidden="true"><span class="s-in" style="--d:.6s">Eine Seite</span><span class="s-in" style="--d:.7s">Vier Videos</span><span class="s-in" style="--d:.8s">Fürs Handy</span></div>
-      </div>
-      <div class="scr-hint" aria-hidden="true"><i></i>Fahr mit der Maus über den Bildschirm</div>
-      <a class="btn m-cta" href="#angebote">Angebote ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
   </section>
 
   <section id="angebote" class="br-zone" aria-labelledby="br-heading" tabindex="-1">
-    <div class="br-feature">
-      <div class="br-offer reveal">
-        <p class="kicker">Komplettpaket für Betriebe</p>
-        <h2 id="br-heading">Sichtbar in <em>14 Tagen.</em></h2>
-        <p class="br-summary">Auf deiner Website sehen Kunden, was du anbietest, wann du geöffnet hast und wie sie dich erreichen. Vier Kurzvideos beantworten die Fragen, die dir Kunden immer wieder stellen.</p>
-        <p class="br-window">Die 14 Tage beginnen am gemeinsam vereinbarten Starttermin.</p>
-        <div class="br-price"><strong>990&nbsp;€</strong><span>Festpreis für eine Website<br>mit einer Seite und vier Videos</span></div>
-        <p class="br-rate"><strong>690&nbsp;€ Referenzpreis</strong> für die ersten drei Betriebe aus der Region, die uns erlauben, ihre fertige Website als Beispiel zu zeigen.</p>
-        <div class="br-action"><a class="btn btn-primary" href="anfrage/?paket=p23">Unverbindlich anfragen <span aria-hidden="true">→</span></a>
-        <a class="br-details" href="shop.html#sichtbar-in-14-tagen">Paket im Detail</a></div>
+    <div class="br-sheet">
+      <div class="scr" aria-hidden="true"><canvas id="scrfx" width="960" height="600"></canvas></div>
+      <div class="deal-layout">
+        <div class="br-offer">
+          <p class="kicker"><i aria-hidden="true"></i> Onepager + 4 Kurzvideos</p>
+          <h2 id="br-heading">Sichtbar in <em>14 Tagen.</em></h2>
+          <p class="br-summary">Eine Seite für dein Angebot, deine Öffnungszeiten und den direkten Kontakt. Vier Videos beantworten die häufigsten Fragen deiner Kunden.</p>
+          <p class="br-window">Die 14 Tage zählen ab dem vereinbarten Starttermin.</p>
+          <div class="deal-band">
+            <div class="br-price"><small>Festpreis</small><strong>891&nbsp;€</strong> <del>990&nbsp;€</del></div>
+            <div class="br-rate"><small>Referenzpreis</small><strong>621&nbsp;€</strong> <del>690&nbsp;€</del></div>
+            <span class="deal-save">10 % Rabatt</span>
+          </div>
+          <p class="deal-fine">Der Referenzpreis gilt für die ersten drei Betriebe aus der Region, die ihre fertige Website als Beispiel zeigen lassen.</p>
+          <div class="br-action">
+            <a class="btn btn-primary" href="anfrage/?paket=p23">Unverbindlich anfragen <span aria-hidden="true">→</span></a>
+            <a class="br-details" href="shop.html#sichtbar-in-14-tagen">Paket im Detail</a>
+          </div>
+        </div>
+        <div class="route-wrap">
+          <div class="route-title">
+            <h3>Nur eine Website?</h3>
+            <span>Preise auf Anfrage</span>
+          </div>
+          <nav class="route-list" aria-label="Webdesign ohne Videopaket">
+            <a href="webdesign/shop/onepager/">
+              <svg viewBox="0 0 96 84" width="96" height="84" fill="none" aria-hidden="true">
+                <path d="M28 66 8 55l43-19 35 13-38 25Z" fill="currentColor" opacity=".16"/>
+                <g transform="translate(30 12) skewY(-12)" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                  <rect x="-4" y="5" width="45" height="61" rx="5" fill="#542215"/>
+                  <rect width="45" height="61" rx="5" fill="#23150e"/><path d="M1 10h43M5 5h3m3 0h3m3 0h3"/>
+                  <rect x="6" y="16" width="33" height="20" rx="1" fill="#ff803b" fill-opacity=".26" stroke-width="1"/>
+                  <path d="m7 33 11-11 7 7 4-4 9 10M6 43h32M6 48h20"/><path d="M6 55h12" stroke-width="3"/>
+                </g>
+              </svg>
+              <span><strong>Onepager</strong><small>Alles Wichtige auf einer Seite.</small></span>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
+            </a>
+            <a href="webdesign/shop/business-website/">
+              <svg viewBox="0 0 96 84" width="96" height="84" fill="none" aria-hidden="true">
+                <g transform="translate(11 34) skewY(-13)" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+                  <rect x="22" y="-10" width="51" height="43" rx="4" fill="currentColor" fill-opacity=".26"/>
+                  <rect x="11" y="-3" width="51" height="43" rx="4" fill="#244938"/>
+                  <rect y="4" width="51" height="43" rx="4" fill="#101c17"/>
+                  <path d="M0 14h51M5 9h3m3 0h3m3 0h3M7 39V20h10v19Zm17-18h20m-20 6h20m-20 6h13" />
+                  <path d="M9 22h6v15H9z" fill="currentColor" fill-opacity=".35" stroke="none"/>
+                </g>
+              </svg>
+              <span><strong>Business-Website</strong><small>Eigene Seiten für Leistungen und Referenzen.</small></span>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
+            </a>
+            <a href="webdesign/shop/shop-experience/">
+              <svg viewBox="0 0 96 84" width="96" height="84" fill="none" aria-hidden="true">
+                <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M19 30 55 21l17 5 4 41-38 11-23-8Z" fill="currentColor" fill-opacity=".18"/>
+                  <path d="m19 30 17 5 2 43-23-8Z" fill="#504172"/>
+                  <path d="m36 35 36-9 4 41-38 11Z" fill="#221d36"/>
+                  <path d="M34 26C32 6 49 1 50 22M43 40l-1-12c-1-18 17-22 18-4l1 12" stroke-linecap="round"/>
+                  <path d="m58 40-9 17 7-2-2 12 11-19-7 2Z" fill="currentColor" stroke="none"/>
+                </g>
+              </svg>
+              <span><strong>Shop &amp; Experience</strong><small>Produkte zeigen und vergleichen.</small></span>
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
+            </a>
+          </nav>
+          <div class="br-single"><a href="webdesign/shop/">Alle drei Pakete vergleichen <span aria-hidden="true">→</span></a></div>
+        </div>
       </div>
-      <figure class="br-demo reveal">
+    </div>
+    <div class="br-after">
+      <div class="br-feature studio-sample">
+        <div>
+          <p class="kicker">Beispiel · Fahrradwerkstatt</p>
+          <h3>Die Bremse <em>schleift.</em></h3>
+          <p>Was tun, wenn das Fahrrad beim Bremsen Geräusche macht? Sieh dir das Kurzvideo an und probiere aus, wie ein Kunde auf der passenden Website seine Reparatur vorbereitet.</p>
+          <a class="btn btn-ghost" href="beispiele/fahrradwerkstatt.html">Werkstatt-Demo öffnen <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="br-demo reveal">
         <video width="720" height="1280" controls playsinline preload="none" poster="media/newsletter/werkstatt.jpg" aria-label="Beispielvideo einer Fahrradwerkstatt" aria-describedby="br-caption">
           <source src="media/newsletter/werkstatt.mp4" type="video/mp4">
           <track kind="captions" src="media/newsletter/werkstatt.vtt" srclang="de" label="Deutsch">
@@ -537,15 +790,11 @@
         </video>
         <figcaption id="br-caption"><strong>Beispiel einer Fahrradwerkstatt</strong><span>30 Sek. · KI-Stimme · <a href="newsletter/werkstatt.html">Zum Filmtext</a></span></figcaption>
       </figure>
-    </div>
-    <nav class="sales-paths reveal" aria-label="Dein nächster Schritt">
+      </div>
+      <nav class="sales-paths reveal" aria-label="Dein nächster Schritt">
       <a href="website-check/"><span class="kicker">Kostenlos · ohne E-Mail</span><strong>Deine Website prüfen</strong><span>Gib deine Domain ein und erhalte fünf konkrete Hinweise zur Startseite.</span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="27" height="27"><path d="M5 19 19 5M6 5h13v13"/></svg></b></a>
       <a href="beispiele/"><span class="kicker">Fünf interaktive Demos</span><strong>Branchenbeispiele</strong><span>Probiere aus, wie Kunden einen Haarschnitt auswählen oder ihre Fahrradreparatur vorbereiten.</span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="27" height="27"><path d="M5 19 19 5M6 5h13v13"/></svg></b></a>
     </nav>
-    <div class="br-single reveal">
-      <div><h3>Du brauchst nur eine Website?</h3>
-      <p>Wähle zwischen Onepager, mehrseitiger Website und Shop. Den Preis stimmen wir je nach Umfang mit dir ab.</p></div>
-      <a class="btn btn-ghost" href="webdesign/shop/">Webdesign vergleichen <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -687,10 +936,10 @@
   }, 2800);
 
 
-  // ---------- Laptop: scroll opens the lid, the screen powers on with a live webdesign demo,
+  // ---------- Laptop: scroll opens the lid, then the offer fills the viewport,
   //            neon-green volcano lightning flickers behind it ----------
   (() => {
-    if (manualMedia) {
+    if (manualMedia || !('ResizeObserver' in window) || !CSS.supports('clip-path','inset(0)')) {
       // Bei reduzierter Bewegung oder im Datensparmodus genügt ein einzelnes Bild.
       const stage = document.querySelector('.istage');
       stage.parentElement.style.height = '100svh';
@@ -699,7 +948,7 @@
       return;
     }
     const OPEN = 25;                                   // frame 26 = lid fully open, screen square to camera
-    const T_OPEN = 0.40, T_ON0 = 0.43, T_ON1 = 0.55;   // scroll windows (0..1 of the intro runway)
+    const T_OPEN = 0.38, T_ON0 = 0.38, T_ON1 = 0.47;   // scroll windows (0..1 of the intro runway)
     const IW = 1600, IH = 900, SW = 1440, SH = 900;    // film frame size, virtual screen size
     const SCREEN = [[150, 86], [1461, 86], [1322, 502], [271, 502]];                    // display corners in film px
     const SIL = [[122, 50], [1486, 50], [1374, 500], [1514, 815], [94, 815], [226, 500]]; // laptop silhouette (bolts go behind)
@@ -707,7 +956,7 @@
     const canvas = document.getElementById('lap'), ctx = canvas.getContext('2d');
     const bc = document.getElementById('bolts'), bx = bc.getContext('2d');
     const gflash = document.getElementById('gflash');
-    const scr = document.getElementById('scr'), fx = document.getElementById('scrfx'), fctx = fx.getContext('2d');
+    const fx = document.getElementById('scrfx'), fctx = fx.getContext('2d');
     const iStart = document.getElementById('iStart');
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const sstep = (a, b, v) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -723,17 +972,18 @@
 
     let W = 0, H = 0, dpr = 1;
     const size = () => {
-      W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+      W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       bc.width = W; bc.height = H; dirty = true;
     };
-    size(); addEventListener('resize', size);
 
-    // where the film sits (CSS px). k = lid openness 0..1, z = pull-back once the screen is on
-    function layout(k, z) {
+
+    // Retain a little space below the keyboard for the skip link.
+    function layout(k) {
       const cover = Math.max(W / IW, H / IH);
-      let s = W / H >= 1 ? cover * (1 - 0.26 * z) : Math.min(cover, (W / IW) / lerp(0.62, 0.9, k));
-      return { s, ox: (W - IW * s) / 2, oy: (H - IH * s) / 2 - (W / H >= 1 ? 0 : H * 0.06 * k) };
+      const fit = Math.min(W / IW * 1.024, H / IH * .735);
+      const s = lerp(Math.min(cover, W / IW * 1.069), fit, sstep(0,1,k));
+      return { s, ox:(W-IW*s)/2, oy:(H-IH*s)/2 - (W<H ? H*.04*k : 0) };
     }
 
     // ---- 4-point homography -> CSS matrix3d (so the HTML screen sits exactly on the tilted display)
@@ -748,8 +998,8 @@
       for (let r = n - 1; r >= 0; r--) { let v = b[r]; for (let k = r + 1; k < n; k++) v -= A[r][k] * x[k]; x[r] = v / A[r][r]; }
       return x;
     }
-    function homography(dst) {
-      const S = [[0, 0], [SW, 0], [SW, SH], [0, SH]], A = [], b = [];
+    function homography(dst, width, height) {
+      const S = [[0, 0], [width, 0], [width, height], [0, height]], A = [], b = [];
       for (let i = 0; i < 4; i++) {
         const [x, y] = S[i], [u, v] = dst[i];
         A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
@@ -761,7 +1011,7 @@
       const [a, b, c, d, e, f, g, h, i] = m, A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g, det = a * A + b * B + c * C;
       return [A / det, -(b * i - c * h) / det, (b * f - c * e) / det, B / det, (a * i - c * g) / det, -(a * f - c * d) / det, C / det, -(a * h - b * g) / det, (a * e - b * d) / det];
     };
-    let Hm = null, Hinv = null;
+    let Hinv = null;
 
     // ---- pointer -> local screen coords
     let ptr = { x: SW * 0.62, y: SH * 0.45, inside: false, moved: 0 }, sm = { x: SW * 0.62, y: SH * 0.45 };
@@ -842,7 +1092,7 @@
       }
     }
 
-    // ---- motion graphics on the laptop display (960x600 canvas, stretched to the 1440x900 screen)
+    // ---- Moving horizon on the display and behind the offer
     const FW = 960, FH = 600, embers = [], sparks = [];
     for (let i = 0; i < 70; i++) embers.push({ x: Math.random() * FW, y: Math.random() * FH, v: 0.2 + Math.random() * 0.8, r: 0.6 + Math.random() * 1.8, o: Math.random() });
     const ridge = []; for (let i = 0; i <= 48; i++) { const x = i / 48, peak = 1 - Math.abs(x - 0.5) * 2; ridge.push([x, 0.8 - peak * 0.13 - Math.sin(i * 1.7) * 0.014 - Math.random() * 0.01]); }
@@ -879,56 +1129,155 @@
       if (ptr.inside) { g.save(); g.shadowColor = '#39FF7A'; g.shadowBlur = 16; g.strokeStyle = 'rgba(57,255,122,0.9)'; g.lineWidth = 1.6; g.beginPath(); g.arc(cx, cy, 14 + Math.sin(ft * 0.12) * 3, 0, 6.283); g.stroke(); g.restore(); }
     }
 
-    // ---- main loop
-    let smooth = 0, lit = false, burst = false, lastSpawnFromScreen = 0;
-    function tick() {
-      requestAnimationFrame(tick);
-      const r = section.getBoundingClientRect(), total = r.height - innerHeight;
-      if (r.bottom < -50 || r.top > innerHeight + 50) return;          // off screen: idle
-      const target = total > 0 ? clamp(-r.top / total) : 0;
-      smooth = reduce ? target : smooth + (target - smooth) * 0.14;
-      if (Math.abs(target - smooth) < 0.0005) smooth = target;
-      const p = smooth, k = clamp(p / T_OPEN), on = sstep(T_ON0, T_ON1, p), z = sstep(T_ON0, 0.68, p);
-      const L = layout(k, z);
-      drawFilm(Math.round(k * OPEN), L);
-
-      // screen: map the virtual 1440x900 page onto the display corners
-      if (on > 0) {
-        Hm = homography(SCREEN.map(([x, y]) => [L.ox + x * L.s, L.oy + y * L.s])); Hinv = inv3(Hm);
-        const h = Hm;
-        scr.style.transform = `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`;
-        scr.style.opacity = Math.min(1, on * 1.6).toFixed(3);
-        scr.style.clipPath = `inset(${((1 - sstep(0, 0.6, on)) * 49.5).toFixed(2)}% 0)`;
-        scr.style.setProperty('--flash', (Math.sin(Math.PI * clamp(on / 0.7)) * 0.55).toFixed(3));
-        if (!scr.classList.contains('vis')) scr.classList.add('vis');
-        sm.x = reduce ? ptr.x : lerp(sm.x, ptr.x, 0.12); sm.y = reduce ? ptr.y : lerp(sm.y, ptr.y, 0.12);
-        if (!ptr.inside && !reduce) { ptr.x = SW * (0.62 + Math.sin(performance.now() / 2400) * 0.12); ptr.y = SH * (0.45 + Math.cos(performance.now() / 3100) * 0.1); }
-        scr.style.setProperty('--px', (sm.x / SW - 0.5).toFixed(4)); scr.style.setProperty('--py', (sm.y / SH - 0.5).toFixed(4));
-        drawScreen(sm.x, sm.y, reduce);
-      } else if (scr.classList.contains('vis')) { scr.classList.remove('vis'); Hinv = null; }
-      const live = on > 0.92;
-      scr.classList.toggle('live', live); stage.classList.toggle('on', live);
-      if (live && !lit) { lit = true; scr.classList.add('on'); }
-      if (on < 0.05 && lit) { lit = false; scr.classList.remove('on'); }
-
-      // lightning: rare while the lid opens, a burst when the screen powers on, steady storm afterwards
-      if (!reduce) {
-        if (on > 0.5 && !burst) { burst = true; for (let n = 0; n < 4; n++) spawn(L, 1.3); }
-        if (on < 0.1) burst = false;
-        const rate = 0.015 + k * 0.025 + on * 0.085;
-        if (Math.random() < rate) spawn(L, 0.7 + Math.random() * 0.6);
-        if (live && ptr.inside && ptr.moved > 0.6 && performance.now() - lastSpawnFromScreen > 260) {
-          lastSpawnFromScreen = performance.now(); ptr.moved = 0;
-          const c = SCREEN[Math.floor(Math.random() * 4)]; spawn(L, 0.7, [L.ox + c[0] * L.s, L.oy + c[1] * L.s]);
-        }
-        drawBolts(L, k);
-        gflash.style.opacity = (parseFloat(gflash.style.opacity || 0) * 0.86).toFixed(3);
+    // Track the actual offer section. It stays in the document and receives the
+    // normal page scroll exactly when the display reaches all four edges.
+    const zone = document.getElementById('angebote'), sheet = zone.querySelector('.br-sheet');
+    const routes = [...sheet.querySelectorAll('.route-list a')];
+    const label = sheet.querySelector('.kicker'), jump = stage.querySelector('.intro-picks');
+    const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
+    let burst = false, lastSpawnFromScreen = 0, lastP = -1, raf = 0;
+    const project = (m, x, y) => {
+      const w = m[6] * x + m[7] * y + m[8];
+      return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w];
+    };
+    const matrix = h => 'matrix3d(' + [h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,h[8]].join(',') + ')';
+    const rect = (w,h) => [[0,0],[w,0],[w,h],[0,h]];
+    function display(L, zoom, light, origin, sheetHeight, titleY) {
+      // The glass, keyboard and bezel move as one perspective plane.
+      const source = SCREEN.map(([x, y]) => [L.ox + x * L.s, L.oy + y * L.s]);
+      const edges = rect(W,H);
+      const screen = source.map(([x,y],i) =>
+        [lerp(x,edges[i][0],zoom),lerp(y,edges[i][1],zoom)]);
+      if (zoom > 0) {
+        const toUnit = inv3(homography(source, 1, 1));
+        const toGlass = homography(screen, 1, 1);
+        const outer = edges.map(([x,y]) => project(toGlass,...project(toUnit,x,y)));
+        const pose = matrix(homography(outer,W,H));
+        canvas.style.transform = bc.style.transform = pose;
+      } else {
+        canvas.style.transform = bc.style.transform = '';
       }
-
-      const a = clamp(1 - p / 0.07);
-      iStart.style.opacity = a; iStart.style.transform = 'translateY(' + (-(1 - a) * 30) + 'px)';
+      // A phone starts with a close-up of the headline. Reveal the rest of the
+      // same responsive layout as the display straightens, without reflow.
+      const portrait = W <= 760;
+      const start = portrait ? W * .53 : Math.min(sheetHeight, Math.max(W * .64, .82 * H));
+      const top = Math.max(0, titleY - (portrait ? 16 : .18 * start)) * (1 - zoom);
+      const span = lerp(start, H, portrait ? zoom * (.54 + .46 * zoom) : zoom);
+      const mask = (1 - light) * span * .49;
+      const page = screen.map(([x,y]) => [x,y-origin]);
+      sheet.style.transform = matrix(homography(page, W, span)) + ' translateY(' + (-top) + 'px)';
+      sheet.style.clipPath = 'inset(' + (top+mask) + 'px 0 ' + Math.max(0,sheetHeight-top-span+mask) + 'px 0)';
+      sheet.style.opacity = Math.min(1, light * 1.65);
+      sheet.style.setProperty('--glass', (.56 * Math.sin(Math.PI * zoom)).toFixed(3));
+      sheet.style.setProperty('--shine', ((1 - zoom) * 100).toFixed(2) + '%');
+      routes.forEach((card, i) => {
+        const phase = sstep(.04 + i * .1, .77 + i * .09, zoom);
+        card.style.setProperty('--rise', (.84 * (1 - phase) - Math.sin(Math.PI * phase) * .32).toFixed(4));
+      });
+      Hinv = inv3(homography(screen, SW, SH));
     }
-    requestAnimationFrame(tick);
+    function render() {
+      raf = 0;
+      if (motionPref.matches || document.hidden) return;
+      const r = section.getBoundingClientRect(), origin = zone.getBoundingClientRect().top;
+      const runway = origin - r.top, p = clamp(-r.top / Math.max(1,runway));
+      if (origin + H <= 0 && lastP === 1) return;
+      const sheetHeight = sheet.offsetHeight, titleY = label.offsetTop;
+      const light = sstep(T_ON0, T_ON1, p), k = clamp(p / T_OPEN);
+      const zoom = sstep(.56, 1, p);
+      const shown = light > 0, through = p >= .9998 || origin <= .5;
+      const live = light > .88;
+      const flying = shown && !through;
+      const available = through || light > .88;
+      const routeTop = W <= 760 ? routes.map(card=>card.offsetTop) : [];
+      const L = layout(k);
+      if (p !== lastP || dirty) {
+        stage.classList.toggle('on',live);
+        stage.classList.toggle('is-through', zoom >= .35);
+        stage.style.visibility = through ? 'hidden' : '';
+        sheet.classList.toggle('is-flying',flying);
+        sheet.classList.toggle('is-open',through);
+        sheet.classList.toggle('can-choose',available);
+        sheet.inert = !available;
+        sheet.style.setProperty('--horizon',(1 - zoom * .38).toFixed(3));
+        jump.style.opacity = 1 - sstep(.04,.35,zoom);
+        const a = 1 - sstep(.02,.17,p);
+        iStart.style.opacity = a;
+        iStart.style.transform = 'translateY(' + (-(1 - a) * 30) + 'px)';
+        if (flying) display(L,zoom,light,origin,sheetHeight,titleY);
+        else {
+          sheet.style.transform = sheet.style.clipPath = sheet.style.opacity = '';
+          canvas.style.transform = bc.style.transform = '';
+          Hinv = null;
+        }
+        lastP = p;
+      }
+      if (W <= 760 && shown) {
+        routes.forEach((card,i) => {
+          const rest = 1 - sstep(0,.29,1 - (routeTop[i] + Math.min(origin,0)) / H);
+          if (card._swing !== rest) {
+            card.style.setProperty('--swing',rest.toFixed(3));
+            card._swing = rest;
+          }
+        });
+      }
+      if (!through) drawFilm(Math.round(k * OPEN), L);
+      if (through && origin + H <= 0) return;
+      if (shown) {
+        sm.x = lerp(sm.x,ptr.x,.12); sm.y = lerp(sm.y,ptr.y,.12);
+        if (!ptr.inside) {
+          ptr.x = SW * (.62 + Math.sin(performance.now()/2400)*.12);
+          ptr.y = SH * (.45 + Math.cos(performance.now()/3100)*.1);
+        }
+        drawScreen(sm.x,sm.y,false);
+      }
+      if (!through) {
+        if (light > .5 && !burst) { burst = true; for (let n=0; n<4; n++) spawn(L,1.3); }
+        if (light < .1) burst = false;
+        if (Math.random() < (.015 + k * .025 + light * .065) * (1-zoom)) spawn(L,.7+Math.random()*.6);
+        if (live && ptr.inside && ptr.moved>.6 && performance.now()-lastSpawnFromScreen>260) {
+          lastSpawnFromScreen = performance.now(); ptr.moved = 0;
+          const c=SCREEN[Math.floor(Math.random()*4)];spawn(L,.7,[L.ox+c[0]*L.s,L.oy+c[1]*L.s]);
+        }
+        drawBolts(L,k);
+        gflash.style.opacity = (parseFloat(gflash.style.opacity || 0) * .86).toFixed(3);
+      }
+      request();
+    }
+    // A keyboard user tabbing into the tilted screen must see the focused link,
+    // including the items outside the cropped portion of a mobile display.
+    sheet.addEventListener('focusin', e => {
+      if (sheet.classList.contains('is-flying') && e.target.matches(':focus-visible')) {
+        zone.scrollIntoView({block:'start',behavior:'instant'});
+        requestAnimationFrame(() => e.target.scrollIntoView({block:'nearest',behavior:'instant'}));
+      }
+    });
+    function request() { if (!raf) raf = requestAnimationFrame(render); }
+    function configure() {
+      lastP = -1;
+      section.parentElement.classList.toggle('with-portal', !motionPref.matches);
+      if (motionPref.matches) {
+        sheet.inert=false;
+        sheet.classList.remove('is-flying');
+        sheet.style.transform=sheet.style.clipPath=sheet.style.opacity='';
+        stage.classList.remove('on','is-through');
+        stage.style.visibility=jump.style.opacity=iStart.style.opacity=iStart.style.transform='';
+        sheet.style.removeProperty('--horizon');
+        stage.style.background='#07060A url("media/laptop/f026.jpg") center / contain no-repeat';
+        canvas.hidden=bc.hidden=true;
+        return;
+      }
+      canvas.hidden=bc.hidden=false;
+      stage.style.background='';
+      size(); request();
+    }
+    addEventListener('scroll',request,{passive:true});
+    addEventListener('pageshow',request);
+    document.addEventListener('visibilitychange',request);
+    addEventListener('resize',()=>{size();lastP=-1;request()},{passive:true});
+    new ResizeObserver(()=>{lastP=-1;request()}).observe(sheet);
+    motionPref.addEventListener('change',configure);
+    configure();
   })();
 
   // ---------- Current video: plays while visible, tap or button toggles sound ----------
