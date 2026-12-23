@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlazeRidge – Was wäre, wenn …?</title>
-<meta name="description" content="Kurzvideos über überraschende Fragen aus dem Alltag. Für regionale Betriebe gibt es eine Website mit vier Erklärvideos in 14 Tagen.">
+<title>BlazeRidge – Websites und Kurzvideos für regionale Betriebe</title>
+<meta name="description" content="Eine Website und vier kurze Erklärvideos für deinen Betrieb in 14 Tagen ab vereinbartem Start. Vergleiche unsere Angebote und schau dir ein Beispiel an.">
+<link rel="canonical" href="https://blazeridge.de/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="media/fonts/fonts.css" rel="stylesheet">
 <link href="site-bg.css" rel="stylesheet">
@@ -43,11 +44,10 @@
   .nav .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
   /* ---------- NEWSLETTER ---------- */
-  @media (max-width: 1350px) { .pill .nl-link { display: none; } }
   section.nl { padding: clamp(80px, 12vh, 140px) var(--pad); }
   .nl-card { max-width: 760px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,106,26,0.12), rgba(20,16,24,0.6) 55%); }
   .nl-card h2 { max-width: none; font-size: clamp(36px, 5vw, 72px); }
-  .nl-card > p { margin-top: 16px; color: var(--muted); max-width: 52ch; }
+  .br-sign > p { margin-top: 16px; color: var(--muted); max-width: 52ch; }
   .nl-form { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
   .nl-form label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .nl-form input[type=email] { flex: 1 1 260px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--ink); font: inherit; }
@@ -106,7 +106,7 @@
   }
   .intro-offer small { display: block; font-size: 12px; font-weight: 500; color: #ffad7d; }
   .intro-offer strong { font: 600 18px/1.3 Saira, sans-serif; }
-  .intro-offer b { font-size: 22px; color: var(--accent); }
+  .intro-offer b { font-size: 22px; color: #1c0900; background:var(--accent); display:grid;place-items:center; width:38px; height:38px; border-radius:50%; }
   .intro-offer:hover { background: #351c13; }
   .istage.on .intro-offer, .istage:not(.on) .m-cta { visibility: hidden; opacity: 0; }
   .nl-form input[type=email] { min-width: 0; }
@@ -179,7 +179,7 @@
 
   /* ---------- TikTok headline (after the laptop) ---------- */
   .tk { position: relative; padding: clamp(80px, 13vh, 140px) var(--pad) clamp(20px, 4vh, 50px); text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .tk h1 { margin-top: 18px; font-size: clamp(36px, 4.6vw, 74px); line-height: 1.05; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.3em; }
+  .tk .question { margin-top: 18px; font-size: clamp(36px, 4.6vw, 74px); line-height: 1.05; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.3em; }
   .tk .q-wrap { font-size: 1.15em; height: 1.2em; margin: 0; }
   .tk .sub { margin: 16px auto 0; max-width: 540px; }
   .tk .ctas { justify-content: center; }
@@ -296,7 +296,7 @@
     .i-start { top: 13svh; }
     .m-cta { display: inline-flex; }
     .scr-hint { display: none; }
-    .tk h1 { font-size: 30px; flex-direction: column; align-items: center; }
+    .tk .question { font-size: 30px; flex-direction: column; align-items: center; }
     .tk .q-wrap { justify-content: center; width: 100%; }
     .tk .sub { font-size: 15px; }
     .i-end { bottom: 9svh; }
@@ -322,6 +322,112 @@
     .pick h3 { font-size: 16px; }
     .pick:last-child { grid-column: 1 / -1; min-height: 140px; }
   }
+  /* Direkte Wege zu den Angeboten und zur Anmeldung */
+  .nav::before { content:""; position:absolute; z-index:-1; pointer-events:none; inset:-22px calc(-1 * var(--pad)) -22px; background:linear-gradient(#050506e8, #050506bf 60%,transparent); }
+  header.nav > .btn.subscribe-jump { display:inline-flex; width:auto; gap:9px; font-size:14px; padding:0 16px; }
+  header.nav > .pill a[data-offers] { color:#ffab7b; font-weight:700; }
+  .nav .btn.subscribe-jump:hover svg { transform:none; }
+  .intro .open { font-size:clamp(42px,5.75vw,94px); line-height:1.04; letter-spacing:-.02em; }
+  .intro .open em { display:inline-block; font-size:1.14em; }
+  .i-start .eyebrow { color:#f6ddd0; }
+  .intro .scroll-hint2 { color:#ddd1cb; }
+  .intro .s-copy { top:151px; }
+  .intro .s-h { font-size:146px; }
+  .tk .question { font-family:Saira,Inter,sans-serif; font-weight:800; letter-spacing:.01em; max-width:100%; }
+  .br-zone, section.nl { width:min(calc(100% - var(--pad) * 2),1140px); margin-inline:auto; padding:clamp(85px,10svh,115px) 0 0; }
+  .br-zone:focus,section.nl:focus { outline:none; }
+  .br-feature,.nl-card { display:grid; grid-template-columns: minmax(0,1.52fr) minmax(250px,1fr); align-items:center; gap:clamp(25px,6vw,92px); }
+  .br-zone h2,.nl-card h2 { font-size:clamp(52px,6.35vw,94px); line-height:1.04; max-width:none; }
+  .br-zone h2 em { display:block; font-size:1.07em; }
+  .br-summary { font-size:clamp(16px,1.4vw,20px); max-width:53ch; margin-top:22px; color:#e7e1e9; }
+  .br-window, .br-rate, .br-single p, .br-sign p { color:#c1bcc5; }
+  .br-window { margin-top:10px; font-size:14px; }
+  .br-price { display:flex; align-items:center; gap:20px; margin:24px 0 12px; border-top:1px solid #ffffff33; padding-top:21px; }
+  .br-price strong { font:700 clamp(38px,4vw,60px)/1 Saira, sans-serif; letter-spacing:-.04em; }
+  .br-price span { font-size:14px; line-height:1.4; }
+  .br-rate { font-size:14px; max-width:60ch; }
+  .br-rate strong { color:#ff9e67; }
+  .br-zone .btn { max-width:100%; justify-content:center; text-align:center; line-height:1.4; padding-block:11px; }
+  .br-offer .btn { margin-top:22px; }
+  .br-demo { justify-self:center; width:clamp(245px,27vw,316px); max-width:100%; text-align:center; }
+  .br-demo video { display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:20px; outline:1px solid #ffffff26; background:#08090c; box-shadow:0 0 100px #ff5f0014; }
+  #br-caption { margin-top:15px; font-size:13px; color:#c2bfc7; }
+  #br-caption strong { display:block; color:var(--ink); font-size:14px; }
+  #br-caption a,.br-sign .nl-note a { color:#ffaf7a; text-decoration:underline; text-underline-offset:3px; }
+  .br-single { margin-top:clamp(38px,5vw,75px); padding:36px 0; display:flex; justify-content:space-between; align-items:center; gap:22px; border-block:1px solid #ffffff26; }
+  .br-single h3 { font: 800 clamp(25px,2.4vw,36px)/1.2 Saira, sans-serif; letter-spacing:-.025em; }
+  .br-single p { max-width:57ch; margin-top:8px; }
+  .br-single .btn { flex:none; }
+  .nl-card { max-width:none; padding:clamp(26px,4.2vw,58px); gap:clamp(24px,4vw,50px); grid-template-columns:minmax(0,1.75fr) minmax(0,1fr); }
+  .nl-card h2 { font-size:clamp(39px,4.5vw,63px); }
+  .nl-card h2 em { display:inline-block; }
+  .nl-form { margin-top:22px; }
+  .nl-form .btn { flex:1 0 auto; padding-inline:17px; }
+  .nl-form input[type=email] { flex:2 1 200px; width:100%; }
+  .br-sign .nl-note { font-size:13px; line-height:1.6; margin-top:12px; max-width:68ch; }
+  .br-echo { display:grid; position:relative; border-radius:18px; border:1px solid #ffffff2e; background:#06070a; overflow:hidden; }
+  .br-echo:hover { border-color:#ffa06b; }
+  .br-echo img { display:block; width:100%; height:auto; aspect-ratio:1.36; object-fit:cover; object-position:50% 53%; }
+  .br-echo span { padding:17px 58px 17px 18px; line-height:1.4; }
+  .br-echo small { display:block; color:#d5c9c4; margin-top:5px; }
+  .br-echo svg { color:var(--accent); width:36px; position:absolute; right:14px; bottom:22px; }
+  @media(max-width:900px){
+    header.nav > .pill a:not([data-shop-nav]):not([data-auth-nav]) { display:none; }
+    .br-single { align-items:flex-start; flex-direction:column; }
+    .nl-card { grid-template-columns:1fr; }
+    .br-echo { display:flex; align-items:center; }
+    .br-echo img { width:27%; max-width:180px; align-self:stretch; height:auto; aspect-ratio:1.34; }
+    .br-echo svg { bottom:calc(50% - 18px); }
+  }
+  @media(max-width:720px){
+    .br-feature { grid-template-columns:100%; gap:34px; }
+    .br-demo { width:min(73vw,295px); }
+    .br-price { gap:16px; }
+    .br-price span { font-size:13px; }
+    .br-summary { margin-top:16px; }
+    .br-single { padding:30px 0; gap:18px; }
+    .br-offer .btn,.br-single .btn { width:100%; }
+    .br-echo span { font-size:14px; padding:14px 42px 14px 11px; }
+    .br-echo svg { width:25px; right:10px; bottom:calc(50% - 12px); }
+    .intro .open { font-size:clamp(36px,9vw,54px); }
+    .intro .open em { display:block; }
+    .i-start { top:max(96px,14svh); }
+    .i-start .eyebrow,.br-zone .kicker,.nl-card .kicker { font-size:11px; letter-spacing:.14em; }
+    .intro .scroll-hint2 { font-size:10px; letter-spacing:.18em; margin-top:14px; }
+    .nl-card { padding:25px 20px; }
+    .nl-form input[type=email] { flex-basis:100%; }
+  }
+  @media(max-width:600px){
+    header.nav:has(.menu-btn) .pill [data-auth-nav] { display:none; }
+    header.nav > .btn.subscribe-jump { font-size:12px; padding:0 12px; gap:5px; }
+    header.nav > .btn.subscribe-jump svg { display:none; }
+    header.nav > .brand { font-size:14px; letter-spacing:.04em; gap:4px; }
+    header.nav > .brand svg { width:20px; }
+  }
+  @media(max-width:415px){
+    header.nav { gap:5px; left:12px; right:12px; }
+    header.nav > .brand { font-size:13px; }
+    header.nav > .pill a { padding-inline:5px; }
+    header.nav > .btn.subscribe-jump {padding-inline:10px;}
+  }
+  @media(max-width:374px){
+    header.nav > .brand svg,header.nav > .btn.subscribe-jump span { display:none; }
+    header.nav > .btn.subscribe-jump svg { display:block; width:20px; }
+    header.nav > .btn.subscribe-jump { width:44px; }
+    .nl-card {padding:24px 16px;}
+    .br-zone .btn, .nl-form .btn { font-size:14px; padding-inline:12px; }
+    .br-price span { font-size:12px; }
+    .br-echo img { display:none; }
+  }
+  @media(max-height:570px){
+    .i-start { top:72px; }
+    .i-start .open { font-size:clamp(24px,7svh,38px); margin-top:3px; }
+    .intro .open em {display:inline;}
+    .i-start .eyebrow,.intro .scroll-hint2 i { display:none; }
+    .intro .scroll-hint2 { margin-top:6px; }
+    .intro .m-cta { bottom:5svh; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .rise, .reveal { opacity: 1; transform: none; filter: none; }
@@ -341,18 +447,14 @@
     BlazeRidge
   </a>
   <nav class="pill" aria-label="Bereiche">
+    <a href="#angebote" data-shop-nav data-offers>Angebote</a>
+    <a href="webdesign/shop/">Webdesign</a>
     <a href="#videos">Videos</a>
-    <a href="#tauchgang">Aktuell</a>
-    <a href="#serien">Serien</a>
-    <a class="nl-link" href="#newsletter">Newsletter</a>
-    <a href="shop.html" data-shop-nav data-offers>Angebote</a>
-    <a href="webdesign/">Webdesign</a>
-    <a href="design-test/">Design-Test</a>
-    <a href="was-koennen-wir/">Was können wir</a>
     <a href="login.html" data-auth-nav>Login</a>
   </nav>
-  <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="BlazeRidge auf TikTok folgen">Folgen
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+  <a class="btn btn-primary subscribe-jump" href="#newsletter" aria-label="Newsletter abonnieren">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+    <span>Newsletter</span>
   </a>
 </header>
 
@@ -360,44 +462,97 @@
   <section class="intro" aria-label="Einstieg">
     <div class="istage">
       <canvas id="lap" aria-hidden="true"></canvas>
-      <a class="intro-offer" href="shop.html">
-        <span><small>Eine Website + vier Erklärvideos</small><strong>Sichtbar in 14 Tagen</strong></span>
-        <b aria-hidden="true">↗</b>
+      <a class="intro-offer" href="#angebote">
+        <span><small>Sichtbar in 14 Tagen</small><strong>Angebote ansehen</strong></span>
+        <b aria-hidden="true">↓</b>
       </a>
       <div class="i-start" id="iStart">
-        <span class="eyebrow"><span class="dot"></span>BlazeRidge · TikTok</span>
-        <p class="open">Klapp ihn <em>auf.</em></p>
-        <div class="scroll-hint2" aria-hidden="true">Scrollen<i></i></div>
+        <span class="eyebrow"><span class="dot"></span>Für Betriebe aus der Region</span>
+        <h1 class="open">Eine Website. <em>Vier Videos.</em></h1>
+        <div class="scroll-hint2" aria-hidden="true">Scrollen zum Aufklappen<i></i></div>
       </div>
       <canvas id="bolts" aria-hidden="true"></canvas>
       <div class="gflash" id="gflash" aria-hidden="true"></div>
-      <div class="scr" id="scr" role="region" aria-label="Laptop-Bildschirm: BlazeRidge Webdesign">
+      <div class="scr" id="scr" role="region" aria-label="BlazeRidge auf dem Laptop">
         <canvas id="scrfx" width="960" height="600" aria-hidden="true"></canvas>
         <div class="s-layer">
           <div class="s-nav s-in" style="--d:.05s">
             <span class="s-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 32 12l18 38" stroke="#FF6A1A" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M24 50h16" stroke="#39FF7A" stroke-width="6"/></svg>BlazeRidge Studio</span>
-            <span class="s-links" aria-hidden="true"><span>Pakete</span><span>Ablauf</span><b>Motion</b></span>
+            <span class="s-links" aria-hidden="true"><span>Website</span><span>Video</span><b>Motion</b></span>
           </div>
           <div class="s-copy">
-            <div class="s-kick s-in" style="--d:.15s"><i></i>Webdesign mit Motion</div>
-            <div class="s-h s-in" style="--d:.25s">Websites, die sich <em>bewegen.</em></div>
-            <p class="s-sub s-in" style="--d:.38s">Scroll-Effekte, 3D und Motion Graphics für deine Marke. Gebaut von BlazeRidge, schnell auf jedem Handy.</p>
+            <div class="s-kick s-in" style="--d:.15s"><i></i>Für deinen Betrieb</div>
+            <div class="s-h s-in" style="--d:.25s">Sichtbar in<br><em>14 Tagen.</em></div>
+            <p class="s-sub s-in" style="--d:.38s">Wir zeigen deinen Betrieb auf einer Seite und beantworten vier Kundenfragen im Video.</p>
             <div class="s-ctas s-in" style="--d:.5s">
-              <a class="s-cta" href="webdesign/anfrage/">Webdesign anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-              <span class="s-note"><b>3 Pakete</b>Preis auf Anfrage</span>
+              <a class="s-cta" href="#angebote">Angebote ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <span class="s-note"><b>990 €</b>Festpreis</span>
             </div>
           </div>
         </div>
-        <div class="s-chips" aria-hidden="true"><span class="s-in" style="--d:.6s">Scroll-Effekte</span><span class="s-in" style="--d:.7s">3D &amp; Motion</span><span class="s-in" style="--d:.8s">Mobil optimiert</span></div>
+        <div class="s-chips" aria-hidden="true"><span class="s-in" style="--d:.6s">Eine Seite</span><span class="s-in" style="--d:.7s">Vier Videos</span><span class="s-in" style="--d:.8s">Fürs Handy</span></div>
       </div>
       <div class="scr-hint" aria-hidden="true"><i></i>Fahr mit der Maus über den Bildschirm</div>
-      <a class="btn m-cta" href="webdesign/anfrage/">Webdesign anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn m-cta" href="#angebote">Angebote ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </section>
+
+  <section id="angebote" class="br-zone" aria-labelledby="br-heading" tabindex="-1">
+    <div class="br-feature">
+      <div class="br-offer reveal">
+        <p class="kicker">Komplettpaket für Betriebe</p>
+        <h2 id="br-heading">Sichtbar in <em>14 Tagen.</em></h2>
+        <p class="br-summary">Auf deiner Website sehen Kunden, was du anbietest, wann du geöffnet hast und wie sie dich erreichen. Vier Kurzvideos beantworten die Fragen, die dir Kunden immer wieder stellen.</p>
+        <p class="br-window">Die 14 Tage beginnen am gemeinsam vereinbarten Starttermin.</p>
+        <div class="br-price"><strong>990&nbsp;€</strong><span>Festpreis für eine Website<br>mit einer Seite und vier Videos</span></div>
+        <p class="br-rate"><strong>690&nbsp;€ Referenzpreis</strong> für die ersten drei Betriebe aus der Region, die uns erlauben, ihre fertige Website als Beispiel zu zeigen.</p>
+        <a class="btn btn-primary" href="shop.html#sichtbar-in-14-tagen">Paket ansehen und anfragen <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="br-demo reveal">
+        <video width="720" height="1280" controls playsinline preload="none" poster="media/newsletter/werkstatt.jpg" aria-label="Beispielvideo einer Fahrradwerkstatt" aria-describedby="br-caption">
+          <source src="media/newsletter/werkstatt.mp4" type="video/mp4">
+          <track kind="captions" src="media/newsletter/werkstatt.vtt" srclang="de" label="Deutsch">
+          <a href="newsletter/werkstatt.html#video">Video öffnen</a>
+        </video>
+        <figcaption id="br-caption"><strong>Beispiel einer Fahrradwerkstatt</strong><span>30 Sek. · KI-Stimme · <a href="newsletter/werkstatt.html">Zum Filmtext</a></span></figcaption>
+      </figure>
+    </div>
+    <div class="br-single reveal">
+      <div><h3>Du brauchst nur eine Website?</h3>
+      <p>Wähle zwischen Onepager, mehrseitiger Website und Shop. Den Preis stimmen wir je nach Umfang mit dir ab.</p></div>
+      <a class="btn btn-ghost" href="webdesign/shop/">Webdesign vergleichen <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="nl" id="newsletter" aria-labelledby="nl-title" tabindex="-1">
+    <div class="nl-card">
+      <div class="br-sign">
+        <div class="kicker">Kostenloser Newsletter</div>
+        <h2 id="nl-title">Wie entsteht ein <em>Kurzvideo?</em></h2>
+        <p>Hol dir das Skript zum Echo-Video mit sechs Szenen, Bildideen und Quellen. Im Newsletter zeigen wir dir, wie wir unsere Videos machen, und stellen dir gelegentlich Angebote von BlazeRidge vor.</p>
+      <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
+        <label class="sr" for="nl-email">E-Mail-Adresse</label>
+        <input id="nl-email" aria-describedby="nl-note" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
+        <input type="hidden" name="quelle" id="nl-quelle" value="website">
+        <div hidden aria-hidden="true">
+          <label for="nl-company">Dieses Feld bitte leer lassen</label>
+          <input type="text" name="company_url" id="nl-company" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" type="submit">Newsletter abonnieren</button>
+      </form>
+      <p class="nl-note" id="nl-note">Bestätige deine Anmeldung über den Link in der ersten E-Mail. Danach bekommst du das Skript. Du kannst dich in jeder Ausgabe abmelden. <a href="datenschutz.html">Datenschutz</a></p>
+      </div>
+      <a class="br-echo" href="downloads/warum-gibt-es-ein-echo.html#video">
+        <img src="media/newsletter/echo.jpg" loading="lazy" decoding="async" alt="" width="540" height="960">
+        <span><strong>Warum gibt es ein Echo?</strong><small>Beispiel ansehen · 30 Sek.</small></span>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path fill="#160800" d="M16 12 L28 20 16 28 Z"/></svg>
+      </a>
     </div>
   </section>
 
   <section class="tk" aria-label="BlazeRidge auf TikTok">
     <span class="eyebrow reveal"><span class="dot"></span>BlazeRidge auf TikTok</span>
-        <h1><span class="lead-q">Was wäre, wenn …</span><span class="q-wrap"><span class="q" id="q">die Sonne verschwindet?</span></span></h1>
+        <h2 class="question"><span class="lead-q">Was wäre, wenn …</span><span class="q-wrap"><span class="q" id="q">die Sonne verschwindet?</span></span></h2>
         <p class="sub">Kurze Videos über die großen Fragen. Wissen, Überleben, dein Körper und KI, erzählt in unter einer Minute.</p>
         <div class="ctas">
           <a class="btn btn-primary" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener">@blazeridge folgen
@@ -409,13 +564,8 @@
 
   <section class="reel" id="videos" aria-label="Aktuelle Videos">
     <div class="reel-head">
-      <div class="kicker reveal">Im Bildschirm</div>
-      <h2 class="reveal">Vier neue Videos. <em>Jeden Tag.</em></h2>
-      <div class="meta reveal">
-        <div><b>4×</b>Täglich neu</div>
-        <div><b>11·14·17·20</b>Uhr</div>
-        <div><b>KI</b>Bilder + Stimme</div>
-      </div>
+      <div class="kicker reveal">Aus dem Studio</div>
+      <h2 class="reveal">Unsere <em>Kurzvideos.</em></h2>
     </div>
     <div class="marquee" aria-hidden="true"><div class="mtrack"><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261222" src="media/clip1.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261222" src="media/clip2.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261222" src="media/clip3.mp4?v=20261222"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261222" src="media/clip4.mp4?v=20261222"></video></figure></div></div>
   </section>
@@ -470,27 +620,8 @@
     </div>
   </section>
 
-  <section class="nl" id="newsletter" aria-labelledby="nl-title">
-    <div class="nl-card reveal">
-      <div class="kicker">Newsletter · Hinter den Kulissen</div>
-      <h2 id="nl-title">Wie entsteht ein <em>Kurzvideo?</em></h2>
-      <p>Schau dir <a href="downloads/warum-gibt-es-ein-echo.html#video" style="color:#ff985b;text-decoration:underline;text-underline-offset:3px">„Warum gibt es ein Echo?“</a> mit deutscher Stimme an. Nach der Bestätigung bekommst du das Skript mit sechs Szenen, Bildprompts und Quellen. Im Newsletter zeigen wir dir, wie unsere Videos entstehen, und stellen dir gelegentlich Angebote von BlazeRidge vor.</p>
-      <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
-        <label class="sr" for="nl-email">E-Mail-Adresse</label>
-        <input id="nl-email" aria-describedby="nl-note" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
-        <input type="hidden" name="quelle" id="nl-quelle" value="website">
-        <div hidden aria-hidden="true">
-          <label for="nl-company">Dieses Feld bitte leer lassen</label>
-          <input type="text" name="company_url" id="nl-company" tabindex="-1" autocomplete="off">
-        </div>
-        <button class="btn btn-primary" type="submit">Newsletter abonnieren</button>
-      </form>
-      <p class="nl-note" id="nl-note">Du bekommst zuerst eine Mail mit einem Bestätigungslink. Erst nach dem Klick wirst du eingetragen. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</p>
-    </div>
-  </section>
-
   <section class="final" id="folgen" aria-labelledby="c-title">
-    <div class="kicker reveal">Das nächste Video kommt heute</div>
+    <div class="kicker reveal">Deine Idee fürs nächste Video</div>
     <h2 id="c-title" class="reveal">Was würdest <em>du</em> tun?</h2>
     <p class="reveal">Folge auf TikTok, schreib deine Antwort in die Kommentare und sag mir, welche Frage ich als Nächstes durchspielen soll.</p>
     <a class="btn btn-primary reveal" href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener">@blazeridge auf TikTok folgen
@@ -503,7 +634,7 @@
 <footer>
   <span>© 2026 BlazeRidge</span>
   <ul class="socials socials-sm" aria-label="BlazeRidge in sozialen Netzwerken"><li><a href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="TikTok @blazeridge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48Z"/></svg><span>TikTok</span></a></li><li><a href="https://www.instagram.com/blazeridge.original/" target="_blank" rel="noopener" aria-label="Instagram @blazeridge.original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/blazeridge.original" target="_blank" rel="noopener" aria-label="Facebook BlazeRidge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook</span></a></li></ul>
-  <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="#angebote">Angebote</a> · <a href="#newsletter">Newsletter abonnieren</a> · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
 </footer>
 
 <script>
@@ -539,7 +670,6 @@
       const stage = document.querySelector('.istage');
       stage.parentElement.style.height = '100svh';
       stage.style.background = '#07060A url("media/laptop/f026.jpg") center / contain no-repeat';
-      document.querySelector('.i-start .open').innerHTML = 'Blaze<em>Ridge</em>';
       document.querySelector('.scroll-hint2').hidden = true;
       return;
     }
