@@ -15,7 +15,7 @@
 <link href="media/fonts/fonts.css" rel="stylesheet">
 <link href="auth.css" rel="stylesheet">
 <link href="site-bg.css" rel="stylesheet">
-<link href="shop.css?v=20261223" rel="stylesheet">
+<link href="shop.css?v=20261223b" rel="stylesheet">
 <link href="site-menu.css?v=20261223" rel="stylesheet">
 </head>
 <body class="has-home-bg offers">
@@ -55,9 +55,27 @@
         <a class="btn btn-primary" href="mailto:einkaufnow@outlook.de?subject=Anfrage%20%E2%80%93%20Sichtbar%20in%2014%20Tagen&amp;body=Hallo%20BlazeRidge%2C%0D%0A%0D%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20Onepager%20mit%20vier%20Erkl%C3%A4rvideos.%0D%0A%0D%0ABetrieb%20und%20Ort%3A%20%0D%0AWas%20wir%20anbieten%3A%20%0D%0AWebsite%20%28falls%20vorhanden%29%3A%20%0D%0AInteresse%20am%20Referenzpreis%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe%0D%0A">Unverbindlich anfragen <span aria-hidden="true">↗</span></a>
         <a class="offer-more" href="#umfang">Was ist dabei? <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="offer-contact"><a href="mailto:einkaufnow@outlook.de">einkaufnow@outlook.de</a>
+      <p class="offer-contact"><a href="mailto:einkaufnow@outlook.de?subject=Anfrage%20%E2%80%93%20Sichtbar%20in%2014%20Tagen&amp;body=Hallo%20BlazeRidge%2C%0D%0A%0D%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20Onepager%20mit%20vier%20Erkl%C3%A4rvideos.%0D%0A%0D%0ABetrieb%20und%20Ort%3A%20%0D%0AWas%20wir%20anbieten%3A%20%0D%0AWebsite%20%28falls%20vorhanden%29%3A%20%0D%0AInteresse%20am%20Referenzpreis%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe%0D%0A">einkaufnow@outlook.de</a>
         <button type="button" class="copy-mail" hidden>Adresse kopieren</button>
         <span role="status" id="copy-status"></span></p>
+      <details class="offer-template">
+        <summary>Keine Mail-App? Vorlage zum Kopieren</summary>
+        <p>Öffne dein Postfach und kopiere die Angaben in eine neue E-Mail. Ergänze die vier Zeilen zu deinem Betrieb.</p>
+        <label for="p23-subject">Betreff</label>
+        <input id="p23-subject" type="text" readonly value="Anfrage – Sichtbar in 14 Tagen">
+        <label for="p23-body">Nachricht</label>
+        <textarea id="p23-body" rows="12" readonly>Hallo BlazeRidge,
+
+ich interessiere mich für den Onepager mit vier Erklärvideos.
+
+Betrieb und Ort:
+Was wir anbieten:
+Website (falls vorhanden):
+Interesse am Referenzpreis:
+
+Viele Grüße
+</textarea>
+      </details>
     </div>
     <div class="offer-visual" aria-hidden="true">
       <img src="media/laptop/f026.jpg" alt="" width="1600" height="900" fetchpriority="high">
@@ -122,6 +140,9 @@
   <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
 </footer>
 <script>
+  document.querySelectorAll('.offer-template [readonly]').forEach(field => {
+    field.addEventListener('click', () => field.select());
+  });
   const copyButton = document.querySelector('.copy-mail');
   const address = document.querySelector('.offer-contact a');
   const copyStatus = document.getElementById('copy-status');
@@ -139,6 +160,6 @@
 </script>
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
-<script src="site-menu.js?v=20261223" defer></script>
+<script src="site-menu.js?v=20261223b" defer></script>
 </body>
 </html>

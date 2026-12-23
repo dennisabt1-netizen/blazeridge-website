@@ -150,6 +150,23 @@ body.offers {
 .offer-questions details[open] summary { padding-bottom: 0; }
 .offer-questions details p { padding-bottom: 22px; }
 .offer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.offer-template { max-width: 55ch; color: var(--copy); font-size: 14px; line-height: 1.55; }
+.offer-template summary { cursor: pointer; color: #ff955d; padding-block: 10px; font-weight: 600; }
+.offer-template label { display: block; color: var(--ink); margin: 12px 0 4px; font-weight: 600; }
+.offer-template [readonly] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #100d15;
+  color: var(--ink);
+  border: 1px solid #726779;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 400 16px/1.5 Inter, sans-serif;
+  resize: vertical;
+}
+.offer-template :focus-visible { outline: 2px solid #ff955d; outline-offset: 3px; }
 .copy-mail {
   border: none;
   padding: 0;

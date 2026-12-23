@@ -43,6 +43,7 @@
   .nav .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
   /* ---------- NEWSLETTER ---------- */
+  @media (max-width: 1350px) { .pill .nl-link { display: none; } }
   section.nl { padding: clamp(80px, 12vh, 140px) var(--pad); }
   .nl-card { max-width: 760px; margin: 0 auto; padding: clamp(28px, 5vw, 56px); border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,106,26,0.12), rgba(20,16,24,0.6) 55%); }
   .nl-card h2 { max-width: none; font-size: clamp(36px, 5vw, 72px); }
@@ -343,6 +344,7 @@
     <a href="#videos">Videos</a>
     <a href="#tauchgang">Aktuell</a>
     <a href="#serien">Serien</a>
+    <a class="nl-link" href="#newsletter">Newsletter</a>
     <a href="shop.html" data-shop-nav data-offers>Angebote</a>
     <a href="webdesign/">Webdesign</a>
     <a href="design-test/">Design-Test</a>
@@ -472,18 +474,18 @@
     <div class="nl-card reveal">
       <div class="kicker">Newsletter · Hinter den Kulissen</div>
       <h2 id="nl-title">Wie entsteht ein <em>Kurzvideo?</em></h2>
-      <p>Trag dich ein und hol dir das kostenlose Gratis-Muster: Skript, sechs Szenen, Bildprompts und Quellen am Beispiel „Warum gibt es ein Echo?“. Danach bekommst du ab und zu Einblicke, wie die BlazeRidge-Videos entstehen.</p>
+      <p>Nach deiner Bestätigung bekommst du das kostenlose Skript zu „Warum gibt es ein Echo?“ mit sechs Szenen, Bildprompts und Quellen. Im Newsletter zeigen wir dir, wie unsere Videos entstehen, und stellen dir gelegentlich Angebote von BlazeRidge vor.</p>
       <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
         <label class="sr" for="nl-email">E-Mail-Adresse</label>
-        <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
+        <input id="nl-email" aria-describedby="nl-note" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
         <input type="hidden" name="quelle" id="nl-quelle" value="website">
         <div hidden aria-hidden="true">
           <label for="nl-company">Dieses Feld bitte leer lassen</label>
           <input type="text" name="company_url" id="nl-company" tabindex="-1" autocomplete="off">
         </div>
-        <button class="btn btn-primary" type="submit">Gratis-Muster holen</button>
+        <button class="btn btn-primary" type="submit">Newsletter abonnieren</button>
       </form>
-      <p class="nl-note">Du bekommst zuerst eine Mail mit einem Bestätigungslink. Erst nach dem Klick wirst du eingetragen. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</p>
+      <p class="nl-note" id="nl-note">Du bekommst zuerst eine Mail mit einem Bestätigungslink. Erst nach dem Klick wirst du eingetragen. Abmelden kannst du dich jederzeit über den Link in jeder Mail. Mehr dazu in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</p>
     </div>
   </section>
 
@@ -803,7 +805,7 @@
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
 <script src="site-bolts.js?v=20261129" defer></script>
-<script src="site-menu.js?v=20261223" defer></script>
+<script src="site-menu.js?v=20261223b" defer></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get('quelle');

@@ -31,6 +31,7 @@
     { label: "Videos", href: "./#videos" },
     { label: "Aktuell", href: "./#tauchgang" },
     { label: "Serien", href: "./#serien" },
+    { label: "Newsletter", href: "./#newsletter" },
     { label: "Angebote", href: "shop.html" },
     { label: "Webdesign", href: "webdesign/" },
     { label: "Design-Test", href: "design-test/", tag: "Neu" },
@@ -300,8 +301,8 @@
           if (location.hash) {
             try { history.replaceState(history.state, "", location.pathname + location.search); } catch (err) {}
           }
-        } else if (u.pathname !== location.pathname) {
-          // Dieselbe Seite unter anderem Namen (/index.html statt /): springen statt neu laden.
+        } else if (u.pathname !== location.pathname || u.search !== location.search) {
+          // Auf der aktuellen Seite bleiben, damit die Newsletter-Quelle in der URL erhalten bleibt.
           e.preventDefault();
           if (location.hash !== u.hash) location.hash = u.hash;
           else {
