@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07060A">
-<meta name="description" content="BlazeRidge Gratis-Muster: Ausgefülltes Beispiel für ein 30-sekündiges Wissens-Kurzvideo zum Thema Echo.">
+<meta name="description" content="BlazeRidge Gratis-Muster: Sieh und hör in 30 Sekunden, warum ein Echo entsteht. Mit Skript, Szenenplan und Hörvergleich.">
 <title>Warum gibt es ein Echo? — BlazeRidge Gratis-Muster</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="../media/fonts/fonts.css" rel="stylesheet">
@@ -280,6 +280,34 @@ tbody tr:first-child td { border-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+@media screen {
+
+.br-player { width:min(100%,380px,41svh); margin:0 auto; scroll-margin-top:94px; min-width:0 }
+.br-player video { width:100%;height:auto;aspect-ratio:9 / 16;display:block;background:#08090c;border-radius:20px;box-shadow:0 12px 70px #0007,0 0 0 1px #ffffff25;object-fit:contain; }
+.br-player video:focus-visible {outline:3px solid #ff7327;outline-offset:5px}
+.br-player figcaption{font:500 13px/1.6 Inter,system-ui,sans-serif; text-align:center; color:#c9c4cc;margin:13px -6px 0}
+.br-player figcaption a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.br-player{width:min(100%,386px,42svh);scroll-margin-top:82px}}
+@media (max-height:520px) and (orientation:landscape){.br-player{width:min(100%,280px)}}
+
+.cover{min-height:0;gap:26px;padding-bottom:24px}
+.cover-grid{width:100%;align-items:center;grid-template-columns: minmax(0,1.3fr) minmax(240px,1fr);gap:30px}
+.cover-main{grid-column:1;grid-row:1}
+.cover-grid .br-player{grid-column:2;grid-row:1}
+.cover-grid .cover-meta{display:none}
+.cover h1{max-width:11ch;font-size:clamp(54px,7vw,109px);line-height:1}
+.cover .subtitle{margin-top:24px;font-size:clamp(17px,1.6vw,23px)}
+.br-jump{display:inline-block;margin-top:22px;color:#ff914e;font-weight:700}
+@media (max-width:760px){
+.cover{padding:98px 22px 26px;gap:20px}
+.cover-grid{display:flex;flex-direction:column;gap:24px}
+.cover-top{display:none}
+.cover h1{max-width:15ch;font-size:clamp(39px,10.7vw,60px)}
+.cover .subtitle{margin-top:14px;font-size:16px}
+.cover-main{width:100%}.cover .kicker{margin-bottom:13px}
+.br-jump{display:none}
+}
+}
 </style>
 <style>
 @page {
@@ -454,6 +482,34 @@ body.has-home-bg { background: transparent; }
   .cover { padding-top: 108px; }
 }
   footer a[href$="widerruf.html"], .switch a[href$="widerruf.html"], .site-menu__legal a[href$="widerruf.html"] { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid #FF6A1A; border-radius: 999px; color: #F6F2F7; font-weight: 700; text-decoration: none; }
+@media screen {
+
+.br-player { width:min(100%,380px,41svh); margin:0 auto; scroll-margin-top:94px; min-width:0 }
+.br-player video { width:100%;height:auto;aspect-ratio:9 / 16;display:block;background:#08090c;border-radius:20px;box-shadow:0 12px 70px #0007,0 0 0 1px #ffffff25;object-fit:contain; }
+.br-player video:focus-visible {outline:3px solid #ff7327;outline-offset:5px}
+.br-player figcaption{font:500 13px/1.6 Inter,system-ui,sans-serif; text-align:center; color:#c9c4cc;margin:13px -6px 0}
+.br-player figcaption a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.br-player{width:min(100%,386px,42svh);scroll-margin-top:82px}}
+@media (max-height:520px) and (orientation:landscape){.br-player{width:min(100%,280px)}}
+
+.cover{min-height:0;gap:26px;padding-bottom:24px}
+.cover-grid{width:100%;align-items:center;grid-template-columns: minmax(0,1.3fr) minmax(240px,1fr);gap:30px}
+.cover-main{grid-column:1;grid-row:1}
+.cover-grid .br-player{grid-column:2;grid-row:1}
+.cover-grid .cover-meta{display:none}
+.cover h1{max-width:11ch;font-size:clamp(54px,7vw,109px);line-height:1}
+.cover .subtitle{margin-top:24px;font-size:clamp(17px,1.6vw,23px)}
+.br-jump{display:inline-block;margin-top:22px;color:#ff914e;font-weight:700}
+@media (max-width:760px){
+.cover{padding:98px 22px 26px;gap:20px}
+.cover-grid{display:flex;flex-direction:column;gap:24px}
+.cover-top{display:none}
+.cover h1{max-width:15ch;font-size:clamp(39px,10.7vw,60px)}
+.cover .subtitle{margin-top:14px;font-size:16px}
+.cover-main{width:100%}.cover .kicker{margin-bottom:13px}
+.br-jump{display:none}
+}
+}
 </style>
 </head>
 <body class="has-home-bg">
@@ -484,10 +540,19 @@ body.has-home-bg { background: transparent; }
   </div>
   <div class="cover-grid">
     <div class="cover-main">
-      <p class="kicker">Ausgefülltes Produkt · 01</p>
+      <p class="kicker">Hinter den Kulissen · Akustik</p>
       <h1>Warum gibt es ein <em>Echo?</em></h1>
-      <p class="subtitle">Ausgefülltes Beispiel: von der Frage zum fertigen Szenenplan</p>
+      <p class="subtitle">Hör ab Sekunde 20 genau hin. Wie oft hörst du den Ton? Unter dem Video findest du das Skript und alle sechs Szenen.</p>
+      <a class="br-jump screen-only" href="#szenenplan">Zum Szenenplan ↓</a>
     </div>
+<figure class="screen-only br-player" id="video" aria-label="Warum gibt es ein Echo?">
+ <video width="720" height="1280" controls playsinline preload="none" poster="../media/newsletter/echo.jpg" aria-label="Warum gibt es ein Echo?" aria-describedby="clip-info">
+  <source src="../media/newsletter/echo.mp4" type="video/mp4">
+  <track src="../media/newsletter/echo.vtt" kind="captions" srclang="de" label="Deutsch">
+  <a href="../media/newsletter/echo.mp4">Video als MP4 öffnen</a>
+ </video>
+ <figcaption id="clip-info">30 Sek. · Deutsche KI-Stimme · <a href="../media/newsletter/echo.mp4">MP4 öffnen</a></figcaption>
+</figure>
     <dl class="cover-meta" aria-label="Projektdaten">
       <div><dt>Länge</dt><dd>30 Sekunden</dd></div>
       <div><dt>Format</dt><dd>9:16 · Shorts, TikTok, Reels</dd></div>
@@ -510,7 +575,7 @@ body.has-home-bg { background: transparent; }
     <li><a href="#checkliste">Checkliste</a></li>
     <li><a href="#caption">Caption</a></li>
   </ul>
-  <a class="print-button pdf-link" href="BlazeRidge_Gratis-Muster_Echo.pdf" download>Als PDF herunterladen</a>
+  <a class="print-button pdf-link" href="BlazeRidge_Gratis-Muster_Echo.pdf" download>Skriptvorlage als PDF</a>
 </div>
 <main id="inhalt">
 <section class="section" id="funktioniert" aria-labelledby="titel-funktioniert">
@@ -536,11 +601,11 @@ body.has-home-bg { background: transparent; }
     </div>
   </div>
   <div class="script" id="voiceover-text">
-    <p>Warum kommt dein Ruf als Echo zurück? Trifft Schall auf eine Wand, wird ein Teil zurückgeworfen.</p>
-    <p>Bei zwanzig Grad sind es etwa 343 Meter pro Sekunde. Bei 17 Metern Wandabstand braucht der Schall hin und zurück rund eine Zehntelsekunde.</p>
-    <p>Kommt der Schall deutlich verzögert zurück, hörst du ein Echo. Echo ist Schall auf dem Rückweg. Speichere das Beispiel.</p>
+    <p>Warum kommt dein Ruf als Echo zurück? Trifft der Schall auf eine Wand, wirft sie einen Teil davon zurück.</p>
+    <p>Bei 20 Grad legt Schall in Luft rund 343 Meter pro Sekunde zurück. Stehst du 17 Meter vor der Wand, dauert der Weg hin und zurück eine Zehntelsekunde.</p>
+    <p>Hör mal hin. Ein Echo hörst du, wenn der Schall deutlich später bei dir ankommt.</p>
   </div>
-  <p class="meta-line">58 Wörter · Ziel: 30 Sekunden · Du-Ansprache</p>
+  <p class="meta-line">30 Sekunden · Der Hörvergleich beginnt bei Sekunde 20.</p>
 </section>
 <section class="section" id="szenenplan" aria-labelledby="titel-szenenplan">
   <div class="section-heading">
@@ -565,52 +630,52 @@ body.has-home-bg { background: transparent; }
           <td class="scene-time" data-label="Zeit">0:00–0:05</td>
           <td data-label="Voiceover-Text">Warum kommt dein Ruf als Echo zurück?</td>
           <td data-label="Was ist zu sehen">Eine kleine, abstrakte Schallquelle schwebt in einer dunklen Halle. Konzentrische Wellen laufen auf eine entfernte Wand zu; eine Welle kehrt bereits zurück.</td>
-          <td class="overlay-text" data-label="Texteinblendung">Warum ein Echo?</td>
+          <td class="overlay-text" data-label="Texteinblendung">Warum gibt es ein Echo?</td>
           <td data-label="Ton/SFX">Kurzer Impuls mit dezenter Reflexion; leiser Raumton.</td>
           <td data-label="Zweck">Neugier durch ein vertrautes Phänomen wecken.</td>
         </tr>
         <tr>
           <td class="scene-no" data-label="Nr.">02</td>
           <td class="scene-time" data-label="Zeit">0:05–0:10</td>
-          <td data-label="Voiceover-Text">Trifft Schall auf eine Wand, wird ein Teil zurückgeworfen.</td>
+          <td data-label="Voiceover-Text">Trifft der Schall auf eine Wand, wirft sie einen Teil davon zurück.</td>
           <td data-label="Was ist zu sehen">Seitliche Schnittansicht: Eine orange Wellenfront erreicht die Wand. Beim Kontakt entsteht eine zweite Front, die zur Quelle zurückläuft.</td>
-          <td class="overlay-text" data-label="Texteinblendung">Schall wird reflektiert</td>
+          <td class="overlay-text" data-label="Texteinblendung">Was macht die Wand?</td>
           <td data-label="Ton/SFX">Weicher Whoosh auf dem Hinweg; dunkler Impuls am Wandkontakt.</td>
           <td data-label="Zweck">Den physikalischen Mechanismus sichtbar machen.</td>
         </tr>
         <tr>
           <td class="scene-no" data-label="Nr.">03</td>
           <td class="scene-time" data-label="Zeit">0:10–0:15</td>
-          <td data-label="Voiceover-Text">Bei zwanzig Grad sind es etwa 343 Meter pro Sekunde.</td>
-          <td data-label="Was ist zu sehen">Eine Wellenfront durchquert einen langen, dunklen Luftkanal. Abstrakte Partikel und ein unbeschriftetes Temperaturmessglied verorten die Messbedingung.</td>
-          <td class="overlay-text" data-label="Texteinblendung">343 m/s bei 20 °C</td>
+          <td data-label="Voiceover-Text">Bei 20 Grad legt Schall in Luft rund 343 Meter pro Sekunde zurück.</td>
+          <td data-label="Was ist zu sehen">Eine Wellenfront durchquert einen langen, dunklen Luftkanal. Partikel zeigen die Bewegung. Der Text nennt die Lufttemperatur von 20 °C.</td>
+          <td class="overlay-text" data-label="Texteinblendung">Schall in Luft · 343 m/s</td>
           <td data-label="Ton/SFX">Gedämpfter, gleichmäßiger Puls; Musik bleibt im Hintergrund.</td>
           <td data-label="Zweck">Die Größe für die Zeitberechnung liefern.</td>
         </tr>
         <tr>
           <td class="scene-no" data-label="Nr.">04</td>
           <td class="scene-time" data-label="Zeit">0:15–0:20</td>
-          <td data-label="Voiceover-Text">Bei 17 Metern Wandabstand braucht der Schall hin und zurück rund eine Zehntelsekunde.</td>
+          <td data-label="Voiceover-Text">Stehst du 17 Meter vor der Wand, dauert der Weg hin und zurück eine Zehntelsekunde.</td>
           <td data-label="Was ist zu sehen">Quelle und Wand bleiben gleichzeitig sichtbar. Zwei gegenläufige Lichtspuren markieren den Hin- und Rückweg und verbinden sich zu einem vollständigen Weg.</td>
-          <td class="overlay-text" data-label="Texteinblendung">17 m ≈ 0,1 s</td>
+          <td class="overlay-text" data-label="Texteinblendung">17 Meter bis zur Wand · 34 Meter insgesamt</td>
           <td data-label="Ton/SFX">Zwei kurze Ticks für Hin- und Rückweg; dezenter Spannungsaufbau.</td>
           <td data-label="Zweck">Wandabstand, Gesamtweg und Laufzeit verknüpfen.</td>
         </tr>
         <tr>
           <td class="scene-no" data-label="Nr.">05</td>
           <td class="scene-time" data-label="Zeit">0:20–0:25</td>
-          <td data-label="Voiceover-Text">Kommt der Schall deutlich verzögert zurück, hörst du ein Echo.</td>
+          <td data-label="Voiceover-Text">Hör mal hin.</td>
           <td data-label="Was ist zu sehen">Zwei übereinander angeordnete Wellenbilder: Oben bleiben Original und Reflexion getrennt, unten überlagern sie sich zu einem einzigen Impuls.</td>
-          <td class="overlay-text" data-label="Texteinblendung">Verzögerte Reflexion = Echo</td>
-          <td data-label="Ton/SFX">Erst ein getrennter Doppelimpuls, dann ein überlagerter Impuls als Hörtipp.</td>
+          <td class="overlay-text" data-label="Texteinblendung">Hörst du den Unterschied?</td>
+          <td data-label="Ton/SFX">Zwei Impulse im Abstand von 300 Millisekunden. Danach nur 12 Millisekunden Abstand.</td>
           <td data-label="Zweck">Hörbaren Unterschied zeigen.</td>
         </tr>
         <tr>
           <td class="scene-no" data-label="Nr.">06</td>
           <td class="scene-time" data-label="Zeit">0:25–0:30</td>
-          <td data-label="Voiceover-Text">Echo ist Schall auf dem Rückweg. Speichere das Beispiel.</td>
+          <td data-label="Voiceover-Text">Ein Echo hörst du, wenn der Schall deutlich später bei dir ankommt.</td>
           <td data-label="Was ist zu sehen">Eine einzelne reflektierte Welle erreicht wieder die Quelle. Das Bild wird ruhig; großzügiger Leerraum hält die abschließende Einblendung frei.</td>
-          <td class="overlay-text" data-label="Texteinblendung">Echo = Rückweg · Speichern</td>
+          <td class="overlay-text" data-label="Texteinblendung">Dein Ruf auf dem Rückweg.</td>
           <td data-label="Ton/SFX">Warme, kurze Auflösung; die Reflexion klingt aus.</td>
           <td data-label="Zweck">Kernaussage sichern und zum Speichern einladen.</td>
         </tr>
