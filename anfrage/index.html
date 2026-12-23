@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/media/fonts/fonts.css">
   <link rel="stylesheet" href="/anfrage/anfrage.css">
   <script defer src="/js/sales-api.js"></script>
-  <script defer src="/anfrage/anfrage.js?v=20261223-briefing1"></script>
+  <script defer src="/anfrage/anfrage.js?v=20261223-wuensche"></script>
 <link rel="stylesheet" href="/br-scroll.css?v=20261223a"><style>
 .brief-rabatt {display:block; color:#ffac76; font-size:14px; margin-bottom:6px}
 .brief del {color:#cac2ce; text-decoration-thickness:1.5px}
@@ -24,6 +24,34 @@
 #design-transfer button {min-height:44px; font-size:14px; color:var(--muted); text-decoration:underline; text-underline-offset:.2em}
 #design-transfer button:first-child {color:var(--light); font-weight:600}
 #design-transfer button:hover {color:var(--text)}
+#preferences {border:1px solid #ff985f67;border-radius:14px;background:linear-gradient(125deg,#ff6a1a0e,#ff6a1a04);margin:19px 0 0;scroll-margin-top:14px}
+#preferences summary {padding:15px 16px;gap:6px;line-height:1.35;color:#fff4ed}
+#preferences summary svg {flex:none}
+#pref-status {color:var(--light);margin-left:3px;white-space:nowrap;display:inline-block}
+.pref-hint,#pref-intro {display:block;font:400 13px/1.5 Inter,sans-serif;color:var(--muted)}
+summary .pref-hint {margin-top:4px}
+.pref-body {border-top:1px solid var(--line);margin:0 16px;padding:14px 0 18px;display:grid;grid-template-columns:100%;gap:17px}
+#preferences .fields {padding:0;gap:12px}
+#pref-style {font:inherit;font-size:16px;line-height:1.5;color:var(--text);background:var(--field);border:1px solid #827c84;border-radius:10px;min-height:49px;max-width:100%;width:100%;padding:0 8px;text-overflow:ellipsis}
+.pref-features legend {font-size:14px;font-weight:600;margin-bottom:9px}
+.pref-features>div {display:flex;flex-wrap:wrap;gap:8px}
+.pref-features label {cursor:pointer;position:relative;max-width:100%;display:flex;align-items:center}
+.pref-features input {position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}
+.pref-features span {display:flex;align-items:center;gap:6px;min-height:39px;border-radius:24px;padding:6px 12px;border:1px solid #ffffff48;font:500 13px/1.3 Inter,sans-serif;background:#141217}
+.pref-features span:before {content:"+";font:500 16px/1 Inter;color:var(--muted)}
+.pref-features input:checked+span {border-color:var(--accent);color:#ffd3b9;background:#ff6a1a1b}
+.pref-features input:checked+span:before {content:"✓";font-size:13px;color:var(--light)}
+.pref-features label:hover span {border-color:var(--light)}
+.pref-features input:focus-visible+span {outline:2px solid var(--light);outline-offset:3px}
+#pref-notes {min-height:92px}
+.pref-result {margin-top:14px;border-left:2px solid var(--accent);padding:0 0 4px 14px;font:400 14px/1.5 Inter,sans-serif}
+.pref-result>div {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 8px}
+#pref-clear {font-size:13px;color:var(--light);text-decoration:underline;text-underline-offset:3px;min-height:42px}
+#pref-preview {white-space:pre-line;overflow-wrap:anywhere;color:#e3dee4}
+#pref-count {display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+#pref-count.over {color:var(--invalid)}
+@media(max-width:1120px) and (min-width:861px),(max-width:590px){#preferences .fields {grid-template-columns:100%}}
+@media(max-width:520px){.pref-body {margin:0 12px}#preferences summary {padding:13px 12px}.pref-features>div {gap:7px}.pref-features span {min-height:42px;padding:7px 10px}}
 </style>
 <link rel="stylesheet" href="/br-journey.css?v=1"><script src="/js/br-journey.js?v=2"></script></head>
 <body>
@@ -138,7 +166,71 @@
             <label for="nachricht">Deine Nachricht *</label>
             <textarea id="nachricht" name="nachricht" required maxlength="2000" rows="4" placeholder="Was bietest du an und was sollen deine Kunden online machen können?" aria-describedby="nachricht-error"></textarea>
             <span class="hint" id="nachricht-error"></span>
+            <span id="pref-count" hidden></span>
             <span id="referenz-text" hidden>Die Bitte um Prüfung des Referenzpreises wird mitgeschickt.</span>
+          </div>
+          <details id="preferences" hidden>
+            <summary>
+              <span>Wünsche für deine Website <small id="pref-status">Optional</small><span class="pref-hint">Stil, Farben, Funktionen, Budget und Termin</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+            </summary>
+            <div class="pref-body">
+              <p id="pref-intro">Füll nur aus, was du schon weißt. Deine Wünsche helfen uns, das Angebot auf dich abzustimmen.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="pref-style">Stil</label>
+                  <select id="pref-style">
+                    <option value="">Noch offen</option>
+                    <option>Schlicht und klar</option>
+                    <option>Elegant und edel</option>
+                    <option>Natürlich und warm</option>
+                    <option>Modern und bunt</option>
+                    <option>Dunkel und markant</option>
+                    <option>Passend zum Logo</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pref-color">Wunschfarben</label>
+                  <input id="pref-color" type="text" maxlength="80" placeholder="z. B. Salbei und Weiß">
+                </div>
+              </div>
+              <fieldset class="pref-features">
+                <legend>Welche Funktionen brauchst du?</legend>
+                <div>
+                  <label><input type="checkbox" name="wunsch" value="Kontaktformular"><span>Kontaktformular</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Terminbuchung"><span>Terminbuchung</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Bildergalerie"><span>Bildergalerie</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Online-Shop"><span>Online-Shop</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Videos"><span>Videos</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Scroll-Animationen"><span>Scroll-Animationen</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Mehrere Sprachen"><span>Mehrere Sprachen</span></label>
+                  <label><input type="checkbox" name="wunsch" value="Newsletter"><span>Newsletter</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="pref-example">Welche Website gefällt dir?</label>
+                <input id="pref-example" type="text" maxlength="240" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Öffentlicher Link oder Name">
+              </div>
+              <div class="fields">
+                <div class="field">
+                  <label for="pref-budget">Budgetrahmen</label>
+                  <input id="pref-budget" type="text" maxlength="55" placeholder="z. B. bis 1.500 €">
+                </div>
+                <div class="field">
+                  <label for="pref-date">Wunschtermin</label>
+                  <input id="pref-date" type="text" maxlength="65" placeholder="z. B. bis Ende Mai">
+                </div>
+              </div>
+              <div class="field">
+                <label for="pref-notes">Was ist dir noch wichtig?</label>
+                <textarea id="pref-notes" maxlength="450" rows="3" placeholder="z. B. Große Bilder, wenig Text und eine Terminbuchung direkt auf der Startseite."></textarea>
+              </div>
+              <p class="pref-hint">Funktionen, Kosten und Termin stimmen wir vor dem Auftrag ab.</p>
+            </div>
+          </details>
+          <div class="pref-result" hidden>
+            <div><strong>Wird mitgeschickt</strong><button id="pref-clear" type="button">Wünsche löschen</button></div>
+            <p id="pref-preview"></p>
           </div>
           <details id="more">
             <summary><span>Weitere Angaben <small>optional</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>

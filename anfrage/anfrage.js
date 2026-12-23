@@ -67,6 +67,52 @@
     if (name) return '\n\nWebdesign-Paket: ' + name;
     return referenceSelected() ? '\n\n' + referenceRequest : '';
   }
+  // Optional website preferences use the existing inquiry text field, including
+  // its length limit and the email fallback. Do not modify the visitor's text.
+  const preferences = byId('preferences');
+  const prefPreview = byId('pref-preview');
+  const prefCount = byId('pref-count');
+  function wishLines() {
+    if (packageId() === 'video') return [];
+    const extras = Array.from(preferences.querySelectorAll('input[name=wunsch]:checked'), item => item.value);
+    const lines = [];
+    function include(label, value) {
+      const text = value.trim().replace(/\r\n?/g, '\n');
+      if (text) lines.push(label + ' – ' + text);
+    }
+    include('Stil', byId('pref-style').value);
+    include('Wunschfarben', byId('pref-color').value);
+    include('Funktionen', extras.join(', '));
+    include('Beispielseite', byId('pref-example').value);
+    include('Budget', byId('pref-budget').value);
+    include('Wunschtermin', byId('pref-date').value);
+    include('Weitere Wünsche', byId('pref-notes').value);
+    return lines;
+  }
+  function combinedSuffix(lines = wishLines()) {
+    return (lines.length ? '\n\nMeine Website-Wünsche\n' + lines.join('\n') : '') + suffix();
+  }
+  function updatePreferences() {
+    const lines = wishLines();
+    const has = lines.length > 0;
+    preferences.hidden = packageId() === 'video';
+    prefPreview.closest('.pref-result').hidden = !has;
+    prefPreview.textContent = lines.join('\n');
+    byId('pref-status').textContent = has ? (lines.length === 1 ? '1 Angabe' : lines.length + ' Angaben') : 'Optional';
+    const limit = 2000 - combinedSuffix(lines).length;
+    message.maxLength = Math.max(0, limit);
+    const excess = message.value.trim().length - limit;
+    prefCount.hidden = !has;
+    prefCount.textContent = !has ? '' : excess > 0
+      ? 'Bitte kürze deine Nachricht oder Wünsche um ' + excess + ' Zeichen.'
+      : (2000 + excess) + ' von 2.000 Zeichen mit Nachricht und Auswahl';
+    prefCount.classList.toggle('over',excess > 0);
+    if (excess > 0) {
+      fieldError(message, has ? prefCount.textContent : 'Bitte kürze deine Nachricht um ' + excess + ' Zeichen.');
+    } else if (message.value.trim() && message.hasAttribute('aria-invalid')) {
+      fieldError(message, '');
+    }
+  }
   function updateTopic() {
     const current = packageId();
     form.querySelectorAll('[data-package]').forEach(section => {
@@ -79,14 +125,10 @@
     const withReference = referenceSelected();
     byId('referenz-text').hidden = !withReference;
     byId('location-note').hidden = !withReference;
-    message.setAttribute('aria-describedby', withReference ? 'nachricht-error referenz-text' : 'nachricht-error');
+    message.setAttribute('aria-describedby', withReference ? 'nachricht-error referenz-text pref-count' : 'nachricht-error pref-count');
     if (withReference) byId('ort').setAttribute('aria-describedby', 'location-note');
     else byId('ort').removeAttribute('aria-describedby');
-    message.maxLength = 2000 - suffix().length;
-    if (message.value.trim() && (message.hasAttribute('aria-invalid') || message.value.length > message.maxLength)) {
-      const excess = message.value.trim().length - message.maxLength;
-      fieldError(message, excess > 0 ? 'Bitte kürze deine Nachricht um ' + excess + ' Zeichen.' : '');
-    }
+    updatePreferences();
     message.placeholder = packages[current].prompt;
     if (withReference || current === 'check') more.open = true;
   }
@@ -184,6 +226,9 @@
     if (withReference) reference.checked = true;
     if (byId('branche').value) more.open = true;
     message.rows = 7;
+    const hint = byId('pref-intro');
+    const originalHint = hint.textContent;
+    hint.textContent = 'Dein Entwurf steht in der Nachricht. Ergänze hier weitere Wünsche. Stil und Farbe kannst du auch direkt in der Nachricht ändern.';
     form.querySelector('.choice .intro').hidden = true;
     const reload = performance.getEntriesByType?.('navigation')[0]?.type === 'reload';
     transferStatus.textContent = reload
@@ -202,6 +247,7 @@
       }
       if (withReference) reference.checked = false;
       message.rows = 4;
+      hint.textContent = originalHint;
       problem.hidden = true;
       draft.value = '';
       byId('email-link').href = 'mailto:' + fallbackAddress;
@@ -242,7 +288,7 @@
       paket: packageId(),
       betrieb: clean('betrieb'),
       email,
-      nachricht: text + suffix(),
+      nachricht: text + combinedSuffix(),
       ort: clean('ort'),
       branche: clean('branche'),
       website,
@@ -254,7 +300,7 @@
       email: !email || email.length > 254 || !byId('email').validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
         ? 'Prüfe deine E-Mail-Adresse, zum Beispiel name@betrieb.de.' : '',
       nachricht: !text ? 'Beschreib kurz dein Vorhaben.' : values.nachricht.length > 2000
-        ? 'Bitte kürze deine Nachricht um ' + (values.nachricht.length - 2000) + ' Zeichen.' : '',
+        ? (wishLines().length ? 'Bitte kürze deine Nachricht oder Wünsche um ' : 'Bitte kürze deine Nachricht um ') + (values.nachricht.length - 2000) + ' Zeichen.' : '',
       website: website === null ? 'Gib eine Domain wie beispiel.de ein oder lass das Feld leer.' : ''
     };
     for (const [id, error] of Object.entries(issues)) fieldError(byId(id), error);
@@ -317,6 +363,7 @@
       byId('status').textContent = 'Anfrage nicht gesendet. Schreib uns bitte direkt per E-Mail.';
       return;
     }
+    updatePreferences();
     const values = collect();
     if (!values) return;
     busy(true);
@@ -357,6 +404,23 @@
     byId('status').textContent = '';
     if (event.target.hasAttribute('aria-invalid')) fieldError(event.target, '');
   });
+  form.addEventListener('input', event => {
+    if (event.target === message || preferences.contains(event.target)) updatePreferences();
+  });
+  preferences.addEventListener('change', updatePreferences);
+  byId('pref-clear').addEventListener('click', () => {
+    if (pending || accepted) return;
+    preferences.querySelectorAll('input, textarea, select').forEach(el => {
+      if (el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    problem.hidden = true;
+    draft.value = '';
+    byId('email-link').href = 'mailto:' + fallbackAddress;
+    updatePreferences();
+    preferences.querySelector('summary').focus();
+  });
+  addEventListener('pageshow', () => { if (!pending && !accepted) updateTopic(); });
   topics.addEventListener('change', updateTopic);
   reference.addEventListener('change', updateTopic);
   design.addEventListener('change', updateTopic);
@@ -372,5 +436,12 @@
     }
   });
   prefill();
+  function showPreferences() {
+    if (location.hash !== '#preferences' || preferences.hidden) return;
+    preferences.open = true;
+    requestAnimationFrame(() => preferences.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+  showPreferences();
+  addEventListener('hashchange', showPreferences);
   submit.disabled = false;
 })();
