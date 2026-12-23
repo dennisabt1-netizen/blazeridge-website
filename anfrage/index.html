@@ -11,15 +11,21 @@
   <link rel="stylesheet" href="/media/fonts/fonts.css">
   <link rel="stylesheet" href="/anfrage/anfrage.css">
   <script defer src="/js/sales-api.js"></script>
-  <script defer src="/anfrage/anfrage.js?v=20261223-design1"></script>
+  <script defer src="/anfrage/anfrage.js?v=20261223-briefing1"></script>
 <link rel="stylesheet" href="/br-scroll.css?v=20261223a"><style>
 .brief-rabatt {display:block; color:#ffac76; font-size:14px; margin-bottom:6px}
 .brief del {color:#cac2ce; text-decoration-thickness:1.5px}
 #design {font:inherit;font-size:16px;line-height:1.5;color:var(--text);background:var(--field);border:1px solid #827c84;border-radius:10px;padding:11px 12px;width:100%;min-height:49px;cursor:pointer}
 .design-field {margin:16px 0 12px;color:var(--text)}
 #design-note {font-size:14px;color:var(--light)}
+#design-transfer {margin-top:20px; padding-left:16px; border-left:2px solid var(--accent)}
+#design-transfer p {max-width:44ch; color:var(--text); font-size:16px}
+#design-transfer div {display:flex; flex-wrap:wrap; gap:0 20px}
+#design-transfer button {min-height:44px; font-size:14px; color:var(--muted); text-decoration:underline; text-underline-offset:.2em}
+#design-transfer button:first-child {color:var(--light); font-weight:600}
+#design-transfer button:hover {color:var(--text)}
 </style>
-<link rel="stylesheet" href="/br-journey.css?v=1"><script src="/js/br-journey.js?v=1"></script></head>
+<link rel="stylesheet" href="/br-journey.css?v=1"><script src="/js/br-journey.js?v=2"></script></head>
 <body>
   <header class="shell">
     <a class="brand" href="/" aria-label="BlazeRidge Startseite">
@@ -35,6 +41,13 @@
         <p class="eyebrow">Unverbindliche Anfrage</p>
         <h1>Was brauchst <em>du?</em></h1>
         <p class="intro">Wähle dein Thema und erzähl mir kurz von deinem Betrieb. Ich antworte dir per E-Mail.</p>
+        <div id="design-transfer" hidden>
+          <p role="status" id="transfer-status"></p>
+          <div id="transfer-actions" hidden>
+            <button type="button" id="review-design">Nachricht bearbeiten</button>
+            <button type="button" id="remove-design">Entwurf entfernen</button>
+          </div>
+        </div>
         <fieldset id="topics">
           <legend class="sr">Wofür möchtest du ein Angebot?</legend>
           <div class="topics">

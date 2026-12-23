@@ -29,6 +29,7 @@
   var ITEMS = [
     { label: "Start", href: "./" },
     { label: "Angebote", href: "shop.html" },
+    { label: "Website-Designer", href: "website-designer/", tag: "Neu" },
     { label: "Website-Check", href: "website-check/" },
     { label: "Beispiele", href: "beispiele/" },
     { label: "Anfrage", href: "anfrage/" },
@@ -37,7 +38,7 @@
     { label: "Serien", href: "./#serien" },
     { label: "Newsletter", href: "./#newsletter" },
     { label: "Webdesign", href: "webdesign/" },
-    { label: "Design-Test", href: "design-test/", tag: "Neu" },
+    { label: "Design-Test", href: "design-test/" },
     { label: "Was können wir", href: "was-koennen-wir/" },
     { label: "Login", href: "login.html", auth: true }
   ];

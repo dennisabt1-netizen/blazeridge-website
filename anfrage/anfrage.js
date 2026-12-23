@@ -19,6 +19,12 @@
   const fallbackAddress = 'einkaufnow@outlook.de';
   const referenceRequest = 'Bitte prüft den Referenzpreis für uns.';
   const params = new URLSearchParams(window.location.search);
+  const transferKey = 'br.designer.v1';
+  const transfer = byId('design-transfer');
+  const transferStatus = byId('transfer-status');
+  const removeDesign = byId('remove-design');
+  const reviewDesign = byId('review-design');
+  let transferSource = null;
   // Kept only in this page. A retry of the same submission reuses its key.
   const sentKeys = new Map();
   let pending = false;
@@ -103,6 +109,108 @@
       return null;
     }
   }
+
+  // Only an explicit handoff in this tab can prefill the form. Never read a
+  // business name or message from URL parameters, or post anything on load.
+  function readBrief() {
+    try {
+      const raw = sessionStorage.getItem(transferKey);
+      if (!raw || raw.length > 12000) return;
+      const d = JSON.parse(raw);
+      if (!d || d.version !== 1 || !Number.isSafeInteger(d.created)) return;
+      const age = Date.now() - d.created;
+      if (age < 0 || age > 7200000) {
+        sessionStorage.removeItem(transferKey);
+        return;
+      }
+      const target = params.get('paket');
+      const product = target === 'p23' ? target : target === 'website' && designs.has(design.value) ? design.value : '';
+      if (!product || d.package !== product || typeof d.reference !== 'boolean') return;
+      // Reusing a history entry must not import a newer draft, even if the
+      // visitor chose the same package again. Remember only its timestamp.
+      if (history.state?.brDesignTime && history.state.brDesignTime !== d.created) return;
+      const line = (s, max) => typeof s === 'string' && s.length <= max &&
+        !/[\u0000-\u001f\u007f\u2028\u2029\ud800-\udfff]/u.test(s);
+      if (!line(d.company, 120) || !line(d.industry, 80) || !line(d.style, 100) ||
+          !line(d.goal, 240) || !line(d.color, 7) || !/^#[0-9a-f]{6}$/i.test(d.color) ||
+          !Array.isArray(d.services) || d.services.length > 12 ||
+          !d.services.every(s => line(s, 100))) return;
+      try { history.replaceState({...history.state, brDesignTime:d.created}, ''); } catch {}
+      transferSource = raw;
+      return d;
+    } catch { return; }
+  }
+  function forgetBrief() {
+    if (!transferSource) return;
+    try {
+      // Another history entry can already have a different design.
+      if (sessionStorage.getItem(transferKey) === transferSource) sessionStorage.removeItem(transferKey);
+    } catch {}
+    transferSource = null;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('entwurf');
+      const state = {...history.state};
+      delete state.brDesignTime;
+      history.replaceState(state, '', url.href);
+    } catch {}
+  }
+  function importBrief() {
+    if (params.get('entwurf') !== '1') return;
+    const data = readBrief();
+    transfer.hidden = false;
+    if (!data) {
+      transferStatus.textContent = 'Der Entwurf ist in diesem Tab nicht verfügbar. Du kannst dein Projekt direkt im Formular beschreiben.';
+      return;
+    }
+    const services = data.services.map(s => s.trim()).filter(Boolean);
+    const text = [
+      'So stelle ich mir meine Website vor.',
+      data.goal.trim() && 'Ziel – ' + data.goal.trim(),
+      services.length && 'Leistungen – ' + services.join(', '),
+      data.style.trim() && 'Stil – ' + data.style.trim(),
+      'Akzentfarbe – ' + data.color.toUpperCase()
+    ].filter(Boolean).join('\n');
+    const values = new Map([
+      [byId('betrieb'), data.company.trim()],
+      [byId('branche'), data.industry.trim()],
+      [message, text]
+    ]);
+    // Leave restored form fields and manually entered text untouched.
+    for (const [field, value] of values) {
+      if (!field.value) field.value = value;
+    }
+    const withReference = data.package === 'p23' && data.reference;
+    if (withReference) reference.checked = true;
+    if (byId('branche').value) more.open = true;
+    message.rows = 7;
+    form.querySelector('.choice .intro').hidden = true;
+    const reload = performance.getEntriesByType?.('navigation')[0]?.type === 'reload';
+    transferStatus.textContent = reload
+      ? 'Entwurf erneut geladen. Prüfe vor dem Senden, ob deine Änderungen noch da sind.'
+      : 'Entwurf übernommen. Prüfe deine Angaben und ergänze deine E-Mail-Adresse. Erst mit „Anfrage senden“ geht dein Entwurf an uns.';
+    byId('transfer-actions').hidden = false;
+    reviewDesign.addEventListener('click', () => message.focus());
+    removeDesign.addEventListener('click', () => {
+      if (pending || accepted) return;
+      forgetBrief();
+      for (const [field, value] of values) {
+        if (field.value === value) {
+          field.value = '';
+          fieldError(field, '');
+        }
+      }
+      if (withReference) reference.checked = false;
+      message.rows = 4;
+      problem.hidden = true;
+      draft.value = '';
+      byId('email-link').href = 'mailto:' + fallbackAddress;
+      byId('transfer-actions').hidden = true;
+      transferStatus.textContent = 'Entwurf entfernt. Eigene Änderungen bleiben erhalten.';
+      updateTopic();
+      byId('betrieb').focus();
+    });
+  }
   function prefill() {
     const selected = params.get('paket');
     for (const option of topics.querySelectorAll('input')) {
@@ -114,6 +222,7 @@
     if (sector.length <= 80 && !/[\u0000-\u001f\u007f<>]/.test(sector)) byId('branche').value = sector;
     byId('website').value = domainOnly(params.get('website') || '') || '';
     if (byId('website').value || byId('branche').value) more.open = true;
+    importBrief();
     updateTopic();
   }
 
@@ -171,6 +280,8 @@
     pending = value;
     form.setAttribute('aria-busy', String(value));
     topics.disabled = value;
+    reviewDesign.disabled = value;
+    removeDesign.disabled = value;
     byId('contact-fields').disabled = value;
     reference.disabled = value || packageId() !== 'p23';
     design.disabled = value || packageId() !== 'website';
@@ -231,6 +342,7 @@
       return;
     }
     byId('reply').textContent = values.email;
+    forgetBrief();
     form.hidden = true;
     byId('success').hidden = false;
     byId('success-title').focus();

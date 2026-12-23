@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website-Designer mit Laptop- und Handyvorschau | BlazeRidge</title>
+<meta name="description" content="Gestalte eine Vorschau für deinen Betrieb. Wähle Branche, Farben und Leistungen, sieh deinen Entwurf auf Laptop und Handy und frage das passende Paket an.">
+<link rel="canonical" href="https://blazeridge.de/website-designer/">
+<meta name="theme-color" content="#08080b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wie sieht deine Website aus? | BlazeRidge">
+<meta property="og:description" content="Dein Betrieb auf Laptop und Handy. Jetzt ausprobieren und das passende Paket finden.">
+<meta property="og:url" content="https://blazeridge.de/website-designer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/media/fonts/fonts.css">
+<link rel="stylesheet" href="/auth.css">
+<link rel="stylesheet" href="/site-menu.css?v=20261223">
+<link rel="stylesheet" href="/br-journey.css?v=1">
+<script src="/js/br-journey.js?v=2"></script>
+<link rel="stylesheet" href="/website-designer/studio.css?v=1">
+<script defer src="/website-designer/studio.js?v=1"></script>
+</head>
+<body class="wd-alone">
+<header class="nav">
+  <a class="brand" href="/" aria-label="BlazeRidge Startseite">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 32 12l18 38" stroke="#FF6A1A" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M24 50h16" stroke="#F6F2F7" stroke-width="6"/></svg>
+    BlazeRidge
+  </a>
+  <nav class="pill" aria-label="Bereiche">
+    <a href="/#angebote" data-shop-nav data-offers>Angebote</a>
+    <a href="/website-designer/" aria-current="page">Designer</a>
+    <a href="/beispiele/">Beispiele</a>
+    <a href="/login.html" data-auth-nav>Login</a>
+  </nav>
+  <a class="btn btn-primary" href="#mein-paket" aria-label="Zum passenden Angebot"><span>Mein Angebot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+</header>
+<main><section id="designer" data-designer aria-labelledby="wd-heading" tabindex="-1">
+  <div class="wd-top">
+    <div>
+      <p class="wd-tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3c0 6 3.4 9 9 9-5.6 0-9 3.2-9 9 0-5.8-3-9-9-9 6 0 9-3 9-9Z"/><path d="M19.5 0v7m-3.5-3.5h7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Website-Designer</p>
+      <h1 id="wd-heading">Deine Website. <em>Dein Stil.</em></h1>
+    </div>
+    <div class="wd-tools" hidden>
+      <button type="button" data-reset title="Standardentwurf wiederherstellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg>Zurücksetzen</button>
+      <button type="button" data-download title="Entwurf als Textdatei speichern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Entwurf speichern</button>
+    </div>
+  </div>
+  <noscript><p>Für die Live-Vorschau brauchst du JavaScript. <a href="/webdesign/shop/">Pakete vergleichen</a> oder <a href="/anfrage/?paket=website">Website anfragen</a>.</p></noscript>
+  <div class="wd-work" hidden>
+    <div class="wd-customizer">
+    <div class="wd-stage">
+      <div class="wd-toolbar">
+        <span class="wd-live">Live-Vorschau</span>
+        <button type="button" data-zoom aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>Großansicht</button>
+      </div>
+      <div class="wd-rig" aria-hidden="true">
+        <div class="wd-book" data-device="laptop"><div class="wd-lid"><div class="wd-display"></div></div><div class="wd-base"></div></div>
+        <div class="wd-mobile" data-device="phone"><div class="wd-display"></div></div>
+      </div>
+      <p class="wd-caption"><span data-industry-label></span><i></i><span data-style-label></span><i></i><span data-color-label></span></p>
+    </div>
+    <div class="wd-editor" aria-label="Dein Entwurf" role="group">
+      <div class="wd-first">
+        <label><span>Branche</span>
+          <select name="industry">
+            <option value="baeckerei">Bäckerei</option><option value="handwerk">Handwerk</option>
+            <option value="friseur">Friseursalon</option><option value="restaurant">Restaurant</option>
+            <option value="rad">Fahrradwerkstatt</option><option value="service">Dienstleistung</option>
+            <option value="anders">Andere Branche</option>
+          </select>
+        </label>
+        <label data-own-industry hidden><span>Deine Branche</span><input type="text" name="business" maxlength="60" placeholder="z. B. Fotografie"></label>
+        <label><span>Firmenname</span><input name="company" type="text" maxlength="90" autocomplete="organization" placeholder="z. B. Korn &amp; Kruste"></label>
+      </div>
+      <fieldset class="wd-paint">
+        <legend>Akzentfarbe</legend>
+        <div class="wd-colors">
+          <div class="wd-swatches"></div>
+          <label class="wd-picker" title="Eigene Farbe wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 3-3a2 2 0 0 1 3 3l-3 3M12 5l7 7M14 7 4 17l-1 4 4-1L17 10"/></svg><input name="color" type="color" value="#eb8043" aria-label="Eigene Akzentfarbe wählen"></label>
+        </div>
+      </fieldset>
+      <fieldset class="wd-font">
+        <legend>Stil</legend>
+        <div class="wd-looks">
+          <label><input type="radio" name="look" value="Editorial" checked><span><b aria-hidden="true">Aa</b>Editorial</span></label>
+          <label><input type="radio" name="look" value="Klar"><span><b aria-hidden="true">Aa</b>Klar</span></label>
+          <label><input type="radio" name="look" value="Markant"><span><b aria-hidden="true">Aa</b>Markant</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="wd-skills">
+        <legend>Deine Leistungen</legend>
+        <div class="wd-pills"></div>
+        <div class="wd-manual"><input type="text" aria-label="Eigene Leistung" autocomplete="off" name="extra" maxlength="40" placeholder="Eigene Leistung"><button type="button" data-add aria-label="Leistung hinzufügen">+</button></div>
+      </fieldset>
+      <p data-feedback role="status"></p>
+    </div>
+    <fieldset class="wd-goals">
+      <legend>Was soll deine Website können?</legend>
+      <div class="wd-packs">
+        <label><input type="radio" name="goal" value="onepager" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h7m-7 3h4"/></svg>Eine Seite</span></label>
+        <label><input type="radio" name="goal" value="business-website"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12q2 0 2 2v12M3 12h14"/></svg>Mehrere Seiten</span></label>
+        <label><input type="radio" name="goal" value="shop-experience"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Z M9 10V6a3 3 0 0 1 6 0v4"/></svg>Produkte zeigen</span></label>
+        <label><input type="radio" name="goal" value="p23"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3Z M8 10l3 2-3 2Z"/></svg>Seite + 4 Videos</span></label>
+      </div>
+    </fieldset>
+    </div>
+    <div class="wd-offer" id="mein-paket">
+      <div class="wd-copy" aria-live="polite" aria-atomic="true">
+        <p>Passendes Angebot</p><h3 data-package-title></h3>
+        <p data-description></p>
+        <a data-details target="_blank" rel="noopener" href="/webdesign/shop/onepager/">Paketdetails <span aria-hidden="true"><svg class="wd-uparrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+      </div>
+      <div class="wd-price">
+        <strong data-price>Preis auf Anfrage</strong>
+        <div data-discount hidden>
+          <div><del>990 €</del> <b>10 % Rabatt</b></div>
+          <label><input type="checkbox" name="reference"><span>Referenzpreis prüfen lassen<br><strong>621 €</strong> statt <del>690 €</del></span></label>
+          <p>Für die ersten drei Betriebe aus der Region, die ihre fertige Website als Beispiel zeigen lassen. Wir prüfen die Verfügbarkeit.</p>
+          <p>Endpreise gemäß § 19 UStG. Keine Umsatzsteuer.</p>
+        </div>
+      </div>
+      <div class="wd-ask">
+        <a data-inquire href="/anfrage/?paket=website&amp;design=onepager&amp;entwurf=1">Entwurf anfragen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <p>Erst im Formular abschicken. Ohne Konto und unverbindlich.</p>
+      </div>
+    </div>
+    <p class="wd-local">Dein Entwurf bleibt in diesem Tab. Beim Wechsel zur Anfrage wird er für bis zu zwei Stunden zur Übernahme bereitgehalten.</p>
+  </div>
+  <dialog class="wd-dialog" aria-label="Deine Website in der Großansicht">
+    <div class="wd-dialog-head">
+      <div><button type="button" data-view="laptop">Laptop</button><button type="button" data-view="phone">Handy</button></div>
+      <button type="button" data-close aria-label="Großansicht schließen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="wd-zoom-area"><div class="wd-zoom-frame"></div></div>
+    <p>Beispielansicht · Die Texte und Motive sind Vorschläge.</p>
+  </dialog>
+  <template class="wd-page">
+    <div class="wd-preview">
+      <div class="wd-status"><span>9:41</span><i></i><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M1 8V6m3 2V4m3 4V2m3 6V0m4 2q4-3 8 0m-7 2q3-2 6 0m-4 2q1-1 2 0m6-4h7v5h-7z"/></svg></div>
+      <div class="wd-site-nav">
+        <span class="wd-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1v30M1 16h30M5 5l22 22m0-22L5 27M2 10l28 12M10 2l12 28M22 2 10 30m20-20L2 22"/></svg><b data-brand></b></span>
+        <div class="wd-navtext"><span data-pages></span><span>Über uns</span><span>Kontakt <svg class="wd-uparrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+        <svg class="wd-hamb" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M8 16h13"/></svg>
+      </div>
+      <div class="wd-site-hero">
+        <div class="wd-site-copy">
+          <span data-sector></span>
+          <p><b data-first></b> <i data-second></i></p>
+          <span class="wd-demo-button"><span data-button></span> <b aria-hidden="true"><svg class="wd-uparrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></b></span>
+        </div>
+        <div class="wd-art"><div class="wd-image"></div><span class="wd-print" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20"/></svg></span></div>
+      </div>
+      <div class="wd-services"></div>
+    </div>
+  </template>
+</section>
+</main>
+<footer><span>© 2026 BlazeRidge</span>
+<a href="/">Startseite</a><a href="/webdesign/shop/">Pakete</a><a href="/design-test/">Design-Test</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB</a><a href="/widerrufsbelehrung.html">Widerrufsbelehrung</a><a href="/widerruf.html">Vertrag widerrufen</a>
+</footer>
+<script src="/js/auth-config.js"></script><script src="/js/auth.js"></script>
+<script defer src="/site-menu.js?v=20261223d"></script>
+</body></html>

@@ -126,7 +126,7 @@
     // as login or the newsletter. Let them load without an animation.
     const route = path(other);
     if (other.origin !== location.origin || (outgoing &&
-        !['/', '/shop.html', '/website-check', '/was-koennen-wir', '/design-test', '/anfrage', '/beispiele', '/webdesign'].includes(route) &&
+        !['/', '/shop.html', '/website-check', '/website-designer', '/was-koennen-wir', '/design-test', '/anfrage', '/beispiele', '/webdesign'].includes(route) &&
         !route.startsWith('/beispiele/') && !route.startsWith('/webdesign/'))) {
       transition.skipTransition();
       return;
