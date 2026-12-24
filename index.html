@@ -699,9 +699,7 @@
     .intro-picks .intro-offer small {font-size:11px}
     .intro-picks .intro-offer strong {font-size:16px}
   }
-  @media(max-width:760px) and (prefers-reduced-motion:no-preference) {
-    .with-portal .route-list a {translate:0 calc(32px * var(--swing,0));rotate:calc(-2deg * var(--swing,0));transform-origin:20% 50%}
-  }
+
   @media(min-width:761px) and (max-width:970px) and (orientation:portrait) {
     .br-sheet {align-items:center;padding-top:90px}
     .intro-picks {bottom:9svh}
@@ -763,6 +761,55 @@
     .more-home summary {font-size:15px}
   }
   @media(max-width:380px){.sample-links {flex-direction:column;align-items:flex-start}.contact-strip .btn {width:100%}}
+  /* The display and film share the same sticky travel on a phone. Keep the
+     anchor at the resting position of the offers, even on a direct visit. */
+  @media (max-width:970px), (max-height:545px) {
+    .with-portal {--travel:110svh}
+    .with-portal .intro {height:calc(100svh + var(--travel))}
+    .with-portal .br-zone {display:flow-root}
+    .with-portal .offer-track {position:relative;margin-top:calc(-1 * var(--travel))}
+    .with-portal .offer-track::after {content:"";display:block;height:var(--travel)}
+    .with-portal .br-sheet {position:sticky;top:0}
+    .with-portal .br-sheet.is-flying .deal-layout {pointer-events:inherit}
+    .with-portal .br-sheet.is-flying .route-list a {transform:none}
+    .br-sheet.is-flying :is(.route-wrap,.br-offer) {opacity:var(--read,0)}
+    .br-sheet.is-flying .route-wrap {transform:translateY(calc((1 - var(--read,0)) * 14px))}
+    .br-sheet.is-flying #br-heading {opacity:var(--title-in)}
+    .br-zone #br-heading {text-align:center}
+    #bolts {opacity:.55}
+    .istage .gflash {display:none}
+    .istage {background:#050505 url("media/laptop/f001.jpg") center/contain no-repeat}
+    .with-portal .istage::after {background:linear-gradient(#050505b3,transparent 16%,transparent 84%,#050505)}
+    .with-portal .i-start {pointer-events:none}
+    header.nav::before {background:linear-gradient(#050506 0%,#050506f5 68%,#05050600 100%)}
+    .with-portal .br-sheet.is-flying {will-change:auto}
+    .with-portal .istage.has-frame {background:#050505}
+    .with-portal .intro-picks {bottom:clamp(16px,8svh,85px)}
+  }
+  @media(max-width:970px) and (max-height:740px) {
+    .with-portal .intro-picks {bottom:max(7px,3svh)}
+    .i-start {top:max(72px,12svh)}
+    .i-start .scroll-hint2 i {display:none}
+    .i-start .scroll-hint2 {margin-top:8px}
+  }
+  @media(max-width:970px) and (max-height:610px) {
+    .i-start .eyebrow {display:none}
+    .intro .i-start .open {margin-top:0;font-size:clamp(22px,6svh,36px)}
+  }
+  @media(max-height:545px) and (orientation:landscape) {
+    .with-portal {--travel:125svh}
+    .intro .i-start .open em {display:inline}
+    .intro .scroll-hint2,.intro .eyebrow {display:none}
+    .intro .i-start {top:76px}
+    .with-portal .intro-picks {bottom:5px;display:flex;gap:8px;white-space:nowrap}
+    .with-portal .intro-picks .intro-offer {width:auto}
+    .istage .intro-picks .intro-offer {padding:4px 11px;gap:9px}
+    .intro .intro-picks .intro-offer strong {font-size:15px;white-space:nowrap}
+    .intro-offer b {width:31px;height:31px}
+  }
+  @media(max-height:545px) and (max-width:530px) and (orientation:landscape) {
+    .with-portal .quick-pages {display:none}
+  }
 </style>
 
 <link rel="stylesheet" href="/beispiele/motion.css?v=1">
@@ -808,6 +855,7 @@
   </section>
 
   <section id="angebote" class="br-zone" aria-labelledby="br-heading" tabindex="-1">
+    <div class="offer-track">
     <div class="br-sheet">
       <div class="scr" aria-hidden="true"><canvas id="scrfx" width="960" height="600"></canvas></div>
       <div class="deal-layout">
@@ -877,6 +925,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
   </section>
   <section id="beispiele" class="br-after examples" aria-labelledby="sample-title" tabindex="-1">
@@ -1093,6 +1142,7 @@
       document.querySelector('.scroll-hint2').hidden = true;
       return;
     }
+    const compact = matchMedia('(max-width:970px), (max-height:545px)');
     const OPEN = 25;                                   // frame 26 = lid fully open, screen square to camera
     const T_OPEN = 0.38, T_ON0 = 0.38, T_ON1 = 0.47;   // scroll windows (0..1 of the intro runway)
     const IW = 1600, IH = 900, SW = 1440, SH = 900;    // film frame size, virtual screen size
@@ -1111,14 +1161,23 @@
     // frames 1..26 only (the rest of the old film is no longer needed)
     const imgs = new Array(OPEN + 1);
     const src = (i) => 'media/laptop/f' + String(i + 1).padStart(3, '0') + '.jpg';
-    const order = [0, OPEN]; for (let step = 8; step >= 1; step >>= 1) for (let i = 0; i <= OPEN; i += step) if (!order.includes(i)) order.push(i);
+    const order = [0, OPEN, 10, 15, 20, 23]; for (let step = 8; step >= 1; step >>= 1) for (let i = 0; i <= OPEN; i += step) if (!order.includes(i)) order.push(i);
     let dirty = true;
-    order.forEach((i) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { dirty = true; }; im.src = src(i); imgs[i] = im; });
+    order.forEach(i => {
+      const im = new Image();
+      im.decoding = 'async';
+      if (i===0 || i===OPEN) im.fetchPriority='high';
+      im.onload = () => { dirty = true; request(); };
+      im.src = src(i); imgs[i] = im;
+    });
     const nearest = (i) => { for (let d = 0; d <= OPEN; d++) for (const j of [i - d, i + d]) { const im = imgs[j]; if (im && im.complete && im.naturalWidth) return im; } return null; };
 
     let W = 0, H = 0, dpr = 1;
     const size = () => {
-      W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+      const width=stage.clientWidth,height=stage.clientHeight,ratio=Math.min(devicePixelRatio || 1,2);
+      // A collapsing browser toolbar fires resize without changing the svh stage.
+      if (W===width && H===height && dpr===ratio) return;
+      W=width; H=height; dpr=ratio;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       bc.width = W; bc.height = H; dirty = true;
     };
@@ -1126,6 +1185,11 @@
 
     // Retain a little space below the keyboard for the skip link.
     function layout(k) {
+      if (compact.matches) {
+        const short = H<=545 && W>H;
+        const s=Math.min(W/IW*1.04,H/IH*(short ? .57 : .48));
+        return {s,ox:(W-IW*s)/2,oy:H*(short ? .532 : .50)-IH*s/2};
+      }
       const cover = Math.max(W / IW, H / IH);
       const fit = Math.min(W / IW * 1.024, H / IH * .735);
       const s = lerp(Math.min(cover, W / IW * 1.069), fit, sstep(0,1,k));
@@ -1176,11 +1240,13 @@
     function drawFilm(i, L) {
       const key = i + '|' + L.s.toFixed(4) + '|' + L.oy.toFixed(1) + '|' + W + 'x' + H;
       if (!dirty && key === lastKey) return;
-      const im = nearest(i); if (!im) return;
+      const im = nearest(i);
+      if (!im || (i===0 && im!==imgs[0] && !imgs[0].complete)) return;
       dirty = false; if (im === imgs[i]) lastKey = key;
       const cw = canvas.width, ch = canvas.height, s = L.s * dpr, x0 = L.ox * dpr, y0 = L.oy * dpr, w = IW * s, h = IH * s;
       ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(im, x0, y0, w, h);
+      stage.classList.add('has-frame');
       const fade = (gx0, gy0, gx1, gy1, rx, ry, rw, rh) => { const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, '#050505'); g.addColorStop(1, 'rgba(5,5,5,0)'); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
       const fh = h * 0.16, fw = w * 0.1;
       if (y0 > -2) fade(0, y0, 0, y0 + fh, 0, y0 - 1, cw, fh + 1);
@@ -1288,6 +1354,34 @@
     };
     const matrix = h => 'matrix3d(' + [h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,h[8]].join(',') + ')';
     const rect = (w,h) => [[0,0],[w,0],[w,h],[0,h]];
+    // Mobile: open a window out of the glass, keeping the laptop and all
+    // lettering at their true aspect ratios. No projection of the keyboard.
+    function unfold(L,zoom,light,titleY) {
+      const cx=L.ox+804*L.s, cy=L.oy+294*L.s;
+      const focus = 1+.47*zoom;
+      const pose='translate3d('+((1-focus)*cx)+'px,'+((1-focus)*cy)+'px,0) scale('+focus+')';
+      canvas.style.transform=bc.style.transform=pose;
+      canvas.style.opacity=String(1-sstep(.015,.32,zoom));
+      bc.style.opacity=String(.55*(1-sstep(.015,.39,zoom)));
+      const scale=lerp(Math.min(.865,1311*L.s/W),1,zoom);
+      const left=(W*(1-scale))*.5;
+      const top=(cy-scale*(titleY+label.offsetHeight/2))*(1-zoom);
+      // Clip the actual offers, then release the clip onto the native document.
+      const bounds=rect(W,H);
+      const points=SCREEN.map(([x,y],i)=>{
+        const u=lerp(cx+(x-804)*L.s*focus,bounds[i][0],zoom);
+        const v=lerp(cy+(y-294)*L.s*focus,bounds[i][1],zoom);
+        return (u-left)/scale+'px '+(v-top)/scale+'px';
+      });
+      sheet.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+scale+')';
+      sheet.style.clipPath='polygon('+points.join(',')+')';
+      sheet.style.opacity=sstep(0,.66,light);
+      sheet.style.setProperty('--title-in',sstep(.62,1,light));
+      sheet.style.setProperty('--read',sstep(.16,.68,zoom));
+      sheet.style.setProperty('--glass',(.16*Math.sin(Math.PI*zoom)).toFixed(3));
+      sheet.style.setProperty('--shine',(1-zoom)*100+'%');
+      Hinv=null;
+    }
     function display(L, zoom, light, origin, sheetHeight, titleY) {
       // The glass, keyboard and bezel move as one perspective plane.
       const source = SCREEN.map(([x, y]) => [L.ox + x * L.s, L.oy + y * L.s]);
@@ -1303,12 +1397,9 @@
       } else {
         canvas.style.transform = bc.style.transform = '';
       }
-      // A phone starts with a close-up of the headline. Reveal the rest of the
-      // same responsive layout as the display straightens, without reflow.
-      const portrait = W <= 760;
-      const start = portrait ? W * .53 : Math.min(sheetHeight, Math.max(W * .64, .82 * H));
-      const top = Math.max(0, titleY - (portrait ? 16 : .18 * start)) * (1 - zoom);
-      const span = lerp(start, H, portrait ? zoom * (.54 + .46 * zoom) : zoom);
+      const start = Math.min(sheetHeight, Math.max(W * .64, .82 * H));
+      const top = Math.max(0, titleY - .18 * start) * (1 - zoom);
+      const span = lerp(start, H, zoom);
       const mask = (1 - light) * span * .49;
       const page = screen.map(([x,y]) => [x,y-origin]);
       sheet.style.transform = matrix(homography(page, W, span)) + ' translateY(' + (-top) + 'px)';
@@ -1322,35 +1413,43 @@
       });
       Hinv = inv3(homography(screen, SW, SH));
     }
-    function render() {
+    let lastFx=0;
+    function render(now) {
       raf = 0;
-      if (motionPref.matches || document.hidden) return;
+      if (motionPref.matches || document.hidden || !W || !H) return;
       const r = section.getBoundingClientRect(), origin = zone.getBoundingClientRect().top;
       const runway = origin - r.top, p = clamp(-r.top / Math.max(1,runway));
       if (origin + H <= 0 && lastP === 1) return;
       const sheetHeight = sheet.offsetHeight, titleY = label.offsetTop;
-      const light = sstep(T_ON0, T_ON1, p), k = clamp(p / T_OPEN);
+      const mobile = compact.matches;
+      // The first ten frames are almost still. Give most of the gesture to
+      // the hinge movement instead of holding a closed lid under the finger.
+      const k = mobile ? (p<.085 ? .36*p/.085 : .36+.64*clamp((p-.085)/.345)) : clamp(p/T_OPEN);
+      const light = mobile ? sstep(.44,.55,p) : sstep(T_ON0,T_ON1,p);
       const zoom = sstep(.56, 1, p);
       const shown = light > 0, through = p >= .9998 || origin <= .5;
       const live = light > .88;
       const flying = shown && !through;
-      const available = through || light > .88;
-      const routeTop = W <= 760 ? routes.map(card=>card.offsetTop) : [];
+      const available = through || (mobile ? zoom>.47 : light>.88);
       const L = layout(k);
       if (p !== lastP || dirty) {
         stage.classList.toggle('on',live);
-        stage.classList.toggle('is-through', zoom >= .35);
+        const faded = mobile ? sstep(.56,.68,p) : sstep(.04,.35,zoom);
+        stage.classList.toggle('is-through', faded>=1);
+        jump.inert=faded>.65;
         stage.style.visibility = through ? 'hidden' : '';
         sheet.classList.toggle('is-flying',flying);
         sheet.classList.toggle('is-open',through);
         sheet.classList.toggle('can-choose',available);
         sheet.inert = !available;
         sheet.style.setProperty('--horizon',(1 - zoom * .38).toFixed(3));
-        jump.style.opacity = 1 - sstep(.04,.35,zoom);
+        jump.style.opacity = 1 - faded;
         const a = 1 - sstep(.02,.17,p);
         iStart.style.opacity = a;
         iStart.style.transform = 'translateY(' + (-(1 - a) * 30) + 'px)';
-        if (flying) display(L,zoom,light,origin,sheetHeight,titleY);
+        canvas.style.opacity=bc.style.opacity='';
+        if (flying && mobile) unfold(L,zoom,light,titleY);
+        else if (flying) display(L,zoom,light,origin,sheetHeight,titleY);
         else {
           sheet.style.transform = sheet.style.clipPath = sheet.style.opacity = '';
           canvas.style.transform = bc.style.transform = '';
@@ -1358,17 +1457,12 @@
         }
         lastP = p;
       }
-      if (W <= 760 && shown) {
-        routes.forEach((card,i) => {
-          const rest = 1 - sstep(0,.29,1 - (routeTop[i] + Math.min(origin,0)) / H);
-          if (card._swing !== rest) {
-            card.style.setProperty('--swing',rest.toFixed(3));
-            card._swing = rest;
-          }
-        });
-      }
       if (!through) drawFilm(Math.round(k * OPEN), L);
+      if (through) dirty=false;
       if (through && origin + H <= 0) return;
+      // The film follows every scroll event. Limit decorative layers only.
+      if (mobile && now-lastFx<31) {request();return}
+      lastFx=now;
       if (shown) {
         sm.x = lerp(sm.x,ptr.x,.12); sm.y = lerp(sm.y,ptr.y,.12);
         if (!ptr.inside) {
@@ -1378,13 +1472,16 @@
         drawScreen(sm.x,sm.y,false);
       }
       if (!through) {
-        if (light > .5 && !burst) { burst = true; for (let n=0; n<4; n++) spawn(L,1.3); }
+        if (!mobile && light > .5 && !burst) { burst = true; for (let n=0; n<4; n++) spawn(L,1.3); }
         if (light < .1) burst = false;
-        if (Math.random() < (.015 + k * .025 + light * .065) * (1-zoom)) spawn(L,.7+Math.random()*.6);
+        if (mobile) {
+          if (k>.93 && zoom<.1 && bolts.length<2 && Math.random()<.033) spawn(L,.57);
+        } else if (Math.random() < (.015 + k * .025 + light * .065) * (1-zoom)) spawn(L,.7+Math.random()*.6);
         if (live && ptr.inside && ptr.moved>.6 && performance.now()-lastSpawnFromScreen>260) {
           lastSpawnFromScreen = performance.now(); ptr.moved = 0;
           const c=SCREEN[Math.floor(Math.random()*4)];spawn(L,.7,[L.ox+c[0]*L.s,L.oy+c[1]*L.s]);
         }
+        if (mobile && k<=.90) bolts.length=0;
         drawBolts(L,k);
         gflash.style.opacity = (parseFloat(gflash.style.opacity || 0) * .86).toFixed(3);
       }
@@ -1403,7 +1500,11 @@
       lastP = -1;
       section.parentElement.classList.toggle('with-portal', !motionPref.matches);
       if (motionPref.matches) {
-        sheet.inert=false;
+        sheet.inert=jump.inert=false;
+        stage.classList.remove('has-frame');
+        canvas.style.transform=bc.style.transform=canvas.style.opacity=bc.style.opacity='';
+        sheet.classList.remove('can-choose','is-open');
+        sheet.style.removeProperty('--glass');
         sheet.classList.remove('is-flying');
         sheet.style.transform=sheet.style.clipPath=sheet.style.opacity='';
         stage.classList.remove('on','is-through');
@@ -1415,13 +1516,15 @@
       }
       canvas.hidden=bc.hidden=false;
       stage.style.background='';
-      size(); request();
+      size(); dirty=true;request();
     }
     addEventListener('scroll',request,{passive:true});
     addEventListener('pageshow',request);
     document.addEventListener('visibilitychange',request);
     addEventListener('resize',()=>{size();lastP=-1;request()},{passive:true});
-    new ResizeObserver(()=>{lastP=-1;request()}).observe(sheet);
+    const sizes=new ResizeObserver(()=>{size();lastP=-1;request()});
+    sizes.observe(stage); sizes.observe(sheet); sizes.observe(label);
+    compact.addEventListener('change',()=>{lastP=-1;size();request()});
     motionPref.addEventListener('change',configure);
     configure();
   })();
