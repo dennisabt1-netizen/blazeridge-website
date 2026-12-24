@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BlazeRidge – Websites und Kurzvideos für regionale Betriebe</title>
-<meta name="description" content="Eine Website und vier kurze Erklärvideos für deinen Betrieb in 14 Tagen ab vereinbartem Start. Vergleiche unsere Angebote und schau dir ein Beispiel an.">
+<meta name="description" content="Vergleiche Onepager, Business-Website, Shop und das Kombipaket mit vier Erklärvideos. Gestalte deine Website und frage dein Angebot unverbindlich an.">
 <link rel="canonical" href="https://blazeridge.de/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="media/fonts/fonts.css" rel="stylesheet">
@@ -285,7 +285,14 @@
   /* Direkte Wege zu den Angeboten und zur Anmeldung */
   .nav::before { content:""; position:absolute; z-index:-1; pointer-events:none; inset:-22px calc(-1 * var(--pad)) -22px; background:linear-gradient(#050506e8, #050506bf 60%,transparent); }
   header.nav > .btn.subscribe-jump { display:inline-flex; width:auto; gap:9px; font-size:14px; padding:0 16px; }
-  header.nav > .pill a[data-offers] { color:#ffab7b; font-weight:700; }
+  body:has(#designer:target) header.nav > .pill a[data-offers],
+  header.nav > .pill a[data-offers] { color:#1b0900; background:#ff7c37; font-weight:700; }
+  header.nav > .pill a[data-offers]:hover { background:#ff985e; }
+  @media(max-width:600px) {
+    header.nav:has(.menu-btn) > .pill { padding:0; border:0; margin-left:auto; }
+    header.nav:has(.menu-btn) > .pill a[data-offers] { display:grid;place-items:center;min-height:44px;padding-inline:16px;font-size:14px; }
+    header.nav:has(.menu-btn) > .btn.subscribe-jump { display:none; }
+  }
   .nav .btn.subscribe-jump:hover svg { transform:none; }
   .intro .open { font-size:clamp(42px,5.75vw,94px); line-height:1.04; letter-spacing:-.02em; }
   .intro .open em { display:inline-block; font-size:1.14em; }
@@ -460,11 +467,27 @@
     transform-origin:50% 100%;
   }
   .deal-layout,.br-after {width:min(100%,1180px);margin-inline:auto}
-  .deal-layout {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(36px,7vw,114px)}
+  /* Die Übersicht öffnet vor der Paketauswahl. Alle vier Angebote bleiben direkt verlinkt. */
+  .deal-layout {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:clamp(24px,4svh,48px) clamp(36px,5vw,82px)}
+  .br-zone #br-heading {grid-column:1/-1;line-height:1.12;letter-spacing:-.02em;margin:0;font-size:clamp(54px,min(6vw,9.5svh),88px)}
+  #br-heading em {display:inline;letter-spacing:-.025em;font-size:1.08em}
+  .deal-layout .br-offer {
+    padding:clamp(20px,2.1vw,34px);border:1px solid #6ee6ac47;border-radius:20px;
+    background:linear-gradient(130deg,#133026ab,transparent 90%),#0c1011ed;
+    box-shadow:0 12px 50px #0002;
+  }
+  .br-offer h3 {margin-top:7px;font:800 clamp(27px,2.52vw,38px)/1.18 Saira,Inter,sans-serif;letter-spacing:-.035em}
+  .br-offer h3 a {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .br-offer h3 svg {width:23px;height:23px;flex-shrink:0;color:#90ffaf}
+  .br-offer h3 a:hover {color:#90ffaf}
+  .br-offer .br-summary {font-size:clamp(15px,1.14vw,17px);margin-top:10px}
+  .br-zone .deal-layout .br-single {flex-direction:row;align-items:center}
+  .deal-layout .br-action {gap:6px 18px;justify-content:flex-start}
+  .deal-layout .br-action .btn {padding-inline:16px;font-size:14px}
+  .deal-layout .br-details {font-size:14px}
+  .br-offer .br-window {color:#d8dcdb}
   .br-offer .kicker {display:flex;align-items:center;gap:11px;color:#90ffaf;font-size:clamp(11px,.94vw,14px);letter-spacing:.155em}
   .br-offer .kicker i {display:block;width:8px;height:8px;border-radius:50%;background:#39ff7a;box-shadow:0 0 16px #39ff7a}
-  .br-zone #br-heading {font-size:clamp(58px,min(7.5vw,11.5svh),110px);margin:18px 0 0;letter-spacing:-.014em;line-height:1.04}
-  #br-heading em {letter-spacing:-.036em;font-size:1.04em}
   .br-summary {font-size:clamp(16px,1.26vw,19px);max-width:49ch;margin-top:16px;line-height:1.53}
   .br-window {color:#bfb9c2;font-size:13px;margin-top:7px}
   .deal-band {position:relative;display:flex;gap:clamp(20px,3vw,48px);border-top:1px solid #ffffff36;margin-top:24px;padding-top:20px}
@@ -513,7 +536,7 @@
   .studio-sample p:not(.kicker) {margin:20px 0 24px;color:#ddd6df;max-width:48ch;font-size:clamp(16px,1.35vw,19px)}
   @media (min-width:901px) and (max-height:800px) {
     .br-sheet {padding-top:91px;padding-bottom:32px}
-    .br-zone #br-heading {font-size:clamp(55px,9.85svh,78px);margin-top:12px}
+    .br-zone #br-heading {font-size:clamp(52px,9svh,72px)}
     .br-summary {font-size:16px;margin-top:12px}
     .br-action {margin-top:15px}
     .deal-band {padding-top:14px;margin-top:19px}
@@ -521,7 +544,7 @@
   }
   @media (min-width:761px) and (max-width:1050px) {
     .br-sheet {padding-inline:3.75vw}
-    .deal-layout {gap:28px;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+    .deal-layout {gap:24px;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
     .br-action {gap:5px 16px;justify-content:flex-start}
     .br-action .btn {padding-inline:15px;font-size:14px}
     .br-details {font-size:14px}
@@ -533,9 +556,17 @@
   }
   @media(max-width:760px) {
     .with-portal .intro {height:280svh}
-    .deal-layout {grid-template-columns:100%;gap:30px}
+    .deal-layout {grid-template-columns:100%;gap:18px}
+    .deal-layout .br-offer {padding:17px;border-radius:16px}
+    .br-offer h3 {font-size:clamp(22px,6.2vw,29px);margin-top:4px}
+    .br-offer .br-summary {font-size:14px;margin-top:8px}
+    .deal-layout .route-wrap .br-single {padding:4px 0 0;gap:1px 8px}
+    .deal-layout .route-wrap .br-single a {font-size:13px;gap:5px}
+    .deal-layout .br-action {gap:4px 13px}
+    .br-zone .deal-layout .br-action .btn {padding-inline:12px;font-size:13px}
+    .deal-layout .br-details {font-size:13px}
     .br-sheet {padding-top:max(90px,10svh);padding-bottom:30px;align-items:start}
-    .br-zone #br-heading {font-size:clamp(40px,11.44vw,72px);line-height:1.03;margin-top:13px}
+    .br-zone #br-heading {font-size:clamp(40px,11.44vw,72px);line-height:1.12;margin-top:0}
     .br-zone #br-heading em {display:inline;white-space:nowrap}
     .br-summary {font-size:15px;line-height:1.43;margin-top:13px}
     .br-window,.deal-fine {font-size:12px;line-height:1.46}
@@ -617,6 +648,35 @@
   }
   @media(max-width:379px) {
     .br-zone #br-heading {font-size:11.44vw}
+    .br-zone .deal-layout {gap:13px}
+    .deal-layout .br-offer {padding:13px}
+    .deal-layout .route-wrap .br-single a {font-size:12px}
+    .deal-layout .deal-band {gap:16px}
+    .deal-layout .deal-band strong {font-size:29px}
+    .deal-layout .br-offer h3 {font-size:21px}
+    .deal-layout .br-offer h3 svg {width:19px;height:19px}
+    .deal-layout .route-wrap .br-single a {gap:4px}
+    .deal-layout .route-wrap .br-single a svg {width:15px}
+  }
+  @media(max-width:355px) {
+    .deal-layout .route-wrap .br-single svg, .deal-layout .route-wrap .br-single a span {display:none}
+    .deal-layout .route-list a {padding-block:7px;gap:7px}
+    .deal-layout .route-list small {font-size:12px}
+    .br-zone .deal-layout .deal-band {gap:10px}
+    .br-zone .deal-band :is(.br-price,.br-rate) {column-gap:4px}
+    .br-zone .deal-band strong {font-size:26px}
+    .intro .open em {display:block}
+    .intro .intro-picks .intro-offer {padding:7px 12px;gap:12px}
+    .intro .intro-picks .intro-offer strong {font-size:17px}
+  }
+  @media(max-width:760px) and (max-height:700px) {
+    .deal-layout .route-title {margin-bottom:6px}
+    .br-zone .deal-layout {gap:12px}
+    .deal-layout .route-list {gap:7px}
+  }
+  @media(max-width:600px) {
+    header.nav:not(:has(.menu-btn)) > .btn.subscribe-jump {display:none}
+    header.nav:not(:has(.menu-btn)) > .brand:first-child {margin-left:0}
     .quick-pages a {font-size:14px;padding-inline:5px}
     .intro-picks .intro-offer strong {font-size:18px}
     .intro-picks .intro-offer small {font-size:12px}
@@ -676,7 +736,7 @@
     <a href="#videos">Videos</a>
     <a href="login.html" data-auth-nav>Login</a>
   </nav>
-  <a class="btn btn-primary subscribe-jump" href="#newsletter" aria-label="Newsletter abonnieren">
+  <a class="btn btn-ghost subscribe-jump" href="#newsletter" aria-label="Newsletter abonnieren">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
     <span>Newsletter</span>
   </a>
@@ -688,7 +748,7 @@
       <canvas id="lap" aria-hidden="true"></canvas>
       <div class="intro-picks">
         <a class="intro-offer" href="#angebote">
-          <span><small>891&nbsp;€ statt <del>990&nbsp;€</del> · 10 % Rabatt</small><strong>Angebote ansehen</strong></span>
+          <strong>Alle Angebote ansehen</strong>
           <b aria-hidden="true">↓</b>
         </a>
         <nav class="quick-pages" aria-label="Direkt zum Webdesign">
@@ -699,7 +759,7 @@
       </div>
       <div class="i-start" id="iStart">
         <span class="eyebrow"><span class="dot"></span>Für Betriebe aus der Region</span>
-        <h1 class="open">Eine Website. <em>Vier Videos.</em></h1>
+        <h1 class="open">Websites <em>&amp; Kurzvideos.</em></h1>
         <div class="scroll-hint2" aria-hidden="true">Scrollen und Angebote entdecken<i></i></div>
       </div>
       <canvas id="bolts" aria-hidden="true"></canvas>
@@ -711,25 +771,10 @@
     <div class="br-sheet">
       <div class="scr" aria-hidden="true"><canvas id="scrfx" width="960" height="600"></canvas></div>
       <div class="deal-layout">
-        <div class="br-offer">
-          <p class="kicker"><i aria-hidden="true"></i> Onepager + 4 Kurzvideos</p>
-          <h2 id="br-heading">Sichtbar in <em>14 Tagen.</em></h2>
-          <p class="br-summary">Eine Seite für dein Angebot, deine Öffnungszeiten und den direkten Kontakt. Vier Videos beantworten die häufigsten Fragen deiner Kunden.</p>
-          <p class="br-window">Die 14 Tage zählen ab dem vereinbarten Starttermin.</p>
-          <div class="deal-band">
-            <div class="br-price"><small>Festpreis</small><strong>891&nbsp;€</strong> <del>990&nbsp;€</del></div>
-            <div class="br-rate"><small>Referenzpreis</small><strong>621&nbsp;€</strong> <del>690&nbsp;€</del></div>
-            <span class="deal-save">10 % Rabatt</span>
-          </div>
-          <p class="deal-fine">Der Referenzpreis gilt für die ersten drei Betriebe aus der Region, die ihre fertige Website als Beispiel zeigen lassen.</p>
-          <div class="br-action">
-            <a class="btn btn-primary" href="anfrage/?paket=p23">Unverbindlich anfragen <span aria-hidden="true">→</span></a>
-            <a class="br-details" href="shop.html#sichtbar-in-14-tagen">Paket im Detail</a>
-          </div>
-        </div>
+        <h2 id="br-heading">Unsere <em>Angebote.</em></h2>
         <div class="route-wrap">
           <div class="route-title">
-            <h3>Nur eine Website?</h3>
+            <h3>Websites</h3>
             <span>Preise auf Anfrage</span>
           </div>
           <nav class="route-list" aria-label="Webdesign ohne Videopaket">
@@ -743,7 +788,7 @@
                   <path d="m7 33 11-11 7 7 4-4 9 10M6 43h32M6 48h20"/><path d="M6 55h12" stroke-width="3"/>
                 </g>
               </svg>
-              <span><strong>Onepager</strong><small>Alles Wichtige auf einer Seite.</small></span>
+              <span><strong>Onepager</strong><small>Dein Betrieb auf einer Seite.</small></span>
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
             </a>
             <a href="webdesign/shop/business-website/">
@@ -756,7 +801,7 @@
                   <path d="M9 22h6v15H9z" fill="currentColor" fill-opacity=".35" stroke="none"/>
                 </g>
               </svg>
-              <span><strong>Business-Website</strong><small>Eigene Seiten für Leistungen und Referenzen.</small></span>
+              <span><strong>Business-Website</strong><small>Mehrseitiger Firmenauftritt.</small></span>
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
             </a>
             <a href="webdesign/shop/shop-experience/">
@@ -769,11 +814,27 @@
                   <path d="m58 40-9 17 7-2-2 12 11-19-7 2Z" fill="currentColor" stroke="none"/>
                 </g>
               </svg>
-              <span><strong>Shop &amp; Experience</strong><small>Produkte zeigen und vergleichen.</small></span>
+              <span><strong>Shop &amp; Experience</strong><small>Produkte im Vergleich.</small></span>
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
             </a>
           </nav>
-          <div class="br-single wd-hop"><a class="wd-goto" href="#designer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 12-12 5 5L9 20l-6 1 1-6Zm9-9 5 5M3 21l5-5"/></svg>Website gestalten</a><a href="webdesign/shop/">Alle drei Pakete vergleichen <span aria-hidden="true">→</span></a></div>
+          <div class="br-single wd-hop"><a class="wd-goto" href="#designer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 12-12 5 5L9 20l-6 1 1-6Zm9-9 5 5M3 21l5-5"/></svg>Selbst gestalten</a><a href="webdesign/shop/" aria-label="Die drei Website-Pakete vergleichen">Pakete vergleichen <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="br-offer" aria-labelledby="combo-title" role="group">
+          <p class="kicker"><i aria-hidden="true"></i> Kombipaket</p>
+          <h3 id="combo-title"><a href="shop.html#sichtbar-in-14-tagen">Website + 4 Videos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></h3>
+          <p class="br-summary">Ein Onepager und vier Erklärvideos für deine Kunden.</p>
+          <p class="br-window">Sichtbar in 14 Tagen ab vereinbartem Start.</p>
+          <div class="deal-band">
+            <div class="br-price"><small>Festpreis</small><strong>891&nbsp;€</strong> <del>990&nbsp;€</del></div>
+            <div class="br-rate"><small>Referenzpreis</small><strong>621&nbsp;€</strong> <del>690&nbsp;€</del></div>
+            <span class="deal-save">10 % Rabatt</span>
+          </div>
+          <p class="deal-fine">Der Referenzpreis gilt für die ersten drei Betriebe aus der Region, die ihre fertige Website als Beispiel zeigen lassen.</p>
+          <div class="br-action">
+            <a class="btn btn-primary" href="anfrage/?paket=p23">Kombipaket anfragen <span aria-hidden="true">→</span></a>
+            <a class="br-details" href="shop.html#sichtbar-in-14-tagen">Paket im Detail</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1256,7 +1317,7 @@
     // normal page scroll exactly when the display reaches all four edges.
     const zone = document.getElementById('angebote'), sheet = zone.querySelector('.br-sheet');
     const routes = [...sheet.querySelectorAll('.route-list a')];
-    const label = sheet.querySelector('.kicker'), jump = stage.querySelector('.intro-picks');
+    const label = sheet.querySelector('#br-heading'), jump = stage.querySelector('.intro-picks');
     const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
     let burst = false, lastSpawnFromScreen = 0, lastP = -1, raf = 0;
     const project = (m, x, y) => {
@@ -1432,7 +1493,7 @@
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
 <script src="site-bolts.js?v=20261129" defer></script>
-<script src="site-menu.js?v=20261223d" defer></script>
+<script src="site-menu.js?v=20261224a" defer></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get('quelle');

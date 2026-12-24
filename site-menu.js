@@ -28,7 +28,7 @@
 
   var ITEMS = [
     { label: "Start", href: "./" },
-    { label: "Angebote", href: "shop.html" },
+    { label: "Angebote", href: "./#angebote" },
     { label: "Website-Designer", href: "website-designer/", tag: "Neu" },
     { label: "Website-Check", href: "website-check/" },
     { label: "Beispiele", href: "beispiele/" },
@@ -296,6 +296,8 @@
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var u = new URL(a.href);
       if (a.target !== "_blank" && pageKey(u) === pageKey(location)) {
+        // Erst den Scrollbereich und Fokus freigeben, dann zum Abschnitt springen.
+        if (u.hash) close(true);
         if (!u.hash) {
           // Die Seite ist schon offen: nicht neu laden, nur nach oben.
           e.preventDefault();
