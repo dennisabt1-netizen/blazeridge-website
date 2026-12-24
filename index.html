@@ -7,6 +7,7 @@
 <meta name="description" content="Vergleiche Onepager, Business-Website, Shop und das Kombipaket mit vier Erklärvideos. Gestalte deine Website und frage dein Angebot unverbindlich an.">
 <link rel="canonical" href="https://blazeridge.de/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060A'/%3E%3Cpath d='M18 46 32 14l14 32' stroke='%23FF6A1A' stroke-width='7' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" media="(max-width:970px), (max-height:545px)" href="media/laptop/f026.jpg">
 <link href="media/fonts/fonts.css" rel="stylesheet">
 <link href="site-bg.css" rel="stylesheet">
 <link href="site-menu.css?v=20261223" rel="stylesheet">
@@ -761,6 +762,7 @@
     .more-home summary {font-size:15px}
   }
   @media(max-width:380px){.sample-links {flex-direction:column;align-items:flex-start}.contact-strip .btn {width:100%}}
+  .hinge-scene {display:none}
   /* The display and film share the same sticky travel on a phone. Keep the
      anchor at the resting position of the offers, even on a direct visit. */
   @media (max-width:970px), (max-height:545px) {
@@ -776,14 +778,40 @@
     .br-sheet.is-flying .route-wrap {transform:translateY(calc((1 - var(--read,0)) * 14px))}
     .br-sheet.is-flying #br-heading {opacity:var(--title-in)}
     .br-zone #br-heading {text-align:center}
-    #bolts {opacity:.55}
+    .with-portal :is(#bolts,#lap,#scrfx) {display:none}
+    .with-portal .hinge-scene {display:block;position:absolute;pointer-events:none;isolation:isolate;
+      transform-origin:50.25% 32.67%;width:min(104%,85.333svh);aspect-ratio:16/9;
+      left:50%;top:50%;translate:-50% -50%;
+      -webkit-mask-image:linear-gradient(transparent,#000 6%,#000 89%,transparent);
+      mask-image:linear-gradient(transparent,#000 6%,#000 89%,transparent)}
+    .hinge-scene>div {position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+    .hinge-scene .sky {background-image:url("media/laptop/f001.jpg");background-size:100% 150%;
+      clip-path:inset(0 0 42%);opacity:.83}
+    .hinge-scene .deck,.hinge-scene .glass {background-image:url("media/laptop/f026.jpg")}
+    .hinge-scene .deck {clip-path:inset(56.3% 0 0)}
+    .hinge-scene .shadow {inset:56% 6.5% 13%;background:linear-gradient(#060407,#10050194);
+      clip-path:polygon(11% 0,89% 0,100% 100%,0 100%)}
+    .hinge-scene .glass {transform-origin:50% 56.6%;transform:scaleY(0);
+      clip-path:polygon(8% 10%,8.6% 6%,9.6% 5.6%,37% 5.6%,39% 5%,61% 5%,63% 5.6%,91% 5.6%,92.6% 7%,92.5% 10%,83.4% 56.6%,15.7% 56.6%)}
+    .hinge-scene .shell {background-image:url("media/laptop/f001.jpg");transform-origin:50% 40.55%;
+      transform:translate3d(0,16%,0) scale(1.05,1.12);
+      clip-path:polygon(16.2% 41%,18% 40.35%,82% 40.35%,83% 41%,91.6% 66%,91.5% 67.7%,90% 68.2%,10% 68.2%,8.4% 67.7%,8.4% 66%)}
+    .hinge-scene .rim {inset:56.2% 7% auto;height:1.55%;transform:scaleX(0);border-radius:100%;
+      background:linear-gradient(90deg,#ff7438,#fff4d3,#ffbc7a,#fff4d3,#ff7438)}
+    .with-portal .br-sheet.is-flying::before {content:none}
+    .with-portal .scr {background:radial-gradient(ellipse at 70% 22%,#39ff7a28,transparent 58%),
+      radial-gradient(ellipse at 43% 96%,#ff6a1a45,transparent 48%),#05040a}
+    .with-portal .scr::before {content:"";position:absolute;inset:82% 0 0;
+      background:linear-gradient(#50f39632 1px,transparent 1px) 0 0/100% 22px,
+      repeating-conic-gradient(from 100deg at 50% 0,#62e99636 0 .23deg,transparent .3deg 10deg)}
+    .with-portal .istage .intro-offer,header.nav .pill {backdrop-filter:none;-webkit-backdrop-filter:none}
+    .with-portal .hinge-scene :is(.shell,.glass) {will-change:transform}
     .istage .gflash {display:none}
-    .istage {background:#050505 url("media/laptop/f001.jpg") center/contain no-repeat}
+    .with-portal .istage {background:#050505}
     .with-portal .istage::after {background:linear-gradient(#050505b3,transparent 16%,transparent 84%,#050505)}
     .with-portal .i-start {pointer-events:none}
     header.nav::before {background:linear-gradient(#050506 0%,#050506f5 68%,#05050600 100%)}
     .with-portal .br-sheet.is-flying {will-change:auto}
-    .with-portal .istage.has-frame {background:#050505}
     .with-portal .intro-picks {bottom:clamp(16px,8svh,85px)}
   }
   @media(max-width:970px) and (max-height:740px) {
@@ -798,6 +826,7 @@
   }
   @media(max-height:545px) and (orientation:landscape) {
     .with-portal {--travel:125svh}
+    .with-portal .hinge-scene {width:min(104%,101.333svh);top:53.2%}
     .intro .i-start .open em {display:inline}
     .intro .scroll-hint2,.intro .eyebrow {display:none}
     .intro .i-start {top:76px}
@@ -833,6 +862,10 @@
 <main id="top">
   <section class="intro" aria-label="Einstieg">
     <div class="istage">
+      <div class="hinge-scene" aria-hidden="true">
+        <div class="sky"></div><div class="deck"></div><div class="shadow"></div>
+        <div class="glass"></div><div class="shell"></div><div class="rim"></div>
+      </div>
       <canvas id="lap" aria-hidden="true"></canvas>
       <div class="intro-picks">
         <a class="intro-offer" href="#angebote">
@@ -1163,13 +1196,16 @@
     const src = (i) => 'media/laptop/f' + String(i + 1).padStart(3, '0') + '.jpg';
     const order = [0, OPEN, 10, 15, 20, 23]; for (let step = 8; step >= 1; step >>= 1) for (let i = 0; i <= OPEN; i += step) if (!order.includes(i)) order.push(i);
     let dirty = true;
-    order.forEach(i => {
+    function loadFilm() {
+      if (imgs[0]) return;
+      order.forEach(i => {
       const im = new Image();
       im.decoding = 'async';
       if (i===0 || i===OPEN) im.fetchPriority='high';
-      im.onload = () => { dirty = true; request(); };
+      im.onload = () => { if (!compact.matches) {dirty = true; request();} };
       im.src = src(i); imgs[i] = im;
-    });
+      });
+    }
     const nearest = (i) => { for (let d = 0; d <= OPEN; d++) for (const j of [i - d, i + d]) { const im = imgs[j]; if (im && im.complete && im.naturalWidth) return im; } return null; };
 
     let W = 0, H = 0, dpr = 1;
@@ -1178,6 +1214,10 @@
       // A collapsing browser toolbar fires resize without changing the svh stage.
       if (W===width && H===height && dpr===ratio) return;
       W=width; H=height; dpr=ratio;
+      if (compact.matches) {
+        canvas.width=canvas.height=bc.width=bc.height=1;
+        return;
+      }
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       bc.width = W; bc.height = H; dirty = true;
     };
@@ -1246,7 +1286,6 @@
       const cw = canvas.width, ch = canvas.height, s = L.s * dpr, x0 = L.ox * dpr, y0 = L.oy * dpr, w = IW * s, h = IH * s;
       ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(im, x0, y0, w, h);
-      stage.classList.add('has-frame');
       const fade = (gx0, gy0, gx1, gy1, rx, ry, rw, rh) => { const g = ctx.createLinearGradient(gx0, gy0, gx1, gy1); g.addColorStop(0, '#050505'); g.addColorStop(1, 'rgba(5,5,5,0)'); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); };
       const fh = h * 0.16, fw = w * 0.1;
       if (y0 > -2) fade(0, y0, 0, y0 + fh, 0, y0 - 1, cw, fh + 1);
@@ -1354,18 +1393,33 @@
     };
     const matrix = h => 'matrix3d(' + [h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,h[8]].join(',') + ')';
     const rect = (w,h) => [[0,0],[w,0],[w,h],[0,h]];
-    // Mobile: open a window out of the glass, keeping the laptop and all
-    // lettering at their true aspect ratios. No projection of the keyboard.
-    function unfold(L,zoom,light,titleY) {
+    // Two photographed surfaces pivot around a common hinge. Fold the
+    // projections through edge-on, with a reflection on the exposed rim.
+    const rig=stage.querySelector('.hinge-scene');
+    const [shade,glass,shell,rim]=['shadow','glass','shell','rim'].map(c=>rig.querySelector('.'+c));
+    let mobileMetrics=null, angleTime=0, lastStamp=0;
+    function measureMobile() {
+      const r=section.getBoundingClientRect();
+      mobileMetrics={top:r.top+scrollY,travel:Math.max(1,zone.getBoundingClientRect().top-r.top),
+        center:label.offsetTop+label.offsetHeight/2, L:layout(0)};
+    }
+    function hinge(k) {
+      const angle=(k-.355)*Math.PI*.61;
+      const back=clamp(-Math.sin(angle)/.6295),front=clamp(Math.sin(angle)/.9445);
+      shell.style.transform='translate3d(0,16%,0) scale('+lerp(1.034,1.052,back)+','+(1.12*back)+')';
+      glass.style.transform='translate3d(0,0,0) scaleY('+front+')';
+      shade.style.opacity=back*.89;
+      rim.style.transform='translate3d(0,'+((back*310-front*451)/13.95*100)+'%,0) scaleX('+lerp(1,.966,back)+')';
+      rim.style.opacity=1-sstep(0,.15,Math.abs(angle));
+    }
+    function unfold(L,zoom,light,center) {
       const cx=L.ox+804*L.s, cy=L.oy+294*L.s;
       const focus = 1+.47*zoom;
-      const pose='translate3d('+((1-focus)*cx)+'px,'+((1-focus)*cy)+'px,0) scale('+focus+')';
-      canvas.style.transform=bc.style.transform=pose;
-      canvas.style.opacity=String(1-sstep(.015,.32,zoom));
-      bc.style.opacity=String(.55*(1-sstep(.015,.39,zoom)));
+      rig.style.transform='scale('+focus+')';
+      rig.style.opacity=String(1-sstep(.015,.32,zoom));
       const scale=lerp(Math.min(.865,1311*L.s/W),1,zoom);
       const left=(W*(1-scale))*.5;
-      const top=(cy-scale*(titleY+label.offsetHeight/2))*(1-zoom);
+      const top=(cy-scale*center)*(1-zoom);
       // Clip the actual offers, then release the clip onto the native document.
       const bounds=rect(W,H);
       const points=SCREEN.map(([x,y],i)=>{
@@ -1378,9 +1432,47 @@
       sheet.style.opacity=sstep(0,.66,light);
       sheet.style.setProperty('--title-in',sstep(.62,1,light));
       sheet.style.setProperty('--read',sstep(.16,.68,zoom));
-      sheet.style.setProperty('--glass',(.16*Math.sin(Math.PI*zoom)).toFixed(3));
-      sheet.style.setProperty('--shine',(1-zoom)*100+'%');
-      Hinv=null;
+    }
+    function renderMobile(now) {
+      const {top,travel,center,L}=mobileMetrics;
+      const p=clamp((scrollY-top)/travel);
+      const goal=sstep(0,.435,p);
+      const dt=now-lastStamp;
+      if (p===lastP && goal===angleTime) return;
+      // Smooth small, irregular touch deltas. Direct anchor jumps and
+      // the resting positions always resolve on the first frame.
+      if (p===0 || p>=.435 || lastP<0 || dt>96 || dt<=0) angleTime=goal;
+      else angleTime=lerp(angleTime,goal,1-Math.exp(-dt/32));
+      if (Math.abs(goal-angleTime)<.0006) angleTime=goal;
+      if (angleTime!==goal) request();
+      lastStamp=now;
+      if (p<.45 || lastP<.45) hinge(angleTime);
+      if (lastP===p) return;
+      const light=sstep(.44,.55,p), zoom=sstep(.56,1,p);
+      const through=p>=1-.5/travel, flying=light>0&&!through;
+      const faded=sstep(.56,.68,p),available=through||zoom>.47;
+      if (lastP<.18||p<.18) {
+        const a=1-sstep(.02,.17,p);
+        iStart.style.opacity=a;
+        iStart.style.transform='translate3d(0,'+(-(1-a)*30)+'px,0)';
+      }
+      if(p>.43 || lastP>.43 || lastP<0) {
+        stage.classList.toggle('on',light>.88);
+        stage.classList.toggle('is-through',faded>=1);
+        stage.style.visibility=through?'hidden':'';
+        jump.inert=faded>.65;
+        jump.style.opacity=1-faded;
+        sheet.classList.toggle('is-open',through);
+        sheet.classList.toggle('is-flying',flying);
+        sheet.classList.toggle('can-choose',available);
+        sheet.inert=!available;
+        if(flying) unfold(L,zoom,light,center);
+        else {
+          rig.style.opacity=rig.style.transform='';
+          sheet.style.transform=sheet.style.clipPath=sheet.style.opacity='';
+        }
+      }
+      lastP=p;
     }
     function display(L, zoom, light, origin, sheetHeight, titleY) {
       // The glass, keyboard and bezel move as one perspective plane.
@@ -1413,28 +1505,27 @@
       });
       Hinv = inv3(homography(screen, SW, SH));
     }
-    let lastFx=0;
     function render(now) {
       raf = 0;
       if (motionPref.matches || document.hidden || !W || !H) return;
+      if (compact.matches) {
+        if(!mobileMetrics) measureMobile();
+        renderMobile(now);return;
+      }
       const r = section.getBoundingClientRect(), origin = zone.getBoundingClientRect().top;
       const runway = origin - r.top, p = clamp(-r.top / Math.max(1,runway));
       if (origin + H <= 0 && lastP === 1) return;
       const sheetHeight = sheet.offsetHeight, titleY = label.offsetTop;
-      const mobile = compact.matches;
-      // The first ten frames are almost still. Give most of the gesture to
-      // the hinge movement instead of holding a closed lid under the finger.
-      const k = mobile ? (p<.085 ? .36*p/.085 : .36+.64*clamp((p-.085)/.345)) : clamp(p/T_OPEN);
-      const light = mobile ? sstep(.44,.55,p) : sstep(T_ON0,T_ON1,p);
+      const k=clamp(p/T_OPEN), light=sstep(T_ON0,T_ON1,p);
       const zoom = sstep(.56, 1, p);
       const shown = light > 0, through = p >= .9998 || origin <= .5;
       const live = light > .88;
       const flying = shown && !through;
-      const available = through || (mobile ? zoom>.47 : light>.88);
+      const available = through || light>.88;
       const L = layout(k);
       if (p !== lastP || dirty) {
         stage.classList.toggle('on',live);
-        const faded = mobile ? sstep(.56,.68,p) : sstep(.04,.35,zoom);
+        const faded = sstep(.04,.35,zoom);
         stage.classList.toggle('is-through', faded>=1);
         jump.inert=faded>.65;
         stage.style.visibility = through ? 'hidden' : '';
@@ -1448,8 +1539,7 @@
         iStart.style.opacity = a;
         iStart.style.transform = 'translateY(' + (-(1 - a) * 30) + 'px)';
         canvas.style.opacity=bc.style.opacity='';
-        if (flying && mobile) unfold(L,zoom,light,titleY);
-        else if (flying) display(L,zoom,light,origin,sheetHeight,titleY);
+        if (flying) display(L,zoom,light,origin,sheetHeight,titleY);
         else {
           sheet.style.transform = sheet.style.clipPath = sheet.style.opacity = '';
           canvas.style.transform = bc.style.transform = '';
@@ -1460,9 +1550,6 @@
       if (!through) drawFilm(Math.round(k * OPEN), L);
       if (through) dirty=false;
       if (through && origin + H <= 0) return;
-      // The film follows every scroll event. Limit decorative layers only.
-      if (mobile && now-lastFx<31) {request();return}
-      lastFx=now;
       if (shown) {
         sm.x = lerp(sm.x,ptr.x,.12); sm.y = lerp(sm.y,ptr.y,.12);
         if (!ptr.inside) {
@@ -1472,16 +1559,13 @@
         drawScreen(sm.x,sm.y,false);
       }
       if (!through) {
-        if (!mobile && light > .5 && !burst) { burst = true; for (let n=0; n<4; n++) spawn(L,1.3); }
+        if (light > .5 && !burst) { burst = true; for (let n=0; n<4; n++) spawn(L,1.3); }
         if (light < .1) burst = false;
-        if (mobile) {
-          if (k>.93 && zoom<.1 && bolts.length<2 && Math.random()<.033) spawn(L,.57);
-        } else if (Math.random() < (.015 + k * .025 + light * .065) * (1-zoom)) spawn(L,.7+Math.random()*.6);
+        if (Math.random() < (.015 + k * .025 + light * .065) * (1-zoom)) spawn(L,.7+Math.random()*.6);
         if (live && ptr.inside && ptr.moved>.6 && performance.now()-lastSpawnFromScreen>260) {
           lastSpawnFromScreen = performance.now(); ptr.moved = 0;
           const c=SCREEN[Math.floor(Math.random()*4)];spawn(L,.7,[L.ox+c[0]*L.s,L.oy+c[1]*L.s]);
         }
-        if (mobile && k<=.90) bolts.length=0;
         drawBolts(L,k);
         gflash.style.opacity = (parseFloat(gflash.style.opacity || 0) * .86).toFixed(3);
       }
@@ -1497,12 +1581,13 @@
     });
     function request() { if (!raf) raf = requestAnimationFrame(render); }
     function configure() {
-      lastP = -1;
+      lastP = -1;mobileMetrics=null;W=0;
+      canvas.style.transform=bc.style.transform=canvas.style.opacity=bc.style.opacity='';
+      rig.style.opacity=rig.style.transform='';
+      Hinv=null;
       section.parentElement.classList.toggle('with-portal', !motionPref.matches);
       if (motionPref.matches) {
         sheet.inert=jump.inert=false;
-        stage.classList.remove('has-frame');
-        canvas.style.transform=bc.style.transform=canvas.style.opacity=bc.style.opacity='';
         sheet.classList.remove('can-choose','is-open');
         sheet.style.removeProperty('--glass');
         sheet.classList.remove('is-flying');
@@ -1514,17 +1599,21 @@
         canvas.hidden=bc.hidden=true;
         return;
       }
-      canvas.hidden=bc.hidden=false;
+      if(!compact.matches) loadFilm();
+      canvas.hidden=bc.hidden=compact.matches;
       stage.style.background='';
       size(); dirty=true;request();
     }
     addEventListener('scroll',request,{passive:true});
     addEventListener('pageshow',request);
     document.addEventListener('visibilitychange',request);
-    addEventListener('resize',()=>{size();lastP=-1;request()},{passive:true});
-    const sizes=new ResizeObserver(()=>{size();lastP=-1;request()});
-    sizes.observe(stage); sizes.observe(sheet); sizes.observe(label);
-    compact.addEventListener('change',()=>{lastP=-1;size();request()});
+    function remeasure(){
+      if(motionPref.matches)return;
+      size();mobileMetrics=null;lastP=-1;request()
+    }
+    const sizes=new ResizeObserver(remeasure);
+    for(const node of [stage,section,sheet,label]) sizes.observe(node);
+    compact.addEventListener('change',configure);
     motionPref.addEventListener('change',configure);
     configure();
   })();
