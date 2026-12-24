@@ -253,7 +253,7 @@
     const d = brief(), pkg = goals[d.package];
     const lines=['BlazeRidge · Website-Entwurf', '', d.company || '(Firmenname noch offen)', d.industry,
       d.style+' · '+d.color, 'Leistungen – '+(d.services.join(', ') || 'noch offen'), '', d.goal,
-      pkg[0]+' · '+(d.package==='p23' ? '891 € statt 990 € (10 % Rabatt)' : 'Preis auf Anfrage'),
+      pkg[0]+' · '+(d.package==='p23' ? '891 € statt 990 € (10 % Startrabatt bis 31.01.2027)' : 'Preis auf Anfrage'),
       pkg[2], d.package==='p23' ? (d.reference ? 'Referenzpreis angefragt, vorbehaltlich Prüfung. ' : '') +
         '621 € statt 690 € für die ersten drei regionalen Betriebe mit Freigabe als Beispiel. Endpreise gemäß § 19 UStG. Keine Umsatzsteuer.' : '',
       'https://blazeridge.de'+$('[data-details]').getAttribute('href'),'','Unverbindlicher Entwurf. Keine Anfrage versendet.'];
