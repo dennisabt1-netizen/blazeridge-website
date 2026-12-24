@@ -6,13 +6,18 @@
   :target .steam path:nth-child(3) {animation-delay:-.8s}
   :target .grain {transform-origin:117px 257px;animation:grain 4.6s ease-in-out infinite}
   :target .loaf {transform-origin:366px 463px;animation:bake 5.5s ease-in-out infinite}
+  :target .crust {transform-box:fill-box;transform-origin:center;animation:open-cut 5.5s ease-in-out infinite}
+  :target .crust:nth-of-type(2) {animation-delay:.12s}
+  :target .crust:nth-of-type(3) {animation-delay:.24s}
+  :target .crust:nth-of-type(4) {animation-delay:.36s}
+  @keyframes open-cut {0%,100%{transform:scale(.66,.93)} 48%{transform:scale(1.09,1)}}
   @keyframes rise {
-   0% {transform:translate(-6px,25px);opacity:0}
-   30% {opacity:1} 50% {transform:translate(8px,0)}
-   75% {opacity:.76} 100% {transform:translate(-6px,-33px);opacity:0}
+   0% {transform:translate(-10px,34px);opacity:0}
+   30% {opacity:1} 50% {transform:translate(13px,0)}
+   75% {opacity:.76} 100% {transform:translate(-10px,-42px);opacity:0}
   }
   @keyframes grain {0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(11deg)}}
-  @keyframes bake {0%,100%{transform:scaleY(.97)} 50%{transform:scaleY(1.05)}}
+  @keyframes bake {0%,100%{transform:scaleY(.91)} 50%{transform:scaleY(1.04)}}
  }
 </style>
 <defs>
@@ -40,10 +45,10 @@
  <use href="#shape" fill="url(#dots)"/>
  <path d="M117 292C209 131 419 172 504 193C610 227 622 286 522 306C488 301 425 344 354 346Q202 397 107 357Q97 322 117 292" fill="#ffda90" opacity=".42"/>
  <path d="M88 371Q184 467 366 430Q622 442 658 365L657 404Q598 504 268 471Q102 471 88 371" fill="url(#scratch)" opacity=".8"/>
- <use href="#score" transform="translate(234 211) rotate(7) scale(.84)"/>
- <use href="#score" transform="translate(353 178) rotate(10)"/>
- <use href="#score" transform="translate(467 181) rotate(15) scale(1.03)"/>
- <use href="#score" transform="translate(562 222) rotate(15) scale(.86)"/>
+ <g class="crust"><use href="#score" transform="translate(234 211) rotate(7) scale(.84)"/></g>
+ <g class="crust"><use href="#score" transform="translate(353 178) rotate(10)"/></g>
+ <g class="crust"><use href="#score" transform="translate(467 181) rotate(15) scale(1.03)"/></g>
+ <g class="crust"><use href="#score" transform="translate(562 222) rotate(15) scale(.86)"/></g>
  <path d="M145 320Q217 178 372 176M364 194Q409 175 448 202M485 202L521 218M598 261L608 282" fill="none" stroke="#fff1bc" stroke-width="6" stroke-linecap="round"/>
 </g>
 </g>

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/beispiele/demos.css">
 <script src="/beispiele/demos.js?v=2" defer></script>
 <link rel="stylesheet" href="/br-scroll.css?v=20261223a"><link rel="stylesheet" href="/br-journey.css?v=1"><script src="/js/br-journey.js?v=1"></script>
-<link rel="stylesheet" href="/beispiele/motion.css?v=1">
+<link rel="stylesheet" href="/beispiele/motion.css?v=2">
 <script defer src="/beispiele/motion.js?v=1"></script>
 </head>
 <body class="friseur">
@@ -22,7 +22,53 @@
 <h1>Dein Haar.<br><i>Dein Stil.</i></h1>
 <p>Ein kurzer Bob oder doch mehr Länge? Bring ein Lieblingsfoto mit. Wir schauen gemeinsam, wie der Schnitt auch nach dem ersten Waschen sitzt.</p>
 <a class="salonbtn" href="#salon">Leistung auswählen <svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2V17M3 10L10 17L17 10"/></svg></a></div>
-<figure><img src="/beispiele/luma.svg?v=2" alt="Illustriertes Porträt mit langen, gewellten Haaren und goldenen Spangen" width="720" height="680"></figure></section>
+<figure><img src="/beispiele/luma.svg?v=2" alt="Illustriertes Porträt mit langen, gewellten Haaren und einer goldenen Friseurschere" width="720" height="680">
+<svg class="tool-layer shears" viewBox="0 0 720 680" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="luma-metal" x2=".24" y2="1">
+      <stop stop-color="#74555e"/><stop offset=".37" stop-color="#f8ffff"/>
+      <stop offset=".65" stop-color="#acbdcc"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#9693a0"/>
+    </linearGradient>
+    <linearGradient id="luma-gold" x2=".68" y2="1">
+      <stop stop-color="#bc712f"/><stop offset=".3" stop-color="#fff4b6"/>
+      <stop offset=".5" stop-color="#ffc65f"/><stop offset=".85" stop-color="#cf7432"/><stop offset="1" stop-color="#ffdc84"/>
+    </linearGradient>
+    <g id="luma-blade" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-132 0Q-120 -13 -82 -17L-8 -15Q3 -15 12 -5L29 3L25 13L4 7L-8 4Z" fill="url(#luma-metal)" stroke="#4e2531" stroke-width="3"/>
+      <path d="M-127 -1L-14 -6L-7 1Z" fill="white"/>
+      <path d="M16 5Q47 11 62 25" stroke="#4e2531" stroke-width="21" fill="none"/>
+      <path d="M16 5Q47 11 62 25" stroke="url(#luma-gold)" stroke-width="14" fill="none"/>
+      <g transform="translate(88 36) rotate(17)" fill="none">
+        <ellipse rx="32" ry="25" stroke="#542130" stroke-width="20"/>
+        <ellipse rx="32" ry="25" stroke="url(#luma-gold)" stroke-width="14"/>
+        <path d="M-32 -6Q-25 -31 10 -25" stroke="#fff9cc" stroke-width="3"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(558 450) rotate(23)">
+    <g class="luma-trim">
+      <g class="luma-cuttings" opacity="0" fill="none" stroke-linecap="round">
+        <path d="M-113 -10q17 27 38 29t27 16" stroke="#451b27" stroke-width="10"/>
+        <path d="M-109 -8q16 26 37 29" stroke="#da8858" stroke-width="3"/>
+        <path d="M-85 -5q30 10 34 25" stroke="#ffba7d" stroke-width="4"/>
+      </g>
+      <g class="luma-upper" transform="rotate(13)"><use href="#luma-blade"/></g>
+      <g class="luma-lower" transform="rotate(-13)">
+        <g transform="scale(1 -1)">
+          <path d="M109 56Q116 76 132 72" fill="none" stroke="#4b202a" stroke-width="16" stroke-linecap="round"/>
+          <path d="M109 56Q116 76 132 72" fill="none" stroke="#ffce76" stroke-width="10" stroke-linecap="round"/>
+          <use href="#luma-blade"/>
+        </g>
+      </g>
+      <circle r="16" stroke="#49212a" stroke-width="3" fill="url(#luma-gold)"/>
+      <circle r="8.5" fill="#613741"/><path d="M-4 4L4 -4" stroke="#fff2b1" stroke-width="3.5"/>
+      <g transform="translate(-101 -4)">
+        <path class="luma-spark" d="M0 -35Q4 -4 28 0Q4 4 0 35Q-4 4 -28 0Q-4 -4 0 -35" fill="#ffefbb" opacity="0"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</figure></section>
 <section class="salonpick" id="salon"><div><p class="smalltype">01 / Salonbesuch</p><h2>Wofür hast du <i>Zeit?</i></h2><p>Beratung, Waschen und Föhnen gehören bei uns dazu.</p>
 <div class="services" aria-label="Leistung" role="group">
 <button type="button" aria-pressed="true" data-cut="Schnitt und Styling"><span>Schnitt &amp; Styling<small>45 Minuten</small></span><b>54 €</b></button>

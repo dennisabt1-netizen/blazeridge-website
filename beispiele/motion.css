@@ -66,14 +66,7 @@
 /* The artwork now contains its own moving layers. Keep the existing scroll effects on the frame. */
 .food figure.brfx-custom::after,.bakeintro figure.brfx-custom::after {content:none}
 .bakeintro figure.brfx-custom > img {clip-path:none}
-.joinhero figure.brfx-custom::before {content:none}
-.joinhero figure.brfx-custom::after {
-  height:5%;top:auto;bottom:100%;clip-path:none;
-  background:
-    linear-gradient(90deg,transparent var(--oak-edge),#98572a var(--oak-edge) calc(var(--oak-edge) + 3px),transparent calc(var(--oak-edge) + 3px)),
-    repeating-linear-gradient(90deg,#28443980 0 1px,transparent 1px 5%),
-    repeating-linear-gradient(90deg,#28443950 0 1px,transparent 1px 1%) bottom left / 100% 50% no-repeat;
-}
+.joinhero figure.brfx-custom::before,.joinhero figure.brfx-custom::after {content:none}
 .hubcopy .examples a.brfx-custom > img {
   rotate:clamp(-5deg,calc((var(--br-p) - .46) * 16deg),4deg);
   scale:clamp(.95,calc(.91 + var(--br-p) * .27),1.035);
@@ -123,4 +116,91 @@
   html.scenes-on .sample-list a:hover img {transform:scale(1.085)}
   html.scenes-on .sample-list a:hover i {transform:translate(2px,-3px)}
   html.scenes-on .sample-list a:hover {transform:translateY(-3px)}
+}
+
+/* These tools sit in the illustration's coordinate space. The controls remain unobstructed. */
+.salonintro figure,.joinhero figure {position:relative}
+.tool-layer {position:absolute;inset:0 auto auto 0;width:100%;height:auto;pointer-events:none}
+@media (prefers-reduced-motion:no-preference) {
+  html.scenes-on .scene-host.in-scene > .tool-layer {
+    animation:land-art 1s cubic-bezier(.22,.8,.27,1) backwards;
+  }
+  /* Both blades turn on the same screw. Release the cut ends at blade closure. */
+  .in-scene .shears {--snip:3.85s cubic-bezier(.4,0,.24,1) infinite}
+  .in-scene .luma-trim {animation:luma-travel var(--snip)}
+  .in-scene .luma-upper {animation:luma-close var(--snip)}
+  .in-scene .luma-lower {animation:luma-open var(--snip)}
+  .in-scene .luma-spark {animation:luma-flash var(--snip)}
+  .in-scene .luma-cuttings {animation:luma-fall var(--snip)}
+  @keyframes luma-travel {
+    0%,100% {transform:translate(8px,8px) rotate(4deg)}
+    23% {transform:translate(0,-7px)}
+    48%,55% {transform:translate(-11px,17px) rotate(-8deg)}
+    77% {transform:translate(7px,25px) rotate(3deg)}
+  }
+  @keyframes luma-close {
+    0%,100% {transform:rotate(12deg)}
+    12%,37%,70% {transform:rotate(19deg)}
+    23%,26%,48%,51% {transform:rotate(-1deg)}
+  }
+  @keyframes luma-open {
+    0%,100% {transform:rotate(-12deg)}
+    12%,37%,70% {transform:rotate(-19deg)}
+    23%,26%,48%,51% {transform:rotate(1deg)}
+  }
+  @keyframes luma-flash {
+    0%,20%,32%,45%,57%,100% {opacity:0;transform:scale(.15) rotate(0)}
+    24%,49% {opacity:1;transform:scale(1) rotate(19deg)}
+  }
+  @keyframes luma-fall {
+    0%,47% {opacity:0;transform:none}
+    49% {opacity:1;transform:none}
+    60% {opacity:.98;transform:translate(39px,47px) rotate(-9deg)}
+    78%,100% {opacity:0;transform:translate(49px,179px) rotate(21deg)}
+  }
+  /* The hook stays fixed to the left corner. The spool reveals ticks at the casing edge. */
+  .in-scene .tape {--pull:5.2s cubic-bezier(.52,.01,.23,1) infinite}
+  .in-scene .kw-reel {animation:kw-measure var(--pull)}
+  .in-scene .kw-spool {animation:kw-spin var(--pull)}
+  @keyframes kw-measure {
+    0%,100% {transform:translateX(-395px)}
+    37%,69% {transform:translateX(0)}
+    90% {transform:translateX(-407px)}
+  }
+  @keyframes kw-spin {
+    0%,100% {transform:rotate(0)}
+    37%,69% {transform:rotate(545deg)}
+    90% {transform:rotate(-17deg)}
+  }
+}
+
+/* Start the mobile demos with the illustration directly after the title. */
+@media(max-width:770px) {
+  :is(.salonintro,.joinhero,.food,.bikeintro) {padding-block:23px 34px}
+  :is(.salonintro,.joinhero,.food,.bikeintro)>div {display:contents}
+  :is(.salonintro,.joinhero,.food,.bikeintro) figure {
+    grid-row:3;max-width:min(400px,43svh);margin:0 auto 20px;
+  }
+  :is(.salonintro,.joinhero,.bikeintro) h1 {margin:13px 0 18px}
+  :is(.salonintro,.joinhero,.bikeintro) a {justify-self:start}
+  .salonintro h1 {font-size:clamp(54px,14vw,76px)}
+  .salonintro figure.brfx-custom {scale:1}
+  .joinhero figcaption {margin-top:5px;text-align:center}
+  .food a {justify-self:center}
+  .food figure {margin-bottom:13px}
+  .bikeintro figure {max-width:min(440px,51svh);margin-bottom:16px}
+  .bikeintro h1 {font-size:clamp(49px,13.4vw,85px)}
+  .bikeintro .faults {gap:6px;margin-top:16px}
+  .bikeintro .faults button {padding:8px 10px;font-size:13px}
+  .bikeintro .frame.brfx-custom {translate:none}
+}
+@media(max-width:770px) {
+  .close .legal {row-gap:0;padding:14px 0 max(18px,env(safe-area-inset-bottom))}
+  .close .legal a,.close .steps .more {display:inline-flex;align-items:center;min-height:44px}
+  .close .steps {gap:10px}
+}
+@media(max-width:360px) {
+  .close .legal {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .joinhead strong {font-size:17px}
+  .joinhead a {white-space:nowrap;gap:4px}
 }
