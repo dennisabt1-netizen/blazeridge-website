@@ -29,20 +29,12 @@
   var ITEMS = [
     { label: "Start", href: "./" },
     { label: "Angebote", href: "./#angebote" },
-    { label: "Website-Designer", href: "website-designer/", tag: "Neu" },
+    { label: "Beispiele", href: "./#beispiele" },
+    { label: "Website-Designer", href: "website-designer/" },
     { label: "Website-Check", href: "website-check/" },
-    { label: "Beispiele", href: "beispiele/" },
-    { label: "Anfrage", href: "anfrage/" },
-    { label: "Videos", href: "./#videos" },
-    { label: "Aktuell", href: "./#tauchgang" },
-    { label: "Serien", href: "./#serien" },
-    { label: "Newsletter", href: "./#newsletter" },
-    { label: "Webdesign", href: "webdesign/" },
-    { label: "Design-Test", href: "design-test/" },
-    { label: "Was können wir", href: "was-koennen-wir/" },
-    { label: "Login", href: "login.html", auth: true }
+    { label: "Anfrage", href: "anfrage/" }
   ];
-  // Ersetzt den Login-Punkt, sobald eine Sitzung besteht.
+  var LOGIN = { label: "Login", href: "login.html" };
   var ACCOUNT = { label: "Konto", href: "konto.html" };
 
   var LEGAL = [
@@ -134,7 +126,7 @@
       var label = el("span", { "class": "site-menu__label" }, item.label);
       a.appendChild(label);
       if (item.tag) a.appendChild(el("span", { "class": "site-menu__tag" }, item.tag));
-      if (item.auth) { authLink = a; authLabel = label; }
+
       li.appendChild(a);
       list.appendChild(li);
     });
@@ -142,6 +134,17 @@
     scroller.appendChild(nav);
 
     var foot = el("div", { "class": "site-menu__foot", style: "--i:" + ITEMS.length });
+    var secondary = el("ul", { "class": "site-menu__legal", role: "list" });
+    [LOGIN, { label:"Videos", href:"./#videos" }, { label:"Newsletter", href:"./#newsletter" }].forEach(function (item) {
+      var li = el("li", {});
+      var link = el("a", { href: resolve(item.href) });
+      var name = el("span", {}, item.label);
+      link.appendChild(name);
+      if (item === LOGIN) { authLink = link; authLabel = name; }
+      li.appendChild(link);
+      secondary.appendChild(li);
+    });
+    foot.appendChild(secondary);
     var legal = el("ul", { "class": "site-menu__legal", role: "list" });
     LEGAL.forEach(function (item) {
       var li = el("li", {});
@@ -179,7 +182,7 @@
     }
 
     function setAccount(loggedIn) {
-      var item = loggedIn ? ACCOUNT : ITEMS.filter(function (i) { return i.auth; })[0];
+      var item = loggedIn ? ACCOUNT : LOGIN;
       if (!authLink || !item) return;
       authLabel.textContent = item.label;
       authLink.setAttribute("href", resolve(item.href));

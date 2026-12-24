@@ -427,7 +427,7 @@
   /* The display and the first offer are one continuous piece of the page. */
   .intro {height:100svh}
   .istage {height:100svh}
-  .with-portal .intro {height:312svh}
+  .with-portal .intro {height:240svh}
   .with-portal .br-zone {margin-top:-100svh}
   .with-portal .br-sheet {opacity:0;pointer-events:none}
   .with-portal .br-sheet.is-open {opacity:1;pointer-events:auto}
@@ -555,7 +555,7 @@
     .deal-band del {font-size:14px}
   }
   @media(max-width:760px) {
-    .with-portal .intro {height:280svh}
+    .with-portal .intro {height:210svh}
     .deal-layout {grid-template-columns:100%;gap:18px}
     .deal-layout .br-offer {padding:17px;border-radius:16px}
     .br-offer h3 {font-size:clamp(22px,6.2vw,29px);margin-top:4px}
@@ -720,7 +720,50 @@
   }
 </style>
 <link rel="stylesheet" href="/br-journey.css?v=1"><script src="/js/br-journey.js?v=2"></script><link rel="stylesheet" href="/website-designer/studio.css?v=1">
-<script defer src="/website-designer/studio.js?v=1"></script>
+
+<style>
+  .quick-pages a span,.sample-links a,.sample-list i {color:#ff985e}
+  .examples {padding-block:32px 22px;scroll-margin-top:70px}
+  .examples h2 {max-width:none;line-height:1.13;font-size:clamp(34px,8.7vw,72px);margin:7px 0 24px}
+  .sample-list {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .sample-list a {display:grid;position:relative;background:linear-gradient(150deg,#241a17,#111015 68%);padding:18px;border:1px solid #ffffff24;border-radius:16px;transition:border-color .2s}
+  .sample-list a:is(:hover,:focus-visible) {border-color:var(--accent)}
+  .sample-list img {width:100%;height:106px;object-fit:contain;margin-bottom:12px}
+  .sample-list strong {font:700 clamp(16px,1.33vw,20px)/1.3 Saira,Inter,sans-serif}
+  .sample-list small {display:block;color:#d1cbd2;font-size:13px}
+  .sample-list i {position:absolute;top:10px;right:13px;font:20px Inter,sans-serif}
+  .sample-links,.contact-strip {display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+  .sample-links {justify-content:space-between;margin:9px 0 20px;font-size:14px}
+  .sample-links a {display:flex;align-items:center;min-height:44px}
+  .contact-strip {border-top:1px solid var(--line);padding:25px 0 8px;gap:12px}
+  .contact-strip h3 {margin-right:auto;font:700 clamp(21px,2.1vw,30px)/1.2 Saira,Inter,sans-serif}
+  .more-home {width:min(calc(100% - var(--pad) * 2),1140px);margin:auto;border-top:1px solid #ffffff2e;scroll-margin-top:84px}
+  .more-home summary {list-style:none;display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:14px;font:600 16px/1.35 Inter,sans-serif;cursor:pointer}
+  .more-home summary::-webkit-details-marker {display:none}
+  .more-home summary::after {content:"+";font:24px/1 Inter;color:var(--accent)}
+  .more-home[open] summary::after {content:"−"}
+  .more-home .br-after,.more-home .nl {width:100%}
+  .more-home .nl {padding:24px 0 48px;scroll-margin-top:78px}
+  .more-home section[id] {scroll-margin-top:82px}
+  @media(max-width:980px){
+    .sample-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .sample-list a {display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px}
+    .sample-list img {width:60px;height:53px;margin:0}
+    .sample-list i {position:static;margin-left:auto}
+    .contact-strip h3 {width:100%}
+  }
+  @media(max-width:740px){
+    .sample-list {grid-template-columns:100%}
+    .sample-list strong {font-size:18px}
+    .examples {padding-top:16px}
+    .examples h2 {margin-bottom:16px}
+    .sample-links {font-size:13px;gap:0 12px;margin:6px 0 14px}
+    .contact-strip {gap:10px}
+    .contact-strip .btn {padding:0 13px;font-size:14px;justify-content:center;flex:1 1 auto}
+    .more-home summary {font-size:15px}
+  }
+  @media(max-width:380px){.sample-links {flex-direction:column;align-items:flex-start}.contact-strip .btn {width:100%}}
+</style>
 </head>
 <body>
 <header class="nav">
@@ -730,16 +773,11 @@
   </a>
   <nav class="pill" aria-label="Bereiche">
     <a href="#angebote" data-shop-nav data-offers>Angebote</a>
-    <a class="wd-navlink" href="#designer">Designer</a>
-    <a href="website-check/" class="check-jump">Website-Check</a>
-    <a href="beispiele/">Beispiele</a>
-    <a href="#videos">Videos</a>
-    <a href="login.html" data-auth-nav>Login</a>
+    <a href="#beispiele">Beispiele</a>
+    <a class="wd-navlink" href="website-designer/">Designer</a>
+    <a href="website-check/">Website-Check</a>
   </nav>
-  <a class="btn btn-ghost subscribe-jump" href="#newsletter" aria-label="Newsletter abonnieren">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
-    <span>Newsletter</span>
-  </a>
+  <a class="btn btn-ghost subscribe-jump" href="anfrage/" aria-label="Projekt anfragen"><span>Anfragen</span> ↗</a>
 </header>
 
 <main id="top">
@@ -751,16 +789,15 @@
           <strong>Alle Angebote ansehen</strong>
           <b aria-hidden="true">↓</b>
         </a>
-        <nav class="quick-pages" aria-label="Direkt zum Webdesign">
-          <a href="webdesign/shop/onepager/">Onepager <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-          <a href="webdesign/shop/business-website/" aria-label="Business-Website">Business <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-          <a href="webdesign/shop/shop-experience/" aria-label="Shop &amp; Experience">Shop <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <nav class="quick-pages" aria-label="Schnellauswahl">
+          <a href="#beispiele">Beispiele <span aria-hidden="true">↓</span></a>
+          <a href="anfrage/">Direkt anfragen <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
       <div class="i-start" id="iStart">
         <span class="eyebrow"><span class="dot"></span>Für Betriebe aus der Region</span>
         <h1 class="open">Websites <em>&amp; Kurzvideos.</em></h1>
-        <div class="scroll-hint2" aria-hidden="true">Scrollen und Angebote entdecken<i></i></div>
+        <div class="scroll-hint2" aria-hidden="true">Scrollen oder direkt auswählen<i></i></div>
       </div>
       <canvas id="bolts" aria-hidden="true"></canvas>
       <div class="gflash" id="gflash" aria-hidden="true"></div>
@@ -818,7 +855,7 @@
               <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></i>
             </a>
           </nav>
-          <div class="br-single wd-hop"><a class="wd-goto" href="#designer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 12-12 5 5L9 20l-6 1 1-6Zm9-9 5 5M3 21l5-5"/></svg>Selbst gestalten</a><a href="webdesign/shop/" aria-label="Die drei Website-Pakete vergleichen">Pakete vergleichen <span aria-hidden="true">→</span></a></div>
+          <div class="br-single wd-hop"><a class="wd-goto" href="website-designer/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 15 12-12 5 5L9 20l-6 1 1-6Zm9-9 5 5M3 21l5-5"/></svg>Website gestalten</a><a href="webdesign/shop/" aria-label="Die drei Website-Pakete vergleichen">Pakete vergleichen <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="br-offer" aria-labelledby="combo-title" role="group">
           <p class="kicker"><i aria-hidden="true"></i> Kombipaket</p>
@@ -838,126 +875,29 @@
         </div>
       </div>
     </div>
-<section id="designer" data-designer aria-labelledby="wd-heading" tabindex="-1">
-  <div class="wd-top">
-    <div>
-      <p class="wd-tag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3c0 6 3.4 9 9 9-5.6 0-9 3.2-9 9 0-5.8-3-9-9-9 6 0 9-3 9-9Z"/><path d="M19.5 0v7m-3.5-3.5h7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Website-Designer</p>
-      <h2 id="wd-heading">Deine Website. <em>Dein Stil.</em></h2>
+  </section>
+  <section id="beispiele" class="br-after examples" aria-labelledby="sample-title" tabindex="-1">
+    <p class="kicker">Fünf interaktive Demos</p>
+    <h2 id="sample-title">Branchen<em>beispiele.</em></h2>
+    <nav class="sample-list" aria-label="Website-Beispiele nach Branche">
+        <a href="beispiele/friseur.html"><img loading="lazy" src="beispiele/luma.svg" alt="" width="112" height="90"><span><strong>Friseur</strong><small>Termin wählen</small></span><i aria-hidden="true">↗</i></a>
+        <a href="beispiele/handwerker.html"><img loading="lazy" src="beispiele/kantwerk.svg" alt="" width="112" height="90"><span><strong>Handwerker</strong><small>Möbel planen</small></span><i aria-hidden="true">↗</i></a>
+        <a href="beispiele/restaurant.html"><img loading="lazy" src="beispiele/oliva.svg" alt="" width="112" height="90"><span><strong>Restaurant</strong><small>Speisekarte öffnen</small></span><i aria-hidden="true">↗</i></a>
+        <a href="beispiele/fahrradwerkstatt.html"><img loading="lazy" src="beispiele/ritzel.svg" alt="" width="112" height="90"><span><strong>Fahrradwerkstatt</strong><small>Service finden</small></span><i aria-hidden="true">↗</i></a>
+        <a href="beispiele/baeckerei.html"><img loading="lazy" src="beispiele/kruste.svg" alt="" width="112" height="90"><span><strong>Bäckerei</strong><small>Backzeiten prüfen</small></span><i aria-hidden="true">↗</i></a>
+    </nav>
+    <div class="sample-links">
+      <a href="beispiele/">Alle Beispiele ansehen →</a>
+      <a href="website-check/">Kostenloser Website-Check →</a>
     </div>
-    <div class="wd-tools" hidden>
-      <button type="button" data-reset title="Standardentwurf wiederherstellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg>Zurücksetzen</button>
-      <button type="button" data-download title="Entwurf als Textdatei speichern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Entwurf speichern</button>
+    <div class="contact-strip">
+      <h3>Was brauchst du für deinen Betrieb?</h3>
+      <a class="btn btn-primary" href="anfrage/?paket=website">Website anfragen ↗</a>
+      <a class="btn btn-ghost" href="anfrage/?paket=video">Videos anfragen ↗</a>
     </div>
-  </div>
-  <noscript><p>Für die Live-Vorschau brauchst du JavaScript. <a href="/webdesign/shop/">Pakete vergleichen</a> oder <a href="/anfrage/?paket=website">Website anfragen</a>.</p></noscript>
-  <div class="wd-work" hidden>
-    <div class="wd-customizer">
-    <div class="wd-stage">
-      <div class="wd-toolbar">
-        <span class="wd-live">Live-Vorschau</span>
-        <button type="button" data-zoom aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>Großansicht</button>
-      </div>
-      <div class="wd-rig" aria-hidden="true">
-        <div class="wd-book" data-device="laptop"><div class="wd-lid"><div class="wd-display"></div></div><div class="wd-base"></div></div>
-        <div class="wd-mobile" data-device="phone"><div class="wd-display"></div></div>
-      </div>
-      <p class="wd-caption"><span data-industry-label></span><i></i><span data-style-label></span><i></i><span data-color-label></span></p>
-    </div>
-    <div class="wd-editor" aria-label="Dein Entwurf" role="group">
-      <div class="wd-first">
-        <label><span>Branche</span>
-          <select name="industry">
-            <option value="baeckerei">Bäckerei</option><option value="handwerk">Handwerk</option>
-            <option value="friseur">Friseursalon</option><option value="restaurant">Restaurant</option>
-            <option value="rad">Fahrradwerkstatt</option><option value="service">Dienstleistung</option>
-            <option value="anders">Andere Branche</option>
-          </select>
-        </label>
-        <label data-own-industry hidden><span>Deine Branche</span><input type="text" name="business" maxlength="60" placeholder="z. B. Fotografie"></label>
-        <label><span>Firmenname</span><input name="company" type="text" maxlength="90" autocomplete="organization" placeholder="z. B. Korn &amp; Kruste"></label>
-      </div>
-      <fieldset class="wd-paint">
-        <legend>Akzentfarbe</legend>
-        <div class="wd-colors">
-          <div class="wd-swatches"></div>
-          <label class="wd-picker" title="Eigene Farbe wählen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6 3-3a2 2 0 0 1 3 3l-3 3M12 5l7 7M14 7 4 17l-1 4 4-1L17 10"/></svg><input name="color" type="color" value="#eb8043" aria-label="Eigene Akzentfarbe wählen"></label>
-        </div>
-      </fieldset>
-      <fieldset class="wd-font">
-        <legend>Stil</legend>
-        <div class="wd-looks">
-          <label><input type="radio" name="look" value="Editorial" checked><span><b aria-hidden="true">Aa</b>Editorial</span></label>
-          <label><input type="radio" name="look" value="Klar"><span><b aria-hidden="true">Aa</b>Klar</span></label>
-          <label><input type="radio" name="look" value="Markant"><span><b aria-hidden="true">Aa</b>Markant</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="wd-skills">
-        <legend>Deine Leistungen</legend>
-        <div class="wd-pills"></div>
-        <div class="wd-manual"><input type="text" aria-label="Eigene Leistung" autocomplete="off" name="extra" maxlength="40" placeholder="Eigene Leistung"><button type="button" data-add aria-label="Leistung hinzufügen">+</button></div>
-      </fieldset>
-      <p data-feedback role="status"></p>
-    </div>
-    <fieldset class="wd-goals">
-      <legend>Was soll deine Website können?</legend>
-      <div class="wd-packs">
-        <label><input type="radio" name="goal" value="onepager" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h7m-7 3h4"/></svg>Eine Seite</span></label>
-        <label><input type="radio" name="goal" value="business-website"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12q2 0 2 2v12M3 12h14"/></svg>Mehrere Seiten</span></label>
-        <label><input type="radio" name="goal" value="shop-experience"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l2 13H3L5 8Z M9 10V6a3 3 0 0 1 6 0v4"/></svg>Produkte zeigen</span></label>
-        <label><input type="radio" name="goal" value="p23"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3Z M8 10l3 2-3 2Z"/></svg>Seite + 4 Videos</span></label>
-      </div>
-    </fieldset>
-    </div>
-    <div class="wd-offer" id="mein-paket">
-      <div class="wd-copy" aria-live="polite" aria-atomic="true">
-        <p>Passendes Angebot</p><h3 data-package-title></h3>
-        <p data-description></p>
-        <a data-details target="_blank" rel="noopener" href="/webdesign/shop/onepager/">Paketdetails <span aria-hidden="true"><svg class="wd-uparrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
-      </div>
-      <div class="wd-price">
-        <strong data-price>Preis auf Anfrage</strong>
-        <div data-discount hidden>
-          <div><del>990 €</del> <b>10 % Rabatt</b></div>
-          <label><input type="checkbox" name="reference"><span>Referenzpreis prüfen lassen<br><strong>621 €</strong> statt <del>690 €</del></span></label>
-          <p>Für die ersten drei Betriebe aus der Region, die ihre fertige Website als Beispiel zeigen lassen. Wir prüfen die Verfügbarkeit.</p>
-          <p>Endpreise gemäß § 19 UStG. Keine Umsatzsteuer.</p>
-        </div>
-      </div>
-      <div class="wd-ask">
-        <a data-inquire href="/anfrage/?paket=website&amp;design=onepager&amp;entwurf=1">Entwurf anfragen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
-        <p>Erst im Formular abschicken. Ohne Konto und unverbindlich.</p>
-      </div>
-    </div>
-    <p class="wd-local">Dein Entwurf bleibt in diesem Tab. Beim Wechsel zur Anfrage wird er für bis zu zwei Stunden zur Übernahme bereitgehalten.</p>
-  </div>
-  <dialog class="wd-dialog" aria-label="Deine Website in der Großansicht">
-    <div class="wd-dialog-head">
-      <div><button type="button" data-view="laptop">Laptop</button><button type="button" data-view="phone">Handy</button></div>
-      <button type="button" data-close aria-label="Großansicht schließen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-    </div>
-    <div class="wd-zoom-area"><div class="wd-zoom-frame"></div></div>
-    <p>Beispielansicht · Die Texte und Motive sind Vorschläge.</p>
-  </dialog>
-  <template class="wd-page">
-    <div class="wd-preview">
-      <div class="wd-status"><span>9:41</span><i></i><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M1 8V6m3 2V4m3 4V2m3 6V0m4 2q4-3 8 0m-7 2q3-2 6 0m-4 2q1-1 2 0m6-4h7v5h-7z"/></svg></div>
-      <div class="wd-site-nav">
-        <span class="wd-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1v30M1 16h30M5 5l22 22m0-22L5 27M2 10l28 12M10 2l12 28M22 2 10 30m20-20L2 22"/></svg><b data-brand></b></span>
-        <div class="wd-navtext"><span data-pages></span><span>Über uns</span><span>Kontakt <svg class="wd-uparrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
-        <svg class="wd-hamb" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M8 16h13"/></svg>
-      </div>
-      <div class="wd-site-hero">
-        <div class="wd-site-copy">
-          <span data-sector></span>
-          <p><b data-first></b> <i data-second></i></p>
-          <span class="wd-demo-button"><span data-button></span> <b aria-hidden="true"><svg class="wd-uparrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></b></span>
-        </div>
-        <div class="wd-art"><div class="wd-image"></div><span class="wd-print" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20"/></svg></span></div>
-      </div>
-      <div class="wd-services"></div>
-    </div>
-  </template>
-</section>
+  </section>
+  <details class="more-home" id="filme">
+    <summary>Firmenvideo und Kurzvideos</summary>
     <div class="br-after">
       <div class="br-feature studio-sample">
         <div>
@@ -975,39 +915,7 @@
         <figcaption id="br-caption"><strong>Beispiel einer Fahrradwerkstatt</strong><span>30 Sek. · KI-Stimme · <a href="newsletter/werkstatt.html">Zum Filmtext</a></span></figcaption>
       </figure>
       </div>
-      <nav class="sales-paths reveal" aria-label="Dein nächster Schritt">
-      <a href="website-check/"><span class="kicker">Kostenlos · ohne E-Mail</span><strong>Deine Website prüfen</strong><span>Gib deine Domain ein und erhalte fünf konkrete Hinweise zur Startseite.</span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="27" height="27"><path d="M5 19 19 5M6 5h13v13"/></svg></b></a>
-      <a href="beispiele/"><span class="kicker">Fünf interaktive Demos</span><strong>Branchenbeispiele</strong><span>Probiere aus, wie Kunden einen Haarschnitt auswählen oder ihre Fahrradreparatur vorbereiten.</span><b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="27" height="27"><path d="M5 19 19 5M6 5h13v13"/></svg></b></a>
-    </nav>
     </div>
-  </section>
-
-  <section class="nl" id="newsletter" aria-labelledby="nl-title" tabindex="-1">
-    <div class="nl-card">
-      <div class="br-sign">
-        <div class="kicker">Kostenloser Newsletter</div>
-        <h2 id="nl-title">Wie entsteht ein <em>Kurzvideo?</em></h2>
-        <p>Hol dir das Skript zum Echo-Video mit sechs Szenen, Bildideen und Quellen. Im Newsletter zeigen wir dir, wie wir unsere Videos machen, und stellen dir gelegentlich Angebote von BlazeRidge vor.</p>
-      <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
-        <label class="sr" for="nl-email">E-Mail-Adresse</label>
-        <input id="nl-email" aria-describedby="nl-note" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
-        <input type="hidden" name="quelle" id="nl-quelle" value="website">
-        <div hidden aria-hidden="true">
-          <label for="nl-company">Dieses Feld bitte leer lassen</label>
-          <input type="text" name="company_url" id="nl-company" tabindex="-1" autocomplete="off">
-        </div>
-        <button class="btn btn-primary" type="submit">Newsletter abonnieren</button>
-      </form>
-      <p class="nl-note" id="nl-note">Bestätige deine Anmeldung über den Link in der ersten E-Mail. Danach bekommst du das Skript. Du kannst dich in jeder Ausgabe abmelden. <a href="datenschutz.html">Datenschutz</a></p>
-      </div>
-      <a class="br-echo" href="downloads/warum-gibt-es-ein-echo.html#video">
-        <img src="media/newsletter/echo.jpg" loading="lazy" decoding="async" alt="" width="540" height="960">
-        <span><strong>Warum gibt es ein Echo?</strong><small>Beispiel ansehen · 30 Sek.</small></span>
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path fill="#160800" d="M16 12 L28 20 16 28 Z"/></svg>
-      </a>
-    </div>
-  </section>
-
   <section class="tk" aria-label="BlazeRidge auf TikTok">
     <span class="eyebrow reveal"><span class="dot"></span>BlazeRidge auf TikTok</span>
         <h2 class="question"><span class="lead-q">Was wäre, wenn …</span><span class="q-wrap"><span class="q" id="q">die Sonne verschwindet?</span></span></h2>
@@ -1087,17 +995,63 @@
     </a>
     <ul class="socials reveal" aria-label="BlazeRidge in sozialen Netzwerken"><li><a href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="TikTok @blazeridge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48Z"/></svg><span>TikTok</span></a></li><li><a href="https://www.instagram.com/blazeridge.original/" target="_blank" rel="noopener" aria-label="Instagram @blazeridge.original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/blazeridge.original" target="_blank" rel="noopener" aria-label="Facebook BlazeRidge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook</span></a></li></ul>
   </section>
+  </details>
+  <details class="more-home" id="news">
+    <summary>Newsletter und kostenloses Beispielskript</summary>
+  <section class="nl" id="newsletter" aria-labelledby="nl-title" tabindex="-1">
+    <div class="nl-card">
+      <div class="br-sign">
+        <div class="kicker">Kostenloser Newsletter</div>
+        <h2 id="nl-title">Wie entsteht ein <em>Kurzvideo?</em></h2>
+        <p>Hol dir das Skript zum Echo-Video mit sechs Szenen, Bildideen und Quellen. Im Newsletter zeigen wir dir, wie wir unsere Videos machen, und stellen dir gelegentlich Angebote von BlazeRidge vor.</p>
+      <form class="nl-form" action="https://hook.eu1.make.com/blk7x5yesn6x3l78s9jxle6d410uqtws" method="post">
+        <label class="sr" for="nl-email">E-Mail-Adresse</label>
+        <input id="nl-email" aria-describedby="nl-note" type="email" name="email" required autocomplete="email" placeholder="deine@email.de" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Bitte gib eine vollständige E-Mail-Adresse ein.">
+        <input type="hidden" name="quelle" id="nl-quelle" value="website">
+        <div hidden aria-hidden="true">
+          <label for="nl-company">Dieses Feld bitte leer lassen</label>
+          <input type="text" name="company_url" id="nl-company" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" type="submit">Newsletter abonnieren</button>
+      </form>
+      <p class="nl-note" id="nl-note">Bestätige deine Anmeldung über den Link in der ersten E-Mail. Danach bekommst du das Skript. Du kannst dich in jeder Ausgabe abmelden. <a href="datenschutz.html">Datenschutz</a></p>
+      </div>
+      <a class="br-echo" href="downloads/warum-gibt-es-ein-echo.html#video">
+        <img src="media/newsletter/echo.jpg" loading="lazy" decoding="async" alt="" width="540" height="960">
+        <span><strong>Warum gibt es ein Echo?</strong><small>Beispiel ansehen · 30 Sek.</small></span>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path fill="#160800" d="M16 12 L28 20 16 28 Z"/></svg>
+      </a>
+    </div>
+  </section>
+
+  </details>
 </main>
 
 <footer>
   <span>© 2026 BlazeRidge</span>
   <ul class="socials socials-sm" aria-label="BlazeRidge in sozialen Netzwerken"><li><a href="https://www.tiktok.com/@blazeridge" target="_blank" rel="noopener" aria-label="TikTok @blazeridge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.7 5.7 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48Z"/></svg><span>TikTok</span></a></li><li><a href="https://www.instagram.com/blazeridge.original/" target="_blank" rel="noopener" aria-label="Instagram @blazeridge.original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li><li><a href="https://www.facebook.com/blazeridge.original" target="_blank" rel="noopener" aria-label="Facebook BlazeRidge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook</span></a></li></ul>
-  <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="#angebote">Angebote</a> · <a href="website-check/">Website-Check</a> · <a href="beispiele/">Beispiele</a> · <a href="#newsletter">Newsletter abonnieren</a> · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="#angebote">Angebote</a> · <a href="website-check/">Website-Check</a> · <a href="#beispiele">Beispiele</a> · <a href="website-designer/">Designer</a> · <a href="webdesign/">Webdesign</a> · <a href="design-test/">Design-Test</a> · <a href="was-koennen-wir/">Motion-Beispiele</a> · <a href="login.html" data-auth-nav>Login</a> · <a href="anfrage/">Anfragen</a> · <a href="#newsletter">Newsletter abonnieren</a> · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a></span>
 </footer>
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const manualMedia = reduce || !!(navigator.connection && navigator.connection.saveData);
+
+  // Keep old bookmark and campaign links working with the shorter homepage.
+  function showDestination() {
+    if (location.hash === '#designer') {
+      location.replace('website-designer/' + location.search);
+      return;
+    }
+    const section = document.getElementById(location.hash.slice(1));
+    const box = section?.closest('details.more-home');
+    if (box && !box.open) {
+      box.open = true;
+      requestAnimationFrame(() => section.scrollIntoView({block:'start'}));
+    }
+  }
+  addEventListener('hashchange', showDestination);
+  showDestination();
 
   // ---------- Feed wall: play only visible clips ----------
   const vio = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.05 });
@@ -1108,9 +1062,14 @@
   const q = document.getElementById('q');
   const wrap = q.parentElement;
   const fit = () => { q.style.fontSize = '1em'; const r = wrap.clientWidth / q.scrollWidth; q.style.fontSize = (r < 1 ? r * 0.98 : 1) + 'em'; };
+  document.getElementById('filme').addEventListener('toggle', e => {
+    if (e.target.open) fit();
+    else e.target.querySelectorAll('video').forEach(v=>v.pause());
+  });
   document.fonts.ready.then(fit); addEventListener('resize', fit);
   let qi = 0;
   if (!reduce) setInterval(() => {
+    if (!q.offsetWidth) return;
     q.classList.add('out');
     setTimeout(() => {
       qi = (qi + 1) % questions.length;
@@ -1493,7 +1452,7 @@
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
 <script src="site-bolts.js?v=20261129" defer></script>
-<script src="site-menu.js?v=20261224a" defer></script>
+<script src="site-menu.js?v=20261224b" defer></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get('quelle');
