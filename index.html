@@ -806,6 +806,40 @@
       repeating-conic-gradient(from 100deg at 50% 0,#62e99636 0 .23deg,transparent .3deg 10deg)}
     .with-portal .istage .intro-offer,header.nav .pill {backdrop-filter:none;-webkit-backdrop-filter:none}
     .with-portal .hinge-scene :is(.shell,.glass) {will-change:transform}
+    /* Let the browser sample the lid and heading at the scroll position.
+       Both sides meet at 37.5% with matching edge velocity. */
+    .with-portal .hinge-scene :is(.shadow,.rim) {will-change:opacity,transform}
+    .native-lid.with-portal :is(.shell,.glass,.shadow,.rim,.i-start) {
+      animation:var(--lid-track) auto linear both;
+      animation-timeline:scroll(root block);
+      animation-range:0px 47.85svh;
+    }
+    .native-lid.with-portal .shell {--lid-track:lid-back}
+    .native-lid.with-portal .glass {--lid-track:lid-front}
+    .native-lid.with-portal .shadow {--lid-track:lid-shade}
+    .native-lid.with-portal .rim {--lid-track:lid-edge}
+    .native-lid.with-portal .i-start {--lid-track:lid-title;animation-range:2.2svh 18.7svh;animation-timing-function:ease-in-out}
+    @keyframes lid-back {
+      from {transform:translate3d(0,16%,0) scale(1.052,1.12);animation-timing-function:cubic-bezier(.3333,.08,.6667,.54)}
+      37.5%,to {transform:translate3d(0,16%,0) scale(1.034,0)}
+    }
+    @keyframes lid-front {
+      from,37.5% {transform:scaleY(0);animation-timing-function:cubic-bezier(.3333,.46,.6667,1)}
+      to {transform:scaleY(1)}
+    }
+    @keyframes lid-shade {
+      from {opacity:.89;animation-timing-function:ease-in-out}
+      42%,to {opacity:0}
+    }
+    @keyframes lid-edge {
+      from,29% {opacity:0;transform:translate3d(0,617%,0)}
+      37.5% {opacity:.95;transform:translate3d(0,0,0)}
+      46%,to {opacity:0;transform:translate3d(0,-612%,0)}
+    }
+    @keyframes lid-title {
+      from {opacity:1;transform:translate3d(0,0,0)}
+      to {opacity:0;transform:translate3d(0,-30px,0)}
+    }
     .istage .gflash {display:none}
     .with-portal .istage {background:#050505}
     .with-portal .istage::after {background:linear-gradient(#050505b3,transparent 16%,transparent 84%,#050505)}
@@ -1151,7 +1185,8 @@
     if (e.target.open) fit();
     else e.target.querySelectorAll('video').forEach(v=>v.pause());
   });
-  document.fonts.ready.then(fit); addEventListener('resize', fit);
+  const fitVisible = () => { if (document.getElementById('filme').open) fit(); };
+  document.fonts.ready.then(fitVisible); addEventListener('resize', fitVisible);
   let qi = 0;
   if (!reduce) setInterval(() => {
     if (!q.offsetWidth) return;
@@ -1397,20 +1432,25 @@
     // projections through edge-on, with a reflection on the exposed rim.
     const rig=stage.querySelector('.hinge-scene');
     const [shade,glass,shell,rim]=['shadow','glass','shell','rim'].map(c=>rig.querySelector('.'+c));
-    let mobileMetrics=null, angleTime=0, lastStamp=0;
+    const nativeLid=CSS.supports('animation-timeline','scroll(root block)') &&
+      CSS.supports('animation-range','0px 47.85svh') && CSS.supports('animation-duration','auto');
+    section.parentElement.classList.toggle('native-lid',nativeLid);
+    let mobileMetrics=null;
     function measureMobile() {
       const r=section.getBoundingClientRect();
       mobileMetrics={top:r.top+scrollY,travel:Math.max(1,zone.getBoundingClientRect().top-r.top),
         center:label.offsetTop+label.offsetHeight/2, L:layout(0)};
     }
     function hinge(k) {
-      const angle=(k-.355)*Math.PI*.61;
-      const back=clamp(-Math.sin(angle)/.6295),front=clamp(Math.sin(angle)/.9445);
+      // Same two cubic curves for engines without scroll timelines.
+      const t=clamp(k/.375), u=clamp((k-.375)/.625);
+      const back=(1-t)*(1-t)*(1-t+2.76*t)+1.38*t*t*(1-t);
+      const front=1.38*u*(1-u)*(1-u)+u*u*(3-2*u);
       shell.style.transform='translate3d(0,16%,0) scale('+lerp(1.034,1.052,back)+','+(1.12*back)+')';
-      glass.style.transform='translate3d(0,0,0) scaleY('+front+')';
-      shade.style.opacity=back*.89;
-      rim.style.transform='translate3d(0,'+((back*310-front*451)/13.95*100)+'%,0) scaleX('+lerp(1,.966,back)+')';
-      rim.style.opacity=1-sstep(0,.15,Math.abs(angle));
+      glass.style.transform='scaleY('+front+')';
+      shade.style.opacity=.89*(1-sstep(0,.42,k));
+      rim.style.transform='translate3d(0,'+((back*31-front*51.6)/1.55*100)+'%,0)';
+      rim.style.opacity=.95*clamp(1-Math.abs(k-.375)/.085);
     }
     function unfold(L,zoom,light,center) {
       const cx=L.ox+804*L.s, cy=L.oy+294*L.s;
@@ -1433,25 +1473,15 @@
       sheet.style.setProperty('--title-in',sstep(.62,1,light));
       sheet.style.setProperty('--read',sstep(.16,.68,zoom));
     }
-    function renderMobile(now) {
+    function renderMobile() {
       const {top,travel,center,L}=mobileMetrics;
       const p=clamp((scrollY-top)/travel);
-      const goal=sstep(0,.435,p);
-      const dt=now-lastStamp;
-      if (p===lastP && goal===angleTime) return;
-      // Smooth small, irregular touch deltas. Direct anchor jumps and
-      // the resting positions always resolve on the first frame.
-      if (p===0 || p>=.435 || lastP<0 || dt>96 || dt<=0) angleTime=goal;
-      else angleTime=lerp(angleTime,goal,1-Math.exp(-dt/32));
-      if (Math.abs(goal-angleTime)<.0006) angleTime=goal;
-      if (angleTime!==goal) request();
-      lastStamp=now;
-      if (p<.45 || lastP<.45) hinge(angleTime);
       if (lastP===p) return;
+      if (!nativeLid && (p<.44 || lastP<.44)) hinge(clamp(p/.435));
       const light=sstep(.44,.55,p), zoom=sstep(.56,1,p);
       const through=p>=1-.5/travel, flying=light>0&&!through;
       const faded=sstep(.56,.68,p),available=through||zoom>.47;
-      if (lastP<.18||p<.18) {
+      if (!nativeLid && (lastP<.18||p<.18)) {
         const a=1-sstep(.02,.17,p);
         iStart.style.opacity=a;
         iStart.style.transform='translate3d(0,'+(-(1-a)*30)+'px,0)';
@@ -1510,7 +1540,7 @@
       if (motionPref.matches || document.hidden || !W || !H) return;
       if (compact.matches) {
         if(!mobileMetrics) measureMobile();
-        renderMobile(now);return;
+        renderMobile();return;
       }
       const r = section.getBoundingClientRect(), origin = zone.getBoundingClientRect().top;
       const runway = origin - r.top, p = clamp(-r.top / Math.max(1,runway));
@@ -1604,7 +1634,11 @@
       stage.style.background='';
       size(); dirty=true;request();
     }
-    addEventListener('scroll',request,{passive:true});
+    addEventListener('scroll',()=>{
+      if(nativeLid && compact.matches && mobileMetrics && lastP>=0 && lastP<.43 &&
+         scrollY-mobileMetrics.top<mobileMetrics.travel*.43) return;
+      request();
+    },{passive:true});
     addEventListener('pageshow',request);
     document.addEventListener('visibilitychange',request);
     function remeasure(){
@@ -1646,7 +1680,19 @@
 </script>
 <script src="js/auth-config.js"></script>
 <script src="js/auth.js"></script>
-<script src="site-bolts.js?v=20261129" defer></script>
+<script>
+  // Avoid allocating a full-window canvas during mobile toolbar resizing.
+  const wideScreen = matchMedia('(min-width:971px) and (min-height:546px)');
+  function loadBolts() {
+    if (!wideScreen.matches) return;
+    wideScreen.removeEventListener('change',loadBolts);
+    const script=document.createElement('script');
+    script.src='site-bolts.js?v=20261129';
+    document.body.append(script);
+  }
+  wideScreen.addEventListener('change',loadBolts);
+  loadBolts();
+</script>
 <script src="site-menu.js?v=20261224b" defer></script>
 <script>
   (function () {
