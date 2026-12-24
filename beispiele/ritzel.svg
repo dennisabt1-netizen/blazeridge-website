@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 540">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 540">
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+  :target .wheel {animation:turn 2.45s linear infinite}
+  :target .rear {transform-origin:194px 329px}
+  :target .front {transform-origin:657px 329px}
+  :target .crank {transform-origin:381px 355px;animation:turn 6.37s linear infinite}
+  :target .chain {animation:chain 2.45s linear infinite}
+  @keyframes turn {to{transform:rotate(360deg)}}
+  @keyframes chain {to{stroke-dashoffset:-126}}
+ }
+</style>
 <defs>
  <linearGradient id="frame" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#edff71"/><stop offset=".95" stop-color="#9ad404"/></linearGradient>
  <linearGradient id="rim"><stop stop-color="#d1d7de"/><stop offset=".4" stop-color="#768295"/><stop offset="1" stop-color="#edfbff"/></linearGradient>
@@ -12,11 +23,12 @@
  <g id="sext"><use href="#sp"/><use href="#sp" transform="rotate(12)"/><use href="#sp" transform="rotate(24)"/><use href="#sp" transform="rotate(36)"/><use href="#sp" transform="rotate(48)"/></g>
  <use href="#sext" transform="rotate(60)"/><use href="#sext" transform="rotate(120)"/>
  <circle r="31" fill="#e1e9fa" stroke="#716d88" stroke-width="5"/><circle r="24" fill="none" stroke="#110e1f" stroke-width="5" stroke-dasharray="10 10"/><circle r="11" fill="#100a18"/>
+ <path d="M-130 -71A148 148 0 0 1 -40 -143M130 71A148 148 0 0 1 40 143" stroke="#e1ff51" fill="none" stroke-width="7" stroke-linecap="round"/>
  <path d="M-103 -117A156 156 0 0 1 -42 -151" fill="none" stroke="#ecf1f8" stroke-width="5"/>
  </g>
 </defs>
 <ellipse cx="428" cy="504" rx="370" ry="13" fill="#0f112e" opacity=".28"/>
-<use href="#wheel" x="194" y="329"/><use href="#wheel" x="657" y="329"/>
+<g class="wheel rear"><use href="#wheel" x="194" y="329"/></g><g class="wheel front"><use href="#wheel" x="657" y="329"/></g>
 <g stroke="#13112a" stroke-linecap="round" fill="none">
  <path d="M303 65L382 356M593 166L560 56L618 38" stroke-width="16"/>
  <path d="M195 329L324 142L589 121L381 355L195 329M588 121L657 329" stroke-width="20" stroke-linejoin="round"/>
@@ -34,10 +46,10 @@
 <g stroke="#102042" stroke-width="7"><path d="M475 237L503 262M487 223L515 248M501 208L527 233"/></g>
 <g stroke="#dbe4ff" fill="none">
  <path d="M192 309L381 303A52 52 0 0 1 381 407L194 349A20 20 0 0 1 192 309Z" stroke="#272339" stroke-width="8"/>
- <path d="M192 309L381 303A52 52 0 0 1 381 407L194 349A20 20 0 0 1 192 309Z" stroke-width="3" stroke-dasharray="3 4"/>
+ <path d="M192 309L381 303A52 52 0 0 1 381 407L194 349A20 20 0 0 1 192 309Z" stroke-width="3" class="chain" stroke-dasharray="3 4"/>
  <circle cx="381" cy="355" r="47" stroke="#1b1730" stroke-width="11"/>
- <path d="M381 310V402M337 355H429" stroke="#151327" stroke-width="13"/>
- <path d="M381 355L430 412H454M381 355L331 298H306" stroke="#13111e" stroke-width="13" stroke-linecap="round"/>
+ <g class="crank"><path d="M381 310V402M337 355H429" stroke="#151327" stroke-width="13"/>
+ <path d="M381 355L430 412H454M381 355L331 298H306" stroke="#13111e" stroke-width="13" stroke-linecap="round"/></g>
  <circle cx="381" cy="355" r="10" stroke-width="4"/>
  <path d="M590 74Q695 138 601 207M597 83Q506 188 343 152T202 305" stroke="#121329" stroke-width="3"/>
 </g>

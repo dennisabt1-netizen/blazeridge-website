@@ -1,4 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 615">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 615">
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+  :target .steam path {animation:rise 2.8s ease-in-out infinite}
+  :target .steam path:nth-child(2) {animation-delay:-1.6s}
+  :target .steam path:nth-child(3) {animation-delay:-.8s}
+  :target .grain {transform-origin:117px 257px;animation:grain 4.6s ease-in-out infinite}
+  :target .loaf {transform-origin:366px 463px;animation:bake 5.5s ease-in-out infinite}
+  @keyframes rise {
+   0% {transform:translate(-6px,25px);opacity:0}
+   30% {opacity:1} 50% {transform:translate(8px,0)}
+   75% {opacity:.76} 100% {transform:translate(-6px,-33px);opacity:0}
+  }
+  @keyframes grain {0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(11deg)}}
+  @keyframes bake {0%,100%{transform:scaleY(.97)} 50%{transform:scaleY(1.05)}}
+ }
+</style>
 <defs>
  <linearGradient id="bread" x1=".25" y1="0" x2=".3" y2=".93"><stop stop-color="#ffc169"/><stop offset=".52" stop-color="#e58a37"/><stop offset=".92" stop-color="#a3421c"/><stop offset="1" stop-color="#693015"/></linearGradient>
  <pattern id="dots" width="79" height="62" patternUnits="userSpaceOnUse"><g fill="#76310e" opacity=".6"><ellipse cx="27" cy="13" rx="2.8" ry="2"/><ellipse cx="46" cy="50" rx="3.3" ry="1.7"/><circle cx="63" cy="26" r="1.9"/><circle cx="7" cy="37" r="1.6"/></g><g stroke="#ffe4a8" stroke-width="3" stroke-linecap="round"><path d="M17 51L25 48M42 8L51 11M59 34L67 31"/></g></pattern>
@@ -18,6 +34,7 @@
  </g>
 </defs>
 <ellipse cx="357" cy="502" rx="285" ry="56" fill="#c88745" opacity=".31"/>
+<g class="loaf">
 <g transform="translate(360 337) rotate(-12) translate(-360 -337)">
  <use href="#shape" fill="url(#bread)" stroke="#652f17" stroke-width="7"/>
  <use href="#shape" fill="url(#dots)"/>
@@ -29,10 +46,11 @@
  <use href="#score" transform="translate(562 222) rotate(15) scale(.86)"/>
  <path d="M145 320Q217 178 372 176M364 194Q409 175 448 202M485 202L521 218M598 261L608 282" fill="none" stroke="#fff1bc" stroke-width="6" stroke-linecap="round"/>
 </g>
+</g>
 <use href="#wheat" transform="translate(525 511) rotate(51) scale(1.2)"/><use href="#wheat" transform="translate(500 527) rotate(78)"/>
-<use href="#wheat" transform="translate(117 216) rotate(-17) scale(.83)"/>
-<g stroke="#883817" stroke-width="5.6" fill="none" stroke-linecap="round">
- <path d="M277 133C305 96 242 86 269 49M344 116C383 67 313 65 346 24M399 103Q416 90 401 73T407 44"/>
+<g class="grain"><use href="#wheat" transform="translate(117 216) rotate(-17) scale(.83)"/></g>
+<g class="steam" stroke="#883817" stroke-width="8" fill="none" stroke-linecap="round">
+ <path d="M277 133C305 96 242 86 269 49"/><path d="M344 116C383 67 313 65 346 24"/><path d="M399 103Q416 90 401 73T407 44"/>
 </g>
 <g fill="#ad531e"><circle cx="186" cy="566" r="6"/><circle cx="219" cy="554" r="4"/><circle cx="125" cy="549" r="9"/><circle cx="250" cy="555" r="7"/><circle cx="332" cy="554" r="3"/></g>
 </svg>

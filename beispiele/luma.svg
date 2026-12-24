@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680">
-  <defs>
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680">
+<style>
+ @media (prefers-reduced-motion:no-preference) {
+  :target .hoop {transform-origin:346px 349px;animation:swing 4.4s ease-in-out infinite}
+  :target .glint {transform-origin:center;transform-box:fill-box;animation:sparkle 3.6s ease-in-out infinite}
+  :target .glint:nth-child(2) {animation-delay:-.65s}
+  :target .glint:nth-child(3) {animation-delay:-1.15s}
+  :target .glint:nth-child(4) {animation-delay:-1.75s}
+  :target .silk {animation:sheen 4.4s ease-in-out infinite}
+  @keyframes swing {0%,70%,100%{transform:rotate(0)} 20%{transform:rotate(17deg)} 43%{transform:rotate(-10deg)} 59%{transform:rotate(4deg)}}
+  @keyframes sparkle {0%,64%,100%{transform:scale(.62) rotate(-22deg);opacity:.54} 30%{transform:scale(1.48) rotate(25deg);opacity:1}}
+  @keyframes sheen {0%{stroke-dashoffset:160} 55%,100%{stroke-dashoffset:-780}}
+ }
+</style>
+<defs>
     <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#f8a88d"/><stop offset="1" stop-color="#dc5745"/></linearGradient>
     <linearGradient id="skin" x1=".7" x2=".15" y2=".92"><stop stop-color="#c1684d"/><stop offset=".62" stop-color="#ffbb99"/><stop offset="1" stop-color="#ec956d"/></linearGradient>
     <linearGradient id="hair" x2="1" y2=".26"><stop stop-color="#331c26"/><stop offset=".55" stop-color="#492029"/><stop offset="1" stop-color="#341321"/></linearGradient>
@@ -25,13 +38,14 @@
       <use href="#lock"/><use href="#lock" transform="translate(15 -5)"/><use href="#lock" transform="translate(31 -9)"/><use href="#lock" transform="translate(49 -11)"/>
       <path d="M452 100C591 142 501 224 563 319S601 493 572 511M470 116C537 187 457 215 561 351Q610 438 547 507"/>
     </g>
+    <g class="silk" fill="none" stroke="#ffd28b" stroke-width="5" stroke-dasharray="150 1060" stroke-dashoffset="160"><use href="#lock"/><use href="#lock" transform="translate(31 -9)"/></g>
     <path d="M405 128C388 214 536 190 535 335M452 153C427 192 483 224 491 238" stroke="#9a4c42" stroke-width="6"/>
-    <ellipse cx="359" cy="400" rx="39" ry="53" transform="rotate(-14 359 400)" stroke="#ffca70" stroke-width="7"/>
+    <g class="hoop"><ellipse cx="359" cy="400" rx="39" ry="53" transform="rotate(-14 359 400)" stroke="#ffca70" stroke-width="7"/></g>
     <path d="M348 349Q375 325 381 301" stroke="#734038" stroke-width="4"/>
     <path d="M550 250L468 314M556 267L479 330" stroke="#ffdc8a" stroke-width="8"/>
   </g>
   <circle cx="346" cy="349" r="12" fill="#ffecbc"/>
   <path d="M114 680Q123 602 229 563L304 513Q355 558 428 514C489 566 554 526 650 680Z" fill="#af312e"/>
   <path d="M229 563Q335 633 510 551M201 585Q355 675 546 565" stroke="#ff9a76" stroke-width="2.3" fill="none"/>
-  <g fill="#fff1cd"><use href="#star" x="143" y="214"/><use href="#star" transform="translate(603 170) scale(.8)"/><use href="#star" transform="translate(633 130) scale(.38)"/><use href="#star" transform="translate(192 479) scale(.48)"/></g>
+  <g fill="#fff1cd"><g class="glint"><use href="#star" x="143" y="214"/></g><g class="glint"><use href="#star" transform="translate(603 170) scale(.8)"/></g><g class="glint"><use href="#star" transform="translate(633 130) scale(.38)"/></g><g class="glint"><use href="#star" transform="translate(192 479) scale(.48)"/></g></g>
 </svg>

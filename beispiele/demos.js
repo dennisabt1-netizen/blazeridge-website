@@ -1,6 +1,19 @@
 (() => {
  'use strict';
  const get=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ // Keep all results current, even when a visitor makes several quick selections.
+ const pending = new WeakMap();
+ function present(selector) {
+  if (!document.documentElement.classList.contains('scenes-on') || !Element.prototype.animate) return;
+  all(selector).forEach((el,i) => {
+   pending.get(el)?.cancel();
+   const effect = el.animate([
+    {opacity:.48,translate:'0 9px'},
+    {opacity:1,translate:'0 0'}
+   ],{duration:380,delay:i*48,easing:'cubic-bezier(.17,.8,.25,1)',fill:'backwards'});
+   pending.set(el,effect);
+  });
+ }
  function select(sel,fn){
   const buttons=all(sel+' button');
   buttons.forEach((b,index)=>b.addEventListener('click',()=>{
@@ -21,9 +34,11 @@
   const report=()=>{
    const cut=get('.services [aria-pressed=true]'),when=get('.times [aria-pressed=true]');
    get('#slot').textContent=[cut.dataset.cut,when.textContent,cut.querySelector('b').textContent].join(' · ');
+   present('#slot');
   };
   select('.services',i=>{
    all('.times button').forEach((a,n)=>{a.textContent=times[i][n];a.setAttribute('aria-pressed',String(n===0))});
+   present('.times button');
    report();
   });
   select('.times',report);
@@ -50,7 +65,7 @@
    get('#cabinet').innerHTML=markup;
   }
   get('#width').addEventListener('input',draw);
-  select('.woods',draw);draw();
+  select('.woods',()=>{draw();present('#cabinet > g > g, #sizes')});draw();
  }
  if(get('#dishes')){
   const data=[
@@ -63,7 +78,8 @@
    get('#diet').hidden=menu===2;
    get('#dishes').innerHTML=data[menu].filter(a=>menu===2||!vegetarian.checked||a[3]).map(([head,desc,price])=>'<div><div><h3>'+head+'</h3><p>'+desc+'</p></div><b>'+price+' €</b></div>').join('');
   }
-  select('.courses',i=>{menu=i;draw()});vegetarian.addEventListener('change',draw);draw();
+  function changeMenu(){draw();present('#dishes > div')}
+  select('.courses',i=>{menu=i;changeMenu()});vegetarian.addEventListener('change',changeMenu);draw();
  }
  if(get('.faults')){
   const info=[
@@ -74,6 +90,7 @@
   select('.faults',i=>{
    const row=info[i];
    ['where','fault','care','fee'].forEach((id,j)=>get('#'+id).textContent=row[j]);
+   present('#where, #fault, #care, #fee');
    const p=get('#part');p.style.left=row[4]+'%';p.style.top=row[5]+'%';
    if(window.matchMedia('(max-width:770px)').matches) get('.frame').scrollIntoView({block:'start'});
   });
@@ -89,6 +106,6 @@
   function draw(i,b){
    get('#oven').innerHTML='<h3>'+b.getAttribute('aria-label')+'</h3>'+bakes[i].map(([time,item,price])=>'<p><b>'+time+'</b>'+item+'<span>'+price+' €</span></p>').join('');
   }
-  select('.days',draw);draw(0,get('.days button'));
+  select('.days',(i,b)=>{draw(i,b);present('#oven > *')});draw(0,get('.days button'));
  }
 })();
