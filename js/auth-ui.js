@@ -82,24 +82,36 @@
     if (!handlersReady) e.preventDefault();
   }, true);
 
-  var callback = (function () {
-    var query = new URLSearchParams(location.search);
-    var hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
-    var stored = "";
-    var remembered = false;
-    try {
-      stored = localStorage.getItem("blazeridge-auth-code-verifier") || "";
-      remembered = sessionStorage.getItem("blazeridge-recovery") === "1";
-    } catch (err) {}
-    return {
-      code: query.get("code") || "",
-      type: query.get("type") || hash.get("type") || "",
-      error: query.get("error") || hash.get("error") || "",
-      errorDescription: query.get("error_description") || hash.get("error_description") || "",
-      verifierSaysRecovery: (stored.split("/").pop() === "recovery"),
-      remembered: remembered
-    };
-  })();
+  // Only an SDK-confirmed PKCE exchange can open the recovery form.
+  var query = new URLSearchParams(location.search);
+  var callback = page === "account" && (query.has("code") || query.has("error") ||
+    query.has("type") || /(?:^#|&)(?:access_token|error|type)=/.test(location.hash));
+  var code = callback && query.getAll("code").length === 1 && !query.has("error") && query.get("code");
+  if (callback) history.replaceState({}, "", location.pathname);
+  var recovery = false, recoverySessionId = null;
+  window.addEventListener("br:session-ended", function () {
+    recovery = false;
+    recoverySessionId = null;
+    document.querySelectorAll('input[type="password"]').forEach(function (el) { el.value = ""; });
+  });
+
+  // Reject simple form fillers and concurrent duplicate submits before sending data.
+  document.querySelectorAll("[data-auth-form]").forEach(function (form) {
+    var trap = document.createElement("input");
+    trap.type = "text";
+    trap.name = "business_fax";
+    trap.tabIndex = -1;
+    trap.autocomplete = "off";
+    trap.setAttribute("aria-hidden", "true");
+    trap.style.cssText = "position:absolute;left:-10000px;top:0;width:1px;height:1px;opacity:0";
+    form.appendChild(trap);
+    form.addEventListener("submit", function (event) {
+      if (!handlersReady || trap.value || form.querySelector("[type=submit]").disabled) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+  });
 
   var status = auth.readConfig();
   if (!status.configured) {
@@ -119,8 +131,16 @@
   if (notice) notice.hidden = true;
   if (loading) loading.hidden = false;
 
-  auth.client().then(function (supabase) {
-    var recovery = callback.type === "recovery" || callback.remembered || (callback.code && callback.verifierSaysRecovery);
+  auth.client().then(async function (supabase) {
+    var invalidLink = !!callback;
+    if (code) {
+      try {
+        var exchange = await supabase.auth.exchangeCodeForSession(code);
+        invalidLink = !!exchange.error || !exchange.data.session;
+        recovery = !invalidLink && exchange.data.redirectType === "recovery";
+        if (recovery) recoverySessionId = auth.sessionId(exchange.data.session);
+      } catch (_) { invalidLink = true; }
+    }
 
     function fillAccount(session) {
       var panel = document.querySelector('[data-panel="account"]');
@@ -158,9 +178,9 @@
 
     supabase.auth.onAuthStateChange(function (event, session) {
       auth.paintNav(!!(session && session.user));
-      if (event === "PASSWORD_RECOVERY") {
-        recovery = true;
-        try { sessionStorage.setItem("blazeridge-recovery", "1"); } catch (err) {}
+      if (!session || event === "SIGNED_OUT" || (event === "SIGNED_IN" && auth.sessionId(session) !== recoverySessionId)) {
+        recovery = false;
+        recoverySessionId = null;
       }
       renderAccount(session);
     });
@@ -226,7 +246,7 @@
           return;
         }
         if (!auth.passwordOk(password)) {
-          msg(register, "error", "Mindestens 8 Zeichen, davon ein Buchstabe und eine Zahl. Höchstens 72 Zeichen.");
+          msg(register, "error", "Mindestens 12 Zeichen mit Buchstabe und Zahl. Höchstens 72 UTF-8-Bytes.");
           mark(register, "password");
           return;
         }
@@ -257,7 +277,7 @@
             return;
           }
           register.reset();
-          msg(register, "ok", "Schau in dein Postfach und bestätige die E-Mail. Danach kannst du dich anmelden.");
+          msg(register, "ok", "Öffne den Bestätigungslink innerhalb von 15 Minuten im selben Browser.");
         }).catch(function () {
           busy(register, false);
           msg(register, "error", "Keine Verbindung zum Anmeldedienst. Bitte später noch einmal versuchen.");
@@ -299,11 +319,12 @@
     if (recoveryForm) {
       recoveryForm.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (!recovery) return;
         clearInvalid(recoveryForm);
         var password = recoveryForm.elements.password.value;
         var again = recoveryForm.elements.password2.value;
         if (!auth.passwordOk(password)) {
-          msg(recoveryForm, "error", "Mindestens 8 Zeichen, davon ein Buchstabe und eine Zahl. Höchstens 72 Zeichen.");
+          msg(recoveryForm, "error", "Mindestens 12 Zeichen mit Buchstabe und Zahl. Höchstens 72 UTF-8-Bytes.");
           mark(recoveryForm, "password");
           return;
         }
@@ -321,9 +342,14 @@
             return;
           }
           recovery = false;
-          try { sessionStorage.removeItem("blazeridge-recovery"); } catch (err) {}
+          recoverySessionId = null;
           recoveryForm.reset();
-          msg(recoveryForm, "ok", "Dein neues Passwort ist gespeichert.");
+          recoveryForm.closest("[data-panel]").hidden = true;
+          showNotice("Passwort geändert", "Melde dich mit deinem neuen Passwort an.");
+          supabase.auth.signOut().then(function (out) {
+            if (!out.error) location.replace("login.html?reset=done");
+            else showNotice("Passwort geändert", "Bitte melde dich noch ab.", true);
+          }).catch(function () { showNotice("Passwort geändert", "Bitte melde dich noch ab.", true); });
         }).catch(function () {
           busy(recoveryForm, false);
           msg(recoveryForm, "error", "Keine Verbindung zum Anmeldedienst. Bitte später noch einmal versuchen.");
@@ -340,29 +366,21 @@
       var session = result && result.data && result.data.session;
       auth.paintNav(!!(session && session.user));
       if (page === "account") {
-        if (callback.error || callback.errorDescription) {
-          showNotice("Link ungültig", "Der Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.", true, true);
-        } else if (callback.code && !(session && session.user)) {
-          showNotice("Link ungültig", "Der Link funktioniert nur in dem Browser, in dem du ihn angefordert hast, oder er ist abgelaufen. Fordere einen neuen an.", true, true);
+        if (invalidLink) {
+          showNotice("Link ungültig", "Der Link ist abgelaufen, wurde bereits verwendet oder gehört zu einem anderen Browser. Öffne den neuesten Link im selben Browser.", true, true);
         } else if (result.error) {
           showNotice("Anmeldung gerade nicht erreichbar", "Die Sitzung konnte nicht gelesen werden. Bitte lade die Seite neu.", true);
         }
         renderAccount(session);
-        if (callback.code || callback.error || callback.errorDescription || callback.type || location.hash.indexOf("access_token") !== -1) {
-          history.replaceState({}, "", location.pathname);
-        }
       }
     }).catch(function () {
       if (loading) loading.hidden = true;
-      if (page === "account") {
-        if (callback.code || callback.error || callback.errorDescription) {
-          showNotice("Link ungültig", "Der Link funktioniert nur in dem Browser, in dem du ihn angefordert hast, oder er ist abgelaufen. Fordere einen neuen an.", true, true);
-          history.replaceState({}, "", location.pathname);
-        } else {
-          showNotice("Anmeldung gerade nicht erreichbar", "Die Sitzung konnte nicht gelesen werden. Bitte lade die Seite neu.", true);
-        }
-      }
+      showNotice("Anmeldung gerade nicht erreichbar", "Bitte lade die Seite neu.", true);
     });
+    if (page === "login" && query.get("reset") === "done") {
+      history.replaceState({}, "", location.pathname);
+      showNotice("Passwort geändert", "Melde dich mit deinem neuen Passwort an.");
+    }
   }).catch(function () {
     if (loading) loading.hidden = true;
     showNotice("Anmeldung gerade nicht erreichbar", "Die Anmelde-Bibliothek konnte nicht geladen werden. Bitte lade die Seite neu.", true);

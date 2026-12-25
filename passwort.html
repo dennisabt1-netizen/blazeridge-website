@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><script src="/js/br-consent.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://ubykffpdqvlhuijofmcu.supabase.co; object-src 'none'; form-action 'none'; frame-src 'none'">
+<script src="/js/br-consent.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Passwort zurücksetzen – BlazeRidge</title>
@@ -32,13 +35,13 @@
 <main class="auth-main">
   <p class="kicker">Konto</p>
   <h1>Passwort <em>zurücksetzen.</em></h1>
-  <p class="lead">Wir schicken einen Link an deine E-Mail. Damit setzt du auf der Kontoseite ein neues Passwort.</p>
+  <p class="lead">Wir schicken einen Link an deine E-Mail. Öffne ihn innerhalb von 15 Minuten im selben Browser. Er gilt nur einmal.</p>
   <div class="notice" data-auth-notice role="status">
     <strong data-notice-title>Kontozugang wird geladen …</strong>
     <p data-notice-text>Falls das Formular nicht erscheint, aktiviere JavaScript und lade die Seite neu.</p>
   </div>
   <p class="loading" data-auth-loading hidden>Wird geladen …</p>
-  <form data-auth-form="reset" novalidate aria-disabled="true">
+  <form method="post" data-auth-form="reset" novalidate aria-disabled="true">
     <label for="email">E-Mail</label>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required disabled>
     <p class="msg err" data-auth-error role="alert" hidden></p>
@@ -54,8 +57,8 @@
   <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a> <a data-br-settings style="display:inline-flex;align-items:center;min-height:44px;vertical-align:middle;position:relative;touch-action:manipulation;max-width:100%;overflow-wrap:anywhere" href="/datenschutz.html#browser-speicher">Cookie-Einstellungen</a></span>
 </footer>
 <script src="js/auth-config.js"></script>
-<script src="js/auth.js?v=20261223-mail"></script>
-<script src="js/auth-ui.js"></script>
+<script src="js/auth.js?v=20261225-sec1"></script>
+<script src="js/auth-ui.js?v=20261225-sec1"></script>
 <script src="site-menu.js?v=20261224b" defer></script>
 <script defer src="/js/br-scroll.js?v=20261223a"></script></body>
 </html>

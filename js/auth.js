@@ -55,7 +55,7 @@
   }
 
   function passwordOk(pw) {
-    return typeof pw === "string" && pw.length >= 8 && pw.length <= 72 && /\p{L}/u.test(pw) && /\d/.test(pw);
+    return typeof pw === "string" && Array.from(pw).length >= 12 && new TextEncoder().encode(pw).length <= 72 && /\p{L}/u.test(pw) && /\d/.test(pw);
   }
 
   function messageFor(error) {
@@ -68,10 +68,10 @@
     if (code === "invalid_credentials" || message.indexOf("invalid login") !== -1) return "E-Mail oder Passwort stimmt nicht.";
     if (code === "email_not_confirmed" || message.indexOf("email not confirmed") !== -1) return "Bitte bestätige zuerst den Link in deiner E-Mail.";
     if (code === "user_already_exists" || message.indexOf("already registered") !== -1 || message.indexOf("already been registered") !== -1 || message.indexOf("user already") !== -1) {
-      return "Für diese E-Mail gibt es schon ein Konto. Melde dich an oder setze das Passwort zurück.";
+      return "Bitte prüfe dein Postfach oder nutze die Funktion „Passwort vergessen“.";
     }
     if (code === "weak_password" || message.indexOf("password should be") !== -1 || message.indexOf("at least") !== -1) {
-      return "Das Passwort erfüllt die Regeln nicht: mindestens 8 Zeichen, ein Buchstabe und eine Zahl.";
+      return "Das Passwort erfüllt die Regeln nicht: mindestens 12 Zeichen, ein Buchstabe und eine Zahl.";
     }
     if (code.indexOf("rate") !== -1 || message.indexOf("rate limit") !== -1 || message.indexOf("too many") !== -1 || status === 429) {
       return "Zu viele Versuche. Bitte warte einen Moment und versuch es noch einmal.";
@@ -100,6 +100,113 @@
     return new Intl.DateTimeFormat("de-DE", { dateStyle: "long" }).format(d);
   }
 
+  // Security timers are shared by tabs. Refreshing a JWT is not user activity.
+  var SESSION = "blazeridge-auth";
+  var CLOCK = SESSION + "-clock";
+  var IDLE = 30 * 60 * 1000;
+  var MAX = 24 * 60 * 60 * 1000;
+  var deadlineTimer, lastActivity = 0, revoked = new Set();
+
+  function parse(value) {
+    try { return JSON.parse(value); } catch (_) { return null; }
+  }
+
+  function sessionId(session) {
+    var payload = session && jwtPayload(session.access_token);
+    return payload && payload.session_id;
+  }
+
+  function lockPage() {
+    paintNav(false);
+    document.querySelectorAll('[data-panel="account"],[data-panel="recovery"],#sales-access').forEach(function (el) {
+      el.hidden = true;
+    });
+    document.querySelectorAll('[data-email],[data-since]').forEach(function (el) { el.textContent = ""; });
+    var guest = document.querySelector('[data-panel="guest"]');
+    if (guest) guest.hidden = false;
+    window.dispatchEvent(new Event("br:session-ended"));
+  }
+
+  function checkTime(activity) {
+    clearTimeout(deadlineTimer);
+    var raw = localStorage.getItem(SESSION);
+    if (!raw) return null;
+    var session = parse(raw), id = sessionId(session), clock = parse(localStorage.getItem(CLOCK));
+    var now = Date.now();
+    if (!id || !clock || clock.id !== id || !Number.isFinite(clock.start) ||
+        !Number.isFinite(clock.last) || clock.last < clock.start || clock.last > now + 60000 ||
+        now >= clock.start + MAX || now >= clock.last + IDLE) {
+      if (localStorage.getItem(SESSION) !== raw) return checkTime(false);
+      if (id) revoked.add(id);
+      localStorage.removeItem(SESSION);
+      localStorage.removeItem(CLOCK);
+      lockPage();
+      // Revoke only this device's refresh token. Offline expiry must still clear the UI.
+      var cfg = readConfig();
+      if (cfg.configured && session && session.access_token) {
+        fetch(cfg.url + "/auth/v1/logout?scope=local", {
+          method: "POST", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+          headers: { apikey: cfg.key, Authorization: "Bearer " + session.access_token }
+        }).catch(function () {});
+      }
+      return null;
+    }
+    if (activity && now - lastActivity >= 1000) {
+      lastActivity = clock.last = now;
+      localStorage.setItem(CLOCK, JSON.stringify(clock));
+    }
+    deadlineTimer = setTimeout(function () { checkTime(false); }, Math.max(1, Math.min(clock.last + IDLE, clock.start + MAX) - now));
+    return raw;
+  }
+
+  var storage = {
+    getItem: function (key) {
+      return key === SESSION ? checkTime(false) : localStorage.getItem(key);
+    },
+    setItem: function (key, value) {
+      if (key === SESSION) {
+        var id = sessionId(parse(value));
+        var clock = parse(localStorage.getItem(CLOCK));
+        if (!id || revoked.has(id)) throw new Error("Session expired");
+        if (!clock || clock.id !== id) {
+          var now = Date.now();
+          localStorage.setItem(CLOCK, JSON.stringify({ id: id, start: now, last: now }));
+        }
+      }
+      localStorage.setItem(key, value);
+      if (key === SESSION) checkTime(false);
+    },
+    removeItem: function (key) {
+      if (key === SESSION) {
+        var id = sessionId(parse(localStorage.getItem(SESSION)));
+        if (id) revoked.add(id);
+        localStorage.removeItem(CLOCK);
+      }
+      localStorage.removeItem(key);
+    }
+  };
+
+  function watchSession() {
+    checkTime(false);
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (type) {
+      window.addEventListener(type, function (e) {
+        if (e.isTrusted && !document.hidden && Date.now() - lastActivity >= 1000) checkTime(true);
+      }, { capture: true, passive: true });
+    });
+    window.addEventListener("storage", function (e) {
+      if (e.key === SESSION && e.oldValue && !e.newValue) {
+        var oldId = sessionId(parse(e.oldValue));
+        if (oldId) revoked.add(oldId);
+      }
+      if (!e.key || e.key === SESSION || e.key === CLOCK) {
+        if (!checkTime(false)) lockPage();
+      }
+    });
+    function resume() { if (!checkTime(false)) lockPage(); }
+    window.addEventListener("pageshow", function (event) { if (event.persisted) resume(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) resume(); });
+  }
+
   var clientPromise = null;
   function client() {
     var status = readConfig();
@@ -117,13 +224,15 @@
             return;
           }
           try {
+            watchSession();
             resolve(api.createClient(status.url, status.key, {
               auth: {
                 persistSession: true,
                 autoRefreshToken: true,
-                detectSessionInUrl: true,
+                detectSessionInUrl: false,
+                debug: false,
                 flowType: "pkce",
-                storage: window.localStorage,
+                storage: storage,
                 storageKey: "blazeridge-auth"
               }
             }));
@@ -160,6 +269,7 @@
     readConfig: readConfig,
     paintNav: paintNav,
     passwordOk: passwordOk,
+    sessionId: sessionId,
     messageFor: messageFor,
     hidesAccount: hidesAccount,
     formatSince: formatSince,

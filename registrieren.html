@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><script src="/js/br-consent.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://ubykffpdqvlhuijofmcu.supabase.co; object-src 'none'; form-action 'none'; frame-src 'none'">
+<script src="/js/br-consent.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Konto anlegen – BlazeRidge</title>
@@ -38,17 +41,17 @@
     <p data-notice-text>Falls das Formular nicht erscheint, aktiviere JavaScript und lade die Seite neu.</p>
   </div>
   <p class="loading" data-auth-loading hidden>Wird geladen …</p>
-  <form data-auth-form="register" novalidate aria-disabled="true">
+  <form method="post" data-auth-form="register" novalidate aria-disabled="true">
     <label for="email">E-Mail</label>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required disabled>
     <label for="password">Passwort</label>
-    <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="pw-rules" minlength="8" maxlength="72" disabled>
+    <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="pw-rules" minlength="12" maxlength="72" disabled>
     <ul class="rules" id="pw-rules">
-      <li>Mindestens 8 Zeichen, höchstens 72</li>
+      <li>Mindestens 12 Zeichen, höchstens 72 UTF-8-Bytes</li>
       <li>Mindestens ein Buchstabe und eine Zahl</li>
     </ul>
     <label for="password2">Passwort wiederholen</label>
-    <input id="password2" name="password2" type="password" autocomplete="new-password" required minlength="8" maxlength="72" disabled>
+    <input id="password2" name="password2" type="password" autocomplete="new-password" required minlength="12" maxlength="72" disabled>
     <label class="check" for="datenschutz">
       <input id="datenschutz" name="datenschutz" type="checkbox" required disabled>
       <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der dort beschriebenen Verarbeitung meiner Kontodaten einverstanden.</span>
@@ -66,8 +69,8 @@
   <span>Videos mit KI-Bildern + KI-Stimme · Werbung ist als #Werbung gekennzeichnet · <a href="impressum.html">Impressum</a> · <a href="agb.html">AGB</a> · <a href="widerrufsbelehrung.html">Widerrufsbelehrung</a> · <a href="widerruf.html">Vertrag widerrufen</a> · <a href="datenschutz.html">Datenschutz</a> <a data-br-settings style="display:inline-flex;align-items:center;min-height:44px;vertical-align:middle;position:relative;touch-action:manipulation;max-width:100%;overflow-wrap:anywhere" href="/datenschutz.html#browser-speicher">Cookie-Einstellungen</a></span>
 </footer>
 <script src="js/auth-config.js"></script>
-<script src="js/auth.js?v=20261223-mail"></script>
-<script src="js/auth-ui.js"></script>
+<script src="js/auth.js?v=20261225-sec1"></script>
+<script src="js/auth-ui.js?v=20261225-sec1"></script>
 <script src="site-menu.js?v=20261224b" defer></script>
 <script defer src="/js/br-scroll.js?v=20261223a"></script></body>
 </html>

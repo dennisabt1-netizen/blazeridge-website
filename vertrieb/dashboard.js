@@ -337,6 +337,7 @@
       loggingOut = false;
     }
   });
+  window.addEventListener('br:session-ended', () => showGate('LOGIN'));
   window.addEventListener('storage',event => {
     if (!loggingOut && (event.key === null || event.key === 'blazeridge-auth')) showGate('changed');
   });
