@@ -28,7 +28,12 @@
 
   var ITEMS = [
     { label: "Start", href: "./" },
-    { label: "Angebote", href: "./#angebote" },
+    { label: "Angebote", href: "webdesign/shop/", packages: [
+      { label: "Onepager", href: "webdesign/shop/onepager/" },
+      { label: "Business-Website", href: "webdesign/shop/business-website/" },
+      { label: "Shop & Experience", href: "webdesign/shop/shop-experience/" },
+      { label: "Sichtbar in 14 Tagen", href: "shop.html" }
+    ] },
     { label: "Beispiele", href: "./#beispiele" },
     { label: "Website-Designer", href: "website-designer/" },
     { label: "Website-Check", href: "website-check/" },
@@ -128,6 +133,15 @@
       if (item.tag) a.appendChild(el("span", { "class": "site-menu__tag" }, item.tag));
 
       li.appendChild(a);
+      if (item.packages) {
+        var packages = el("div", { "class": "site-menu__packages", role: "group", "aria-label": "Pakete direkt öffnen" });
+        item.packages.forEach(function (product) {
+          var link = el("a", { href: resolve(product.href) }, product.label);
+          link.appendChild(el("span", { "aria-hidden": "true" }, "↗"));
+          packages.appendChild(link);
+        });
+        li.appendChild(packages);
+      }
       list.appendChild(li);
     });
     nav.appendChild(list);
@@ -174,7 +188,7 @@
 
     function markCurrent() {
       var here = pageKey(location);
-      dialog.querySelectorAll(".site-menu__link, .site-menu__legal a").forEach(function (a) {
+      dialog.querySelectorAll(".site-menu__link, .site-menu__packages a, .site-menu__legal a").forEach(function (a) {
         var u = new URL(a.href);
         if (!u.hash && pageKey(u) === here) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
