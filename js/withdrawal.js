@@ -31,6 +31,7 @@
   var text = "";
   var mailNote = document.getElementById("withdrawal-mailnote");
   if (mailNote) mailNote.hidden = online;
+  confirmBtn.textContent = online ? "Widerruf bestätigen" : "E-Mail-Entwurf öffnen";
 
   function clean(value, max) {
     return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);

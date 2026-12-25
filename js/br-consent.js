@@ -29,15 +29,10 @@
     dispatchEvent(new CustomEvent('br:consent-change'));
   }
   // Old entries must never be restored without permission.
-  if (choice) clearOptional();
-  else {
-    try {
-      if (localStorage.getItem(key) !== null) {
-        localStorage.removeItem(key);
-        clearOptional();
-      }
-    } catch {}
+  if (!choice) {
+    try { localStorage.removeItem(key); } catch {}
   }
+  clearOptional();
   const api = Object.freeze({allowed, open: () => show(true)});
   window.BRConsent = api;
   let panel, host, ui, opener, notice, timer;
