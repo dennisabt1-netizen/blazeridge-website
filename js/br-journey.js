@@ -49,6 +49,7 @@
   // on-screen bounds. Never record query strings, form data or account URLs.
   const key = 'br.visit.bounds';
   function takeHint() {
+    if (!window.BRConsent?.allowed('transition')) return;
     try {
       const value = sessionStorage.getItem(key);
       sessionStorage.removeItem(key);
@@ -78,7 +79,7 @@
     const offer = link?.closest?.('.br-offer');
     const bounds = aperture(tile || offer || link);
     if (outgoing) {
-      try {
+      if (window.BRConsent?.allowed("transition")) try {
         sessionStorage.setItem(key, JSON.stringify({
           time:Date.now(), from:path(location), to:path(other), bounds
         }));
