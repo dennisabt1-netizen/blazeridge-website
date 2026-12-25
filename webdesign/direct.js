@@ -28,7 +28,7 @@
    available until the replacement header is fully operational. */
 (() => {
   const root = document.documentElement;
-  const shop = /^\/webdesign\/shop(?:\/(onepager|business-website|shop-experience))?(?:\/index\.html|\/)?$/;
+  const section = /^\/webdesign(?:\/(?:faq|studio|shop(?:\/(onepager|business-website|shop-experience))?))?(?:\/index\.html|\/)?$/;
   let header, menu, original, tools, started = false, bound = false;
   const get = selector => original.querySelector(selector);
   const saved = () => get('button[aria-label^="Paket-Auswahl"]');
@@ -47,6 +47,71 @@
       (saved()?.querySelector('.text-primary')?.textContent.trim() || '0') + ')';
     tools.querySelector('[data-motion-toggle]').setAttribute('aria-pressed',
       effects()?.getAttribute('aria-pressed') || 'false');
+  }
+
+
+  // Fine, offset elevation lines. Only composited layers move during scroll.
+  function backdrop() {
+    const field = document.createElement('div');
+    field.id = 'br-ridge';
+    field.setAttribute('aria-hidden', 'true');
+    const lines = Array.from({length: 21}, (_, i) => {
+      const t = i / 20;
+      const d = 'M-60 ' + (510 + i*11) +
+        ' C165 ' + (455 + i*10) + ' 210 ' + (195 + i*17) + ' 430 ' + (230 + i*14) +
+        ' S705 ' + (445 + i*8) + ' 905 ' + (300 + i*5) +
+        ' S1140 ' + (50 + i*15) + ' 1500 ' + (10 + i*7);
+      return '<path d="' + d + '" opacity="' + (.19 + .56 * Math.sin(t*Math.PI)).toFixed(2) + '"/>' +
+        (i === 6 || i === 14 ? '<path class="br-current" d="' + d + '" pathLength="100" />' : '');
+    }).join('');
+    field.innerHTML = `
+      <div class="br-atmosphere"></div>
+      <svg class="br-contours" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="br-contour-color">
+            <stop stop-color="#ff7737" stop-opacity=".85"/>
+            <stop offset=".31" stop-color="#ff6321" stop-opacity=".17"/>
+            <stop offset=".52" stop-color="#ff7941" stop-opacity=".04"/>
+            <stop offset=".84" stop-color="#ff7635" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#baff48" stop-opacity=".6"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#br-contour-color)" stroke-width=".92">${lines}</g>
+      </svg><div class="br-embers"></div>`;
+    document.body.appendChild(field);
+    const sparks = field.querySelector('.br-embers');
+    for (let i=0; i<24; i++) {
+      const dot = document.createElement('i');
+      dot.style.cssText = 'left:' + ((i*47+5)%100) + '%;top:' + ((i*31+12)%100) +
+        '%;animation-delay:-' + (i*3.71) + 's;animation-duration:' + (10+i%8) + 's';
+      sparks.appendChild(dot);
+    }
+    const contours = field.querySelector('.br-contours');
+    const glow = field.querySelector('.br-atmosphere');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    function draw() {
+      frame = 0;
+      const quiet = reduce.matches || root.dataset.motion === 'reduced' ||
+        navigator.connection?.saveData || document.hidden;
+      field.classList.toggle('br-quiet', !!quiet);
+      if (quiet) {
+        contours.style.transform = glow.style.transform = '';
+        return;
+      }
+      const y = Math.max(0, window.scrollY);
+      const phase = y / Math.max(480, window.innerHeight);
+      const offset = Math.sin(phase * 1.15);
+      contours.style.transform = 'translate3d(' + (offset * -4) + '%, ' + (-10 * Math.sin(phase * .88)) + '%, 0)';
+      glow.style.transform = 'translate3d(' + (offset * 6) + '%, ' + (8 * Math.sin(phase)) + '%, 0)';
+    }
+    function schedule() { if (!frame && !field.classList.contains('br-quiet')) frame = requestAnimationFrame(draw); }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule, {passive:true});
+    document.addEventListener('visibilitychange', draw);
+    reduce.addEventListener('change', draw);
+    new MutationObserver(draw).observe(root, {attributes:true, attributeFilter:['data-motion']});
+    draw();
   }
 
   function shopTools() {
@@ -76,7 +141,7 @@
       window.__TSR_ROUTER__.subscribe('onRendered', sync);
       bound = true;
     }
-    const match = shop.exec(location.pathname);
+    const match = section.exec(location.pathname);
     if (!match) {
       if (menu?.open) menu.close();
       root.classList.remove('br-shop-active');
@@ -95,6 +160,7 @@
     }
     if (!menu || !tools) return;
     const slug = match[1] || '';
+    root.classList.toggle('br-ridge-home', /^\/webdesign\/(index\.html)?$/.test(location.pathname));
     const request = '/anfrage/?paket=website' + (slug ? '&design=' + slug : '');
     const designer = '/website-designer/' + (slug ? '?paket=' + slug : '');
     header.querySelector('.subscribe-jump').href = request;
@@ -109,7 +175,7 @@
 
   async function setup() {
     await Promise.all([style('/media/fonts/fonts.css'), style('/site-menu.css?v=dbefbff'),
-      style('/webdesign/shop-nav.css?v=1')]);
+      style('/webdesign/shop-nav.css?v=ridge2')]);
     header = document.createElement('header');
     header.id = 'br-shop-nav';
     header.className = 'nav';
@@ -133,6 +199,7 @@
     if (!menu || !header.querySelector('.menu-btn')) return;
     shopTools();
     sync();
+    try { backdrop(); } catch (_) { /* Navigation works without the decorative layer. */ }
     // Only check an existing account when the browser already has a login.
     try {
       if (localStorage.getItem('blazeridge-auth')) {
