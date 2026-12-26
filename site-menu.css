@@ -57,6 +57,20 @@ body.has-home-bg > header.nav { position: fixed; z-index: 20; }
   header.nav > .btn { padding: 0 12px; }
   header.nav > .pill a { padding: 8px 6px; font-size: 12px; }
 }
+/* Bei längeren Kopfzeilen bleiben alle Ziele über das Menü erreichbar. */
+@media (min-width: 1101px) and (max-width: 1199px) {
+  header.nav > .pill:has([data-auth-nav]) a { padding-inline: 10px; }
+}
+@media (max-width: 1023px) {
+  header.nav > .pill:has([data-auth-nav]) a[href$="videobeispiele/"] { display: none; }
+}
+@media (min-width: 761px) and (max-width: 930px) {
+  header.nav:has(.menu-btn) > .pill [data-auth-nav],
+  header.nav > .pill .wd-navlink { display: none; }
+}
+@media (min-width: 390px) and (max-width: 500px) {
+  header.nav:has([data-auth-nav]) { left: 12px; right: 12px; gap: 6px; }
+}
 /* Handy: in der Pill nur Shop und Login, alles andere steht im Menü. */
 @media (max-width: 760px) {
   header.nav > .pill a:not([data-auth-nav]):not([data-shop-nav]) { display: none; }

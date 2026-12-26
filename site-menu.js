@@ -26,6 +26,7 @@
     catch (e) { return new URL("./", document.baseURI).href; }
   })();
 
+  var VIDEO = { label: "Videobeispiele", href: "videobeispiele/" };
   var ITEMS = [
     { label: "Start", href: "./" },
     { label: "Angebote", href: "webdesign/shop/", packages: [
@@ -35,6 +36,7 @@
       { label: "Sichtbar in 14 Tagen", href: "shop.html" }
     ] },
     { label: "Beispiele", href: "./#beispiele" },
+    VIDEO,
     { label: "Website-Designer", href: "website-designer/" },
     { label: "Website-Check", href: "website-check/" },
     { label: "Anfrage", href: "anfrage/" }
@@ -90,6 +92,13 @@
     if (!header || !document.body) return;                       // Seite ohne Kopfzeile: nichts tun
     if (document.getElementById(MENU_ID) || header.querySelector(".menu-btn")) return;
     if (typeof document.createElement("dialog").showModal !== "function") return; // sehr alte Browser: Pill bleibt
+
+    // Auch die älteren Kopfzeilen mit Login bekommen den Reiter.
+    var pill = header.querySelector(".pill");
+    var login = pill && pill.querySelector("[data-auth-nav]");
+    if (login && !pill.querySelector('a[href$="videobeispiele/"]')) {
+      pill.insertBefore(el("a", { href: resolve(VIDEO.href) }, VIDEO.label), login);
+    }
 
     // ---------- Knopf in der Kopfzeile ----------
     var btn = el("button", {
@@ -149,7 +158,7 @@
 
     var foot = el("div", { "class": "site-menu__foot", style: "--i:" + ITEMS.length });
     var secondary = el("ul", { "class": "site-menu__legal", role: "list" });
-    [LOGIN, { label:"Videos", href:"./#videos" }, { label:"Newsletter", href:"./#newsletter" }].forEach(function (item) {
+    [LOGIN, { label:"Aktuelle Kurzvideos", href:"./#videos" }, { label:"Newsletter", href:"./#newsletter" }].forEach(function (item) {
       var li = el("li", {});
       var link = el("a", { href: resolve(item.href) });
       var name = el("span", {}, item.label);

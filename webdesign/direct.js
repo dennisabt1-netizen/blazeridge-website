@@ -174,7 +174,7 @@
   }
 
   async function setup() {
-    await Promise.all([style('/media/fonts/fonts.css'), style('/site-menu.css?v=dbefbff'),
+    await Promise.all([style('/media/fonts/fonts.css'), style('/site-menu.css?v=20261226a'),
       style('/webdesign/shop-nav.css?v=ridge2')]);
     header = document.createElement('header');
     header.id = 'br-shop-nav';
@@ -188,13 +188,14 @@
   <nav class="pill" aria-label="Bereiche">
     <a href="/webdesign/shop/" data-shop-nav data-offers>Angebote</a>
     <a href="/#beispiele">Beispiele</a>
+    <a href="/videobeispiele/">Videobeispiele</a>
     <a class="wd-navlink" href="/website-designer/">Designer</a>
     <a href="/website-check/">Website-Check</a>
   </nav>
   <a class="btn btn-ghost subscribe-jump" href="/anfrage/?paket=website" aria-label="Projekt anfragen"><span>Anfragen</span> ↗</a>`;
     original.classList.add('br-shop-original');
     original.before(header);
-    await script('/site-menu.js?v=dbefbff');
+    await script('/site-menu.js?v=20261226a');
     menu = document.getElementById('site-menu');
     if (!menu || !header.querySelector('.menu-btn')) return;
     shopTools();

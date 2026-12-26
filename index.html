@@ -10,7 +10,7 @@
 <link rel="preload" as="image" media="(max-width:970px), (max-height:545px)" href="media/laptop/f026.jpg">
 <link href="media/fonts/fonts.css" rel="stylesheet">
 <link href="site-bg.css" rel="stylesheet">
-<link href="site-menu.css?v=dbefbff" rel="stylesheet">
+<link href="site-menu.css?v=20261226a" rel="stylesheet">
 <style>
   html, body { background: #07060A; }
   :root {
@@ -639,6 +639,12 @@
   .quick-pages a:nth-child(3) svg {stroke:#bea6ff}
   .quick-pages a:hover svg {transform:translate(2px,-2px)}
   .quick-pages a:hover {color:#ffb882}
+  @media(min-width:901px), (max-height:545px) and (max-width:640px) and (orientation:landscape) {
+    .quick-pages a[href="/videobeispiele/"] {display:none}
+  }
+  @media(max-width:355px) {
+    .quick-pages a span {display:none}
+  }
   .istage.is-through .intro-picks {visibility:hidden;pointer-events:none}
   .with-portal .br-sheet.can-choose {pointer-events:auto}
   .br-sheet .route-list i svg {width:21px;height:21px;display:block;margin-left:auto}
@@ -887,6 +893,7 @@
   <nav class="pill" aria-label="Bereiche">
     <a href="#angebote" data-shop-nav data-offers>Angebote</a>
     <a href="#beispiele">Beispiele</a>
+    <a href="/videobeispiele/">Videobeispiele</a>
     <a class="wd-navlink" href="website-designer/">Designer</a>
     <a href="website-check/">Website-Check</a>
   </nav>
@@ -908,7 +915,8 @@
         </a>
         <nav class="quick-pages" aria-label="Schnellauswahl">
           <a href="#beispiele">Beispiele <span aria-hidden="true">↓</span></a>
-          <a href="anfrage/">Direkt anfragen <span aria-hidden="true">↗</span></a>
+          <a href="/videobeispiele/">Videobeispiele <span aria-hidden="true">↗</span></a>
+          <a href="anfrage/">Anfragen <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
       <div class="i-start" id="iStart">
@@ -1051,6 +1059,7 @@
     <div class="reel-head">
       <div class="kicker reveal">Aus dem Studio</div>
       <h2 class="reveal">Unsere <em>Kurzvideos.</em></h2>
+      <div class="ctas"><a class="btn btn-ghost" href="/videobeispiele/">Videobeispiele ansehen <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="marquee" aria-hidden="true"><div class="mtrack"><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261225" src="media/clip1.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261225" src="media/clip2.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261225" src="media/clip3.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261225" src="media/clip4.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261225" src="media/clip1.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261225" src="media/clip2.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261225" src="media/clip3.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261225" src="media/clip4.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261225" src="media/clip1.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261225" src="media/clip2.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261225" src="media/clip3.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261225" src="media/clip4.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip1.jpg?v=20261225" src="media/clip1.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip2.jpg?v=20261225" src="media/clip2.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip3.jpg?v=20261225" src="media/clip3.mp4?v=20261225"></video></figure><figure class="tile"><video muted loop playsinline preload="none" poster="media/clip4.jpg?v=20261225" src="media/clip4.mp4?v=20261225"></video></figure></div></div>
   </section>
@@ -1693,7 +1702,7 @@
   wideScreen.addEventListener('change',loadBolts);
   loadBolts();
 </script>
-<script src="site-menu.js?v=dbefbff" defer></script>
+<script src="site-menu.js?v=20261226a" defer></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search).get('quelle');
