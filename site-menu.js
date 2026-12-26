@@ -35,7 +35,7 @@
       { label: "Shop & Experience", href: "webdesign/shop/shop-experience/" },
       { label: "Sichtbar in 14 Tagen", href: "shop.html" }
     ] },
-    { label: "Beispiele", href: "./#beispiele" },
+    { label: "Website-Beispiele", href: "./#beispiele" },
     VIDEO,
     { label: "Website-Designer", href: "website-designer/" },
     { label: "Website-Check", href: "website-check/" },
